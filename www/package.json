@@ -48,6 +48,7 @@
     "@types/webscopeio__react-textarea-autocomplete": "^4.7.5",
     "eslint-config-next": "catalog:",
     "postcss": "^8.5.29",
-    "tailwindcss": "catalog:"
+    "tailwindcss": "catalog:",
+    "tsx": "^4.23.15"
   }
 }
