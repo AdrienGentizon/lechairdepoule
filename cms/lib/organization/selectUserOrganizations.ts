@@ -36,10 +36,20 @@ export default async function selectUserOrganizations({
       o.street,
       o.created_at::text,
       o.updated_at::text
-    FROM organizations o JOIN users u ON o.managed_by = u.id
+    FROM organizations o, users u
     WHERE
       u.id = ${userId}
       AND u.deleted_at IS NULL
       AND o.deleted_at IS NULL
+      AND (
+        o.managed_by = u.id
+        OR EXISTS (
+          SELECT 1 FROM organization_members m
+          WHERE
+            m.organization_id = o.id
+            AND m.user_id = u.id
+            AND m.deleted_at IS NULL
+        )
+      )
     ORDER BY o.created_at DESC;`;
 }

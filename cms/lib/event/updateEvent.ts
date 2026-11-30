@@ -59,7 +59,16 @@ export default async function updateEvent(
       e.id = ${inputs.eventId}
       AND e.organization_id = o.id
       AND o.id = ${inputs.organizationId}
-      AND o.managed_by = ${inputs.userId}
+      AND (
+        o.managed_by = ${inputs.userId}
+        OR EXISTS (
+          SELECT 1 FROM organization_members m
+          WHERE
+            m.organization_id = o.id
+            AND m.user_id = ${inputs.userId}
+            AND m.deleted_at IS NULL
+        )
+      )
       AND o.deleted_at IS NULL
     RETURNING
       e.id::text,

@@ -64,7 +64,16 @@ export default async function insertEvent(
     FROM organizations o
     WHERE
       o.id = ${inputs.organizationId}
-      AND o.managed_by = ${inputs.createdBy}
+      AND (
+        o.managed_by = ${inputs.createdBy}
+        OR EXISTS (
+          SELECT 1 FROM organization_members m
+          WHERE
+            m.organization_id = o.id
+            AND m.user_id = ${inputs.createdBy}
+            AND m.deleted_at IS NULL
+        )
+      )
       AND o.deleted_at IS NULL
     RETURNING
       id::text,

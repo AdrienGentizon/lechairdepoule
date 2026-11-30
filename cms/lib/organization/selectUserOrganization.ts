@@ -14,7 +14,16 @@ export default async function selectUserOrganization({
     FROM organizations o
     WHERE
       o.id = ${organizationId}
-      AND o.managed_by = ${userId}
+      AND (
+        o.managed_by = ${userId}
+        OR EXISTS (
+          SELECT 1 FROM organization_members m
+          WHERE
+            m.organization_id = o.id
+            AND m.user_id = ${userId}
+            AND m.deleted_at IS NULL
+        )
+      )
       AND o.deleted_at IS NULL;`
   ).at(0);
 }
