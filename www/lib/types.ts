@@ -142,11 +142,6 @@ export type BroadcastPayload<K = BroadCastKey, T = Record<string, unknown>> = {
   payload: T;
 };
 
-export type TermsOfService = {
-  sys: { id: string };
-  cgu: string;
-};
-
 export function isMessageWithConversationId(
   message: Message,
 ): message is Message & { conversationId: string } {

@@ -1,8 +1,8 @@
 import { InputHTMLAttributes, useState } from "react";
 
+import forumCgu from "@cdp/lib/legal/forum/cgu";
 import Dialog from "@cdp/ui/Dialog";
 
-import useCGU from "@/lib/misc/useCGU";
 import { cn } from "@/lib/utils";
 
 import MarkdownRenderer from "../MarkDownRenderer/MarkDownRenderer";
@@ -10,7 +10,6 @@ import MarkdownRenderer from "../MarkDownRenderer/MarkDownRenderer";
 export default function CguCheckbox({
   ...props
 }: Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "className">) {
-  const { cgu } = useCGU();
   const [open, setOpen] = useState(false);
 
   return (
@@ -32,7 +31,7 @@ export default function CguCheckbox({
               Lecture des conditions générales d&apos;utilisation du service
             </Dialog.Description>
             <div className="min-h-0 overflow-y-scroll">
-              <MarkdownRenderer content={cgu?.cgu ?? ""} />
+              <MarkdownRenderer content={forumCgu} />
             </div>
             <footer className="flex flex-col gap-1">
               <button
