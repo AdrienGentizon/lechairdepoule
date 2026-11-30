@@ -72,10 +72,11 @@ export default async function insertContentfulEvent(contentfulEvent: {
 
     const [inserted] = await sql<{ id: string }[]>`
       INSERT INTO
-        events (type, title, description, image_key, image_width, image_height, start_date, start_time, timezone, venue, organization_id, venue_id, created_by, visibility, sold_out_at, metadata, published_at, created_at, updated_at)
+        events (type, title, short_description, description, image_key, image_width, image_height, start_date, start_time, timezone, venue, organization_id, venue_id, created_by, visibility, sold_out_at, metadata, published_at, created_at, updated_at)
       SELECT
         'EVENT',
         ${contentfulEvent.title},
+        ${contentfulEvent.shortDescription},
         ${contentfulEvent.message},
         ${cover?.key ?? null},
         ${cover?.width ?? null}::int,

@@ -39,6 +39,7 @@ export default async function Home() {
               }
               summary={{
                 title: event.title,
+                description: event.shortDescription,
               }}
               event={event}
               image={

@@ -20,6 +20,7 @@ export default async function selectEvents({
         id: string;
         type: string;
         title: string;
+        shortDescription: string | null;
         description: string | null;
         coverKey: string | null;
         coverWidth: string | null;
@@ -44,6 +45,7 @@ export default async function selectEvents({
       e.id::text,
       e.type,
       e.title,
+      e.short_description as "shortDescription",
       e.description,
       e.image_key as "coverKey",
       e.image_width as "coverWidth",
