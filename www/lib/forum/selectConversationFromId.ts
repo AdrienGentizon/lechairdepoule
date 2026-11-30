@@ -2,6 +2,7 @@ import { toPublicUrl } from "@cdp/lib/s3";
 
 import sql from "../db";
 import { isConversationType } from "../types";
+import { deletedUserPseudo } from "../wordings";
 
 export default async function selectConversationFromId(conversationId: string) {
   return (
@@ -22,6 +23,7 @@ export default async function selectConversationFromId(conversationId: string) {
         userId: string;
         userPseudo: string | null;
         userBannedAt: string | null;
+        userDeletedAt: string | null;
       }[]
     >`SELECT
         c.id::text,
@@ -38,7 +40,8 @@ export default async function selectConversationFromId(conversationId: string) {
         c.reported_at::text AS "reportedAt",
         u.id::text AS "userId",
         u.pseudo AS "userPseudo",
-        u.banned_at::text AS "userBannedAt"
+        u.banned_at::text AS "userBannedAt",
+        u.deleted_at::text AS "userDeletedAt"
       FROM
         public.conversations c
         JOIN public.users u ON c.created_by = u.id
@@ -52,6 +55,7 @@ export default async function selectConversationFromId(conversationId: string) {
         userId,
         userPseudo,
         userBannedAt,
+        userDeletedAt,
         coverKey,
         coverWidth,
         coverHeight,
@@ -64,7 +68,7 @@ export default async function selectConversationFromId(conversationId: string) {
         coverHeight: coverHeight ? parseInt(coverHeight) : null,
         createdBy: {
           id: userId,
-          pseudo: userPseudo ?? "",
+          pseudo: userDeletedAt ? deletedUserPseudo : (userPseudo ?? ""),
           bannedAt: userBannedAt,
         },
       }),

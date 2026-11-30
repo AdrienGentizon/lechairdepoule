@@ -1,5 +1,5 @@
 import sql from "../db";
-import { reportedMessageBodyReplacement } from "../wordings";
+import { deletedUserPseudo, reportedMessageBodyReplacement } from "../wordings";
 
 export default async function selectConversationMessages(
   conversationId: string,
@@ -19,6 +19,7 @@ export default async function selectConversationMessages(
         parentMessageId: string | null;
         userPseudo: string | null;
         userBannedAt: string | null;
+        userDeletedAt: string | null;
       }[]
     >`
     SELECT
@@ -32,7 +33,8 @@ export default async function selectConversationMessages(
       m.conversation_id::text as "conversationId",
       m.parent_message_id::text as "parentMessageId",
       u.pseudo as "userPseudo",
-      u.banned_at::text as "userBannedAt"
+      u.banned_at::text as "userBannedAt",
+      u.deleted_at::text as "userDeletedAt"
     FROM
       public.messages m,
       public.users u
@@ -43,17 +45,18 @@ export default async function selectConversationMessages(
       m.created_at DESC
     OFFSET ${offset}
     LIMIT ${limit};`
-  ).map(({ userBannedAt, userPseudo, userId, ...message }) => {
+  ).map(({ userBannedAt, userDeletedAt, userPseudo, userId, ...message }) => {
+    const pseudo = userDeletedAt ? deletedUserPseudo : (userPseudo ?? "");
     if (message.reportedAt || userBannedAt) {
       return {
         ...message,
         body: reportedMessageBodyReplacement,
-        user: { id: userId, pseudo: userPseudo ?? "", bannedAt: userBannedAt },
+        user: { id: userId, pseudo, bannedAt: userBannedAt },
       };
     }
     return {
       ...message,
-      user: { id: userId, pseudo: userPseudo ?? "", bannedAt: userBannedAt },
+      user: { id: userId, pseudo, bannedAt: userBannedAt },
     };
   });
 }
