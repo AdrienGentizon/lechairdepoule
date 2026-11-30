@@ -1,7 +1,5 @@
 import { after } from "next/server";
 
-import { obfuscateEmail } from "./string";
-
 type Part = string | Record<string, unknown>;
 
 async function sendToLogsAPI(entry: Record<string, unknown>) {
@@ -21,7 +19,7 @@ async function sendToLogsAPI(entry: Record<string, unknown>) {
 
 export default class Trace {
   #operationName: string;
-  #request?: { method: string; path: string; query?: Record<string, string> };
+  #request?: { method: string; path: string };
   #parts: Part[];
   #startedAt: number;
 
@@ -30,12 +28,10 @@ export default class Trace {
       this.#operationName = args;
     } else {
       const url = new URL(args.url);
-      const query = Object.fromEntries(url.searchParams);
       this.#operationName = `${args.method} ${url.pathname}`;
       this.#request = {
         method: args.method,
         path: url.pathname,
-        query: url.searchParams.size > 0 ? query : undefined,
       };
     }
     this.#parts = [];
@@ -70,13 +66,4 @@ export default class Trace {
 
     after(() => sendToLogsAPI(entry));
   }
-}
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function toObfuscatedUser(user: any & { email?: string }) {
-  if (!user.email || typeof user.email !== "string") return user;
-  return {
-    ...user,
-    email: obfuscateEmail(user.email),
-  };
 }

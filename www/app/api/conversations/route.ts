@@ -1,12 +1,12 @@
 import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
+import getLoggableUser from "@cdp/lib/getLoggableUser";
 import assertUploadedImage from "@cdp/lib/image/assertUploadedImage";
 import { toUserObjectKeyPrefix } from "@cdp/lib/s3";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
-import getLoggableUser from "@/lib/auth/getLoggableUser";
 import insertConversation from "@/lib/forum/insertConversation";
 import selectConversations from "@/lib/forum/selectConversations";
 import { ConversationInputSchema } from "@/lib/schemas";
@@ -28,7 +28,6 @@ export async function POST(req: NextRequest) {
     const parsedInputs = ConversationInputSchema.safeParse(payload);
 
     if (!parsedInputs.success) {
-      trace.push({ payload });
       trace.pushError(parsedInputs.error);
       trace.log(400);
       return NextResponse.json(
@@ -58,7 +57,7 @@ export async function POST(req: NextRequest) {
       throw new Error(`cannot insert conversation ${parsedInputs.data}`);
 
     revalidateTag("cachedAgenda" satisfies CacheKey, "max");
-    trace.push({ insertedConversation });
+    trace.push({ insertedConversationId: insertedConversation.id });
     trace.log();
     return NextResponse.json<Conversation>(insertedConversation, {
       status: 200,

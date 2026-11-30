@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     const payload = await req.json();
     const parsedInputs = OrganizationInputSchema.safeParse(payload);
     if (!parsedInputs.success) {
-      trace.push([{ payload }, parsedInputs.error.message]);
+      trace.push(parsedInputs.error.message);
       throw new CustomError("bad_request", {}, 400);
     }
 
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     });
     if (!insertedOrganization) throw new CustomError("unknown_error");
 
-    trace.push({ insertedOrganization });
+    trace.push({ insertedOrganizationId: insertedOrganization.id });
     trace.log();
     return NextResponse.json<Organization>(insertedOrganization, {
       status: 200,

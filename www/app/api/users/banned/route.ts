@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import getLoggableUser from "@cdp/lib/getLoggableUser";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
-import getLoggableUser from "@/lib/auth/getLoggableUser";
 import selectBannedUsers from "@/lib/auth/selectBannedUsers";
 import { BannedUser } from "@/lib/types";
 

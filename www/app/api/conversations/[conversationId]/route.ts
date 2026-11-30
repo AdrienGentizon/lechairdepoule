@@ -2,14 +2,13 @@ import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
+import getLoggableUser from "@cdp/lib/getLoggableUser";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
-import getLoggableUser from "@/lib/auth/getLoggableUser";
 import { selectUsersFromId } from "@/lib/auth/selectUsersFromId";
 import selectUsersFromPseudo from "@/lib/auth/selectUsersFromPseudo";
 import deleteConversationFromId from "@/lib/forum/deleteConversationFromId";
-import getLoggableMessage from "@/lib/forum/getLoggableMessage";
 import getMentionedPseudos from "@/lib/forum/getMentionedPseudos";
 import insertMentions from "@/lib/forum/insertMentions";
 import insertMessageIntoConversation from "@/lib/forum/insertMessageIntoConversation";
@@ -111,7 +110,6 @@ export async function POST(
       .safeParse(payload);
 
     if (!parsedInputs.success) {
-      trace.push({ payload });
       trace.pushError(parsedInputs.error);
       trace.log(400);
       return NextResponse.json(
@@ -141,10 +139,13 @@ export async function POST(
     const insertedMessage = await insertMessageIntoConversation(values);
 
     if (!insertedMessage) {
-      trace.push({ values });
+      trace.push({
+        userId: user.id,
+        conversationId: params.conversationId,
+        parentMessageId: parsedInputs.data.parentMessageId,
+      });
       throw new Error(`cannot insert message`);
     }
-    trace.push(getLoggableMessage(insertedMessage));
 
     await insertMentions({
       messageId: insertedMessage.id,
@@ -165,7 +166,7 @@ export async function POST(
       insertedMessage,
     );
 
-    trace.push({ insertedMessage: getLoggableMessage(insertedMessage) });
+    trace.push({ insertedMessageId: insertedMessage.id });
     trace.log();
     return NextResponse.json<Message>(
       {
@@ -245,7 +246,6 @@ export async function PATCH(
     const parsedInputs = ConversationFormSchema.safeParse(payload);
 
     if (!parsedInputs.success) {
-      trace.push({ payload });
       trace.pushError(parsedInputs.error);
       trace.log(400);
       return NextResponse.json(
@@ -265,7 +265,7 @@ export async function PATCH(
     const updatedConversation = await updateConversationFromId(values);
 
     if (!updatedConversation) {
-      trace.push({ values });
+      trace.push({ userId: user.id, conversationId: params.conversationId });
       trace.pushError("cannot update conversation");
       trace.log(500);
       return NextResponse.json(
@@ -275,7 +275,7 @@ export async function PATCH(
     }
     revalidateTag("cachedAgenda" satisfies CacheKey, "max");
 
-    trace.push({ updatedConversation });
+    trace.push({ updatedConversationId: updatedConversation.id });
     trace.log();
     return NextResponse.json<
       Omit<Conversation, "messages" | "createdAt" | "createdBy">

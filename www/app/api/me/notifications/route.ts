@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
+import getLoggableUser from "@cdp/lib/getLoggableUser";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
-import getLoggableUser from "@/lib/auth/getLoggableUser";
 import replaceMessageBodyMentionWIthUserName from "@/lib/forum/replaceMessageBodyMentionWIthUserName";
 import selectUnreadUsernotifications from "@/lib/forum/selectUnreadUsernotifications";
 import updateUserMentions from "@/lib/forum/updateUserMentions";
@@ -69,7 +69,6 @@ export async function POST(req: NextRequest) {
       .safeParse(payload);
 
     if (!parsedInputs.success) {
-      trace.push({ payload });
       trace.pushError(parsedInputs.error);
       trace.log(400);
       return NextResponse.json({ error: "requête invalide" }, { status: 400 });

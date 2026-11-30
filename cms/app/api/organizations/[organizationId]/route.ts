@@ -24,7 +24,7 @@ export async function PATCH(
     const payload = await req.json();
     const parsedInputs = OrganizationInputSchema.safeParse(payload);
     if (!parsedInputs.success) {
-      trace.push([{ payload }, parsedInputs.error.message]);
+      trace.push(parsedInputs.error.message);
       throw new CustomError("bad_request", {}, 400);
     }
 
@@ -38,7 +38,7 @@ export async function PATCH(
       throw new CustomError("not_found", {}, 404);
     }
 
-    trace.push({ updatedOrganization });
+    trace.push({ updatedOrganizationId: updatedOrganization.id });
     trace.log();
     return NextResponse.json<Organization>(updatedOrganization, {
       status: 200,

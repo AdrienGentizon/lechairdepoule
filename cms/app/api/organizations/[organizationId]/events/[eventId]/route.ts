@@ -67,7 +67,7 @@ export async function PATCH(
     const payload = await req.json();
     const parsedInputs = EventUpdateInputSchema.safeParse(payload);
     if (!parsedInputs.success) {
-      trace.push([{ payload }, parsedInputs.error.message]);
+      trace.push(parsedInputs.error.message);
       throw new CustomError("bad_request", {}, 400);
     }
 
@@ -142,7 +142,7 @@ export async function PATCH(
 
     const { imageKey, ...event } = updatedEvent;
 
-    trace.push({ updatedEvent });
+    trace.push({ updatedEventId: updatedEvent.id });
     trace.log();
     return NextResponse.json<Event>(
       {

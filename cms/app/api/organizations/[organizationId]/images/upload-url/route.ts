@@ -24,7 +24,7 @@ export async function POST(
     const payload = await req.json();
     const parsedInputs = ImageUploadInputSchema.safeParse(payload);
     if (!parsedInputs.success) {
-      trace.push([{ payload }, parsedInputs.error.message]);
+      trace.push(parsedInputs.error.message);
       throw new CustomError("bad_request", {}, 400);
     }
 

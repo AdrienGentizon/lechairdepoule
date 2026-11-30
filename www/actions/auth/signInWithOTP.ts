@@ -5,8 +5,7 @@ import { revalidateTag } from "next/cache";
 import { headers } from "next/headers";
 import z from "zod";
 
-import { obfuscateEmail } from "@cdp/lib/string";
-import Trace, { toObfuscatedUser } from "@cdp/lib/trace";
+import Trace from "@cdp/lib/trace";
 import { AuthErrorKeys, Result } from "@cdp/lib/types";
 
 import { auth } from "@/lib/auth";
@@ -59,20 +58,15 @@ export default async function signInWithOTP(inputs: {
       .safeParse(inputs);
 
     if (!parsedInputs.success) {
-      trace.push([toObfuscatedUser(inputs), parsedInputs.error.message]);
+      trace.push(parsedInputs.error.message);
       trace.log(400);
       return { success: false, error: "bad_request" };
     }
 
-    trace.push(obfuscateEmail(parsedInputs.data.email));
     const existingUser = await selectUserFromEmail({
       email: parsedInputs.data.email,
     });
-    trace.push(
-      JSON.stringify({
-        user: existingUser ? toObfuscatedUser(existingUser) : "not_found",
-      }),
-    );
+    trace.push({ existingUserId: existingUser?.id ?? "not_found" });
 
     const session = await auth.api.signInEmailOTP({
       body: {
@@ -101,6 +95,7 @@ export default async function signInWithOTP(inputs: {
       trace.log(500);
       return { success: false, error: "upsert_user_failed" };
     }
+    trace.push({ upsertedUserId: upsertedUser.data.id });
 
     revalidateTag("users" satisfies CacheKey, {});
     trace.log();

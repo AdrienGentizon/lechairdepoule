@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import getLoggableUser from "@cdp/lib/getLoggableUser";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
-import getLoggableUser from "@/lib/auth/getLoggableUser";
 import selectSimilarUsersByPseudo from "@/lib/auth/selectSimilarUsersByPseudo";
 import selectUsersByPseudo from "@/lib/auth/selectUsersByPseudo";
 import { User } from "@/lib/types";

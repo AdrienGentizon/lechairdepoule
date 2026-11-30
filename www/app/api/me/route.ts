@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
+import getLoggableUser from "@cdp/lib/getLoggableUser";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
-import getLoggableUser from "@/lib/auth/getLoggableUser";
 import updateUser from "@/lib/auth/updateUser";
 import { User } from "@/lib/types";
 
@@ -50,7 +50,6 @@ export async function PATCH(req: NextRequest) {
       .safeParse(payload);
 
     if (!parsedInputs.success) {
-      trace.push({ payload });
       trace.pushError(parsedInputs.error);
       trace.log(400);
       return NextResponse.json({ error: "requête invalide" }, { status: 400 });
@@ -64,7 +63,7 @@ export async function PATCH(req: NextRequest) {
     const updatedUser = await updateUser(values);
 
     if (!updatedUser) {
-      trace.push({ values });
+      trace.push({ userId: user.id });
       trace.pushError("cannot update user");
       trace.log(500);
       return NextResponse.json({ error: "erreur serveur" }, { status: 500 });

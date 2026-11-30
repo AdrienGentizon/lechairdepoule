@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import getLoggableUser from "@cdp/lib/getLoggableUser";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
-import getLoggableUser from "@/lib/auth/getLoggableUser";
 import updateMessageAsReported from "@/lib/forum/updateMessageAsReported";
 import pusher from "@/lib/pusher";
 import { Message } from "@/lib/types";
@@ -28,7 +28,7 @@ export async function POST(
     const reportedMessage = await updateMessageAsReported(values);
 
     if (!reportedMessage) {
-      trace.push({ values });
+      trace.push({ reportedById: reportedBy.id, messageId });
       throw new Error(
         `user (${reportedBy.id}) cannot report message (${messageId})`,
       );
@@ -40,7 +40,7 @@ export async function POST(
       reportedMessage,
     );
 
-    trace.push({ reportedMessage });
+    trace.push({ reportedMessageId: reportedMessage.id });
     trace.log();
     return NextResponse.json<Message>(reportedMessage, { status: 200 });
   } catch (error) {

@@ -61,7 +61,7 @@ export async function POST(
     const payload = await req.json();
     const parsedInputs = EventInputSchema.safeParse(payload);
     if (!parsedInputs.success) {
-      trace.push([{ payload }, parsedInputs.error.message]);
+      trace.push(parsedInputs.error.message);
       throw new CustomError("bad_request", {}, 400);
     }
 
@@ -113,7 +113,7 @@ export async function POST(
 
     const { imageKey, ...event } = insertedEvent;
 
-    trace.push({ insertedEvent });
+    trace.push({ insertedEventId: insertedEvent.id });
     trace.log();
     return NextResponse.json<Event>(
       {

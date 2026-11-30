@@ -1,10 +1,10 @@
 import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
+import getLoggableUser from "@cdp/lib/getLoggableUser";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
-import getLoggableUser from "@/lib/auth/getLoggableUser";
 import updateConversationAsReported from "@/lib/forum/updateConversationAsReported";
 import pusher from "@/lib/pusher";
 import { CacheKey } from "@/lib/types";
@@ -29,7 +29,7 @@ export async function POST(
     const reportedConversation = await updateConversationAsReported(values);
 
     if (!reportedConversation) {
-      trace.push({ values });
+      trace.push({ reportedById: reportedBy.id, conversationId });
       throw new Error(
         `user (${reportedBy.id}) cannot report conversation (${conversationId})`,
       );
@@ -42,7 +42,7 @@ export async function POST(
     );
 
     revalidateTag("cachedAgenda" satisfies CacheKey, "max");
-    trace.push({ reportedConversation });
+    trace.push({ reportedConversationId: reportedConversation.id });
     trace.log();
     return NextResponse.json(reportedConversation, { status: 200 });
   } catch (error) {

@@ -23,7 +23,7 @@ export async function PATCH(
     const payload = await req.json();
     const parsedInputs = EventStatusInputSchema.safeParse(payload);
     if (!parsedInputs.success) {
-      trace.push([{ payload }, parsedInputs.error.message]);
+      trace.push(parsedInputs.error.message);
       throw new CustomError("bad_request", {}, 400);
     }
 

@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import getLoggableUser from "@cdp/lib/getLoggableUser";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
-import getLoggableUser from "@/lib/auth/getLoggableUser";
 import selectReportedMessages from "@/lib/forum/selectReportedMessages";
 import { Message } from "@/lib/types";
 

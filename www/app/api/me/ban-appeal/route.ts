@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import getLoggableUser from "@cdp/lib/getLoggableUser";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
-import getLoggableUser from "@/lib/auth/getLoggableUser";
 import insertBanAppeal from "@/lib/forum/insertBanAppeal";
 import { BanAppealFormSchema } from "@/lib/schemas";
 import { BanAppeal } from "@/lib/types";
@@ -30,7 +30,6 @@ export async function POST(req: NextRequest) {
     const parsedInputs = BanAppealFormSchema.safeParse(payload);
 
     if (!parsedInputs.success) {
-      trace.push({ payload });
       trace.pushError(parsedInputs.error);
       trace.log(400);
       return NextResponse.json({ error: "requête invalide" }, { status: 400 });
@@ -40,7 +39,7 @@ export async function POST(req: NextRequest) {
     const banAppeal = await insertBanAppeal(values);
 
     if (!banAppeal) {
-      trace.push({ values });
+      trace.push({ userId: user.id });
       trace.pushError("appeal already pending");
       trace.log(400);
       return NextResponse.json(
@@ -49,7 +48,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    trace.push({ banAppeal });
+    trace.push({ banAppealId: banAppeal.id });
     trace.log();
     return NextResponse.json<BanAppeal>(banAppeal, { status: 200 });
   } catch (error) {

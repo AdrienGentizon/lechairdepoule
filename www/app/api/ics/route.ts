@@ -27,7 +27,6 @@ export async function GET(req: NextRequest) {
     timezone,
   });
 
-  trace.push({ ics });
   trace.log();
   return new Response(ics, {
     headers: {

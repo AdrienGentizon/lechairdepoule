@@ -2,12 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 
 import CustomError from "@cdp/lib/CustomError";
 import { ImageUploadInputSchema } from "@cdp/lib/file";
+import getLoggableUser from "@cdp/lib/getLoggableUser";
 import { signUploadUrl, toUserObjectKey } from "@cdp/lib/s3";
 import Trace from "@cdp/lib/trace";
 import { ImageUploadUrl } from "@cdp/lib/types";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
-import getLoggableUser from "@/lib/auth/getLoggableUser";
 
 export async function POST(req: NextRequest) {
   const trace = new Trace(req);
@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     const payload = await req.json();
     const parsedInputs = ImageUploadInputSchema.safeParse(payload);
     if (!parsedInputs.success) {
-      trace.push([{ payload }, parsedInputs.error.message]);
+      trace.push(parsedInputs.error.message);
       throw new CustomError("bad_request", {}, 400);
     }
 

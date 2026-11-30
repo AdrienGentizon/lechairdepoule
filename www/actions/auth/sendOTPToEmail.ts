@@ -2,13 +2,12 @@
 
 import z from "zod";
 
-import Trace, { toObfuscatedUser } from "@cdp/lib/trace";
+import Trace from "@cdp/lib/trace";
 import { Result } from "@cdp/lib/types";
 import OTPEmail from "@cdp/ui/emails/OTPEmail";
 
 import { OTP_EXPIRES_IN_SECONDS, auth } from "@/lib/auth";
 import sendEmail from "@/lib/mailing/sendEmail";
-import { obfuscateEmail } from "@/lib/string";
 
 export default async function sendOTPToEmail(inputs: {
   email: string;
@@ -20,12 +19,11 @@ export default async function sendOTPToEmail(inputs: {
       .safeParse(inputs);
 
     if (!parsedInputs.success) {
-      trace.push([toObfuscatedUser(inputs), parsedInputs.error.message]);
+      trace.push(parsedInputs.error.message);
       trace.log(400);
       return { success: false, error: "bad_request" };
     }
 
-    trace.push(obfuscateEmail(parsedInputs.data.email));
     const otp = await auth.api.createVerificationOTP({
       body: {
         email: parsedInputs.data.email,

@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import getLoggableUser from "@cdp/lib/getLoggableUser";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
-import getLoggableUser from "@/lib/auth/getLoggableUser";
 import updateUserAsBanned from "@/lib/forum/updateUserAsBanned";
 import pusher from "@/lib/pusher";
 import { User } from "@/lib/types";
@@ -33,13 +33,11 @@ export async function POST(
     const bannedUser = await updateUserAsBanned(values);
 
     if (!bannedUser) {
-      trace.push({ values });
+      trace.push({ bannedById: bannedBy.id, userId });
       throw new Error(`user (${bannedBy.id}) cannot ban user (${userId})`);
     }
 
-    trace.push({
-      bannedUser,
-    });
+    trace.push({ bannedUser: getLoggableUser(bannedUser) });
     await pusher.trigger(`users`, `user:ban`, bannedUser);
 
     trace.log();

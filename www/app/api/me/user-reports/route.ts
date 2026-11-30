@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import getLoggableUser from "@cdp/lib/getLoggableUser";
 import Trace from "@cdp/lib/trace";
 import { UserReport } from "@cdp/lib/types";
 import { UserReportInputSchema } from "@cdp/lib/validation";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
-import getLoggableUser from "@/lib/auth/getLoggableUser";
 import insertUserReport from "@/lib/forum/insertUserReport";
 
 export async function POST(req: NextRequest) {
@@ -30,7 +30,6 @@ export async function POST(req: NextRequest) {
     const parsedInputs = UserReportInputSchema.safeParse(payload);
 
     if (!parsedInputs.success) {
-      trace.push({ payload });
       trace.pushError(parsedInputs.error);
       trace.log(400);
       return NextResponse.json({ error: "requête invalide" }, { status: 400 });
@@ -45,7 +44,7 @@ export async function POST(req: NextRequest) {
     };
     const userReport = await insertUserReport(values);
 
-    trace.push({ userReport });
+    trace.push({ userReportId: userReport?.id });
     trace.log();
     return NextResponse.json<UserReport | undefined>(userReport, {
       status: 200,

@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     const payload = await req.json();
     const parsedInputs = UserReportInputSchema.safeParse(payload);
     if (!parsedInputs.success) {
-      trace.push([{ payload }, parsedInputs.error.message]);
+      trace.push(parsedInputs.error.message);
       throw new CustomError("bad_request", {}, 400);
     }
 
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
     });
     if (!userReport) throw new CustomError("unknown_error");
 
-    trace.push({ userReport });
+    trace.push({ userReportId: userReport.id });
     trace.log();
     return NextResponse.json<UserReport>(userReport, { status: 200 });
   } catch (error) {
