@@ -263,6 +263,7 @@ export default function OrganizationPage({
                         height={event.imageHeight ?? undefined}
                         alt=""
                         aria-hidden
+                        loading="lazy"
                         className="mx-auto w-full object-cover"
                       />
                     )}
