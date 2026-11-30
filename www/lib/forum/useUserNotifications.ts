@@ -1,10 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 
+import useMe from "../auth/useMe";
 import { UserNotifications } from "../types";
 
 export default function useUserNotifications() {
+  const { me } = useMe();
   const { data, error, isLoading } = useQuery({
     queryKey: ["me", "notifications"],
+    enabled: !!me,
     queryFn: async () => {
       const response = await fetch(`/api/me/notifications`, {
         method: "GET",
