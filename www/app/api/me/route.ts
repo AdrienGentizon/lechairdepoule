@@ -15,13 +15,10 @@ export async function GET(req: NextRequest) {
     trace.push(getLoggableUser(user));
 
     if (!user) {
-      trace.pushError("unauthorized");
-      trace.log(401);
-      return NextResponse.json({ error: "non autorisé" }, { status: 401 });
+      return NextResponse.json(null, { status: 200 });
     }
 
     const { email: _, ...publicUser } = user;
-    trace.log();
     return NextResponse.json<User>(publicUser, { status: 200 });
   } catch (error) {
     trace.pushError(error);

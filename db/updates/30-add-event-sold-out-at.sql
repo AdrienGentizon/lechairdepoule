@@ -1,0 +1,5 @@
+BEGIN;
+
+ALTER TABLE events ADD COLUMN sold_out_at TIMESTAMPTZ;
+
+COMMIT;

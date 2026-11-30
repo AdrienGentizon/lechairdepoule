@@ -72,25 +72,6 @@ export function getMonthSpanUTC(date?: Date | null) {
   };
 }
 
-export function getDateAndTimeInTimezone(dateStr: string, timeZone: string) {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(new Date(dateStr));
-  const getPart = (type: Intl.DateTimeFormatPartTypes) =>
-    parts.find((part) => part.type === type)?.value ?? "";
-
-  return {
-    date: `${getPart("year")}-${getPart("month")}-${getPart("day")}`,
-    time: `${getPart("hour")}:${getPart("minute")}`,
-  };
-}
-
 export function getValidDate(dateStr: string) {
   if (isNaN(new Date(dateStr).getTime())) return;
 

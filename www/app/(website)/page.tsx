@@ -1,11 +1,15 @@
 import { Suspense } from "react";
+import Markdown from "react-markdown";
 
 import type { Metadata } from "next";
+import Image from "next/image";
 
-import ContentfulEventItem from "@/components/EventsList/ContentfulEventItem";
+import { LOCALE } from "@cdp/lib/date";
+
+import EventItem from "@/components/EventsList/EventItem";
 import EventsList from "@/components/EventsList/EventsList";
-
-import getContentfulEvents from "../../queries/getContentfulEvents";
+import { PP_ORGANIZATION_ID } from "@/lib/const";
+import getCachedHomeEvents from "@/lib/events/getCachedHomeEvents";
 
 export const revalidate = 86400; // 24 * 60 * 60;
 
@@ -16,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const events = await getContentfulEvents();
+  const events = await getCachedHomeEvents();
   return (
     <Suspense>
       <h1 className="sr-only">Agenda des animations</h1>
@@ -27,7 +31,49 @@ export default async function Home() {
         }}
       >
         {events.map((event) => {
-          return <ContentfulEventItem key={event.id} event={event} />;
+          return (
+            <EventItem
+              key={event.id}
+              variant={
+                event.organizationId === PP_ORGANIZATION_ID ? "PP" : "CDP"
+              }
+              summary={{
+                title: event.title,
+                description: event.shortDescription,
+              }}
+              event={event}
+              image={
+                event.coverUrl &&
+                event.coverWidth &&
+                event.coverHeight && (
+                  <Image
+                    className="mx-auto h-min rounded"
+                    alt=""
+                    src={event.coverUrl}
+                    width={event.coverWidth}
+                    height={event.coverHeight}
+                    sizes="(max-width: 640px) 100dvw, 600px"
+                  />
+                )
+              }
+              details={
+                event.description && <Markdown>{event.description}</Markdown>
+              }
+              aria={{
+                title: [
+                  event.title,
+                  new Date(event.startDate).toLocaleDateString(LOCALE, {
+                    timeZone: "UTC",
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                  }),
+                ]
+                  .filter(Boolean)
+                  .join(", "),
+              }}
+            />
+          );
         })}
       </EventsList>
     </Suspense>

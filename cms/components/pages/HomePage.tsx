@@ -31,7 +31,9 @@ export default function HomePage() {
       <PageHeader heading={dictionary.organizations_h1}>
         {me.organizations.length > 0 && (
           <Dialog open={open} onOpenChange={setOpen}>
-            <Dialog.Trigger render={<Button className="ml-auto" />}>
+            <Dialog.Trigger
+              render={<Button className="ml-auto" variant={"secondary"} />}
+            >
               <PlusCircleIcon size={18} aria-hidden />
               {dictionary.organization_create}
             </Dialog.Trigger>

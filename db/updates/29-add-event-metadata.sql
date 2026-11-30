@@ -1,0 +1,5 @@
+BEGIN;
+
+ALTER TABLE events ADD COLUMN metadata JSONB NOT NULL DEFAULT '{}';
+
+COMMIT;
