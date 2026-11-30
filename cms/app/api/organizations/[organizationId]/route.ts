@@ -5,6 +5,7 @@ import getLoggableUser from "@cdp/lib/getLoggableUser";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
+import deleteOrganization from "@/lib/organization/deleteOrganization";
 import updateOrganization from "@/lib/organization/updateOrganization";
 import { Organization } from "@/lib/types";
 import { OrganizationInputSchema } from "@/lib/validation";
@@ -42,6 +43,34 @@ export async function PATCH(
     return NextResponse.json<Organization>(updatedOrganization, {
       status: 200,
     });
+  } catch (error) {
+    return CustomError.toResponse(error, trace);
+  }
+}
+
+export async function DELETE(
+  req: NextRequest,
+  { params }: { params: Promise<{ organizationId: string }> },
+) {
+  const { organizationId } = await params;
+  const trace = new Trace(req);
+  try {
+    const user = await getAuthenticatedUser();
+    if (!user || user.bannedAt) throw new CustomError("unauthorized", {}, 401);
+    trace.push(getLoggableUser(user));
+
+    const deletedOrganization = await deleteOrganization({
+      organizationId,
+      userId: user.id,
+    });
+    if (!deletedOrganization) {
+      trace.push({ organizationId });
+      throw new CustomError("not_found", {}, 404);
+    }
+
+    trace.push({ deletedOrganization });
+    trace.log();
+    return NextResponse.json(deletedOrganization, { status: 200 });
   } catch (error) {
     return CustomError.toResponse(error, trace);
   }

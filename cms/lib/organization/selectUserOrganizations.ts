@@ -8,7 +8,7 @@ export default async function selectUserOrganizations({
   return sql<
     {
       id: string;
-      type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | null;
+      type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER" | null;
       name: string;
       description: string | null;
       imageUrl: string | null;
@@ -20,6 +20,7 @@ export default async function selectUserOrganizations({
       street: string | null;
       createdAt: string;
       updatedAt: string;
+      isOwner: boolean;
     }[]
   >`
     SELECT
@@ -35,7 +36,8 @@ export default async function selectUserOrganizations({
       o.city,
       o.street,
       o.created_at::text,
-      o.updated_at::text
+      o.updated_at::text,
+      o.managed_by = u.id AS is_owner
     FROM organizations o, users u
     WHERE
       u.id = ${userId}

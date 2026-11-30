@@ -11,7 +11,7 @@ export default async function updateOrganization(
     await sql<
       {
         id: string;
-        type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | null;
+        type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER" | null;
         name: string;
         description: string | null;
         imageUrl: string | null;
@@ -23,6 +23,7 @@ export default async function updateOrganization(
         street: string | null;
         createdAt: string;
         updatedAt: string;
+        isOwner: boolean;
       }[]
     >`
     UPDATE organizations
@@ -52,6 +53,7 @@ export default async function updateOrganization(
       city,
       street,
       created_at::text,
-      updated_at::text;`
+      updated_at::text,
+      TRUE AS is_owner;`
   ).at(0);
 }

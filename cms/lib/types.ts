@@ -2,7 +2,7 @@ import { User } from "@cdp/lib/types";
 
 export type Organization = {
   id: string;
-  type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | null;
+  type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER" | null;
   name: string;
   description: string | null;
   imageUrl: string | null;
@@ -14,6 +14,7 @@ export type Organization = {
   street: string | null;
   createdAt: string;
   updatedAt: string;
+  isOwner: boolean;
 };
 
 export type Me = User & { organizations: Organization[] };

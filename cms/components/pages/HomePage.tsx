@@ -1,11 +1,21 @@
 "use client";
 
-import { ArrowRightIcon, PlusCircleIcon } from "@phosphor-icons/react";
+import {
+  ArrowRightIcon,
+  ClipboardTextIcon,
+  CrownSimpleIcon,
+  MicrophoneStageIcon,
+  PaintBrushIcon,
+  PlusCircleIcon,
+  QuestionMarkIcon,
+  SpeakerHifiIcon,
+} from "@phosphor-icons/react";
 
 import { useState } from "react";
 
 import Link from "next/link";
 
+import { LOCALE } from "@cdp/lib/date";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Button from "@cdp/ui/Button";
 import Dialog from "@cdp/ui/Dialog";
@@ -16,6 +26,14 @@ import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
 import OrganizationForm from "@/components/organization/OrganizationForm";
 import useCreateOrganization from "@/components/organization/useCreateOrganization";
+
+const organizationTypeIcons = {
+  VENUE: SpeakerHifiIcon,
+  BAND: MicrophoneStageIcon,
+  ARTIST: PaintBrushIcon,
+  BOOKER: ClipboardTextIcon,
+  OTHER: QuestionMarkIcon,
+};
 
 export default function HomePage() {
   const dictionary = useT(dictionaries);
@@ -78,21 +96,41 @@ export default function HomePage() {
         className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4"
       >
         {me.organizations.map((organization) => {
+          const type = organization.type ?? "OTHER";
+          const TypeIcon = organizationTypeIcons[type];
           return (
             <li
               key={organization.id}
-              className="has-focus-visible:outline-2 has-focus-visible:outline-offset-2 relative h-full min-h-32 rounded bg-neutral-50 p-4 text-neutral-900"
+              className="has-focus-visible:outline-2 has-focus-visible:outline-offset-2 relative flex h-full min-h-32 flex-col gap-1 rounded bg-neutral-50 p-4 text-neutral-900"
             >
-              <h2 className="font-medium">
+              <h2 className="inline-flex items-center gap-2 font-medium">
                 <Link
                   href={`/organizations/${organization.id}`}
                   className="outline-none after:absolute after:inset-0"
                 >
                   {organization.name}
                 </Link>
+                {organization.isOwner && (
+                  <span title={dictionary.organization_owner}>
+                    <CrownSimpleIcon size={18} aria-hidden />
+                    <span className="sr-only">
+                      {dictionary.organization_owner}
+                    </span>
+                  </span>
+                )}
               </h2>
-              <p className="text-sm lowercase text-neutral-500">
-                {organization.type}
+              <p className="inline-flex items-center gap-1 text-sm text-neutral-500">
+                <TypeIcon size={16} aria-hidden />
+                {dictionary.organization_types[type]}
+              </p>
+              <p className="mt-auto text-xs text-neutral-500">
+                {dictionary.organization_created_at(
+                  new Date(organization.createdAt).toLocaleDateString(LOCALE, {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  }),
+                )}
               </p>
               <ArrowRightIcon
                 size={24}

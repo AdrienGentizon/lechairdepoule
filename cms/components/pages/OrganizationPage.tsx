@@ -10,6 +10,7 @@ import {
 import { useState } from "react";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { LOCALE, getEventTime } from "@cdp/lib/date";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
@@ -31,6 +32,7 @@ import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
 import OrganizationForm from "@/components/organization/OrganizationForm";
+import useDeleteOrganization from "@/components/organization/useDeleteOrganization";
 import useUpdateOrganization from "@/components/organization/useUpdateOrganization";
 
 const TOS_HREF = "https://lechairdepoule.fr/forum/cgu";
@@ -49,6 +51,9 @@ export default function OrganizationPage({
     useUpdateEventStatus(organizationId);
   const { updateOrganization, isPending: isOrganizationPending } =
     useUpdateOrganization(organizationId);
+  const { deleteOrganization, isPending: isDeletePending } =
+    useDeleteOrganization(organizationId);
+  const router = useRouter();
 
   const [isEditOrganizationOpen, setIsEditOrganizationOpen] = useState(false);
 
@@ -152,6 +157,24 @@ export default function OrganizationPage({
                 });
               }}
             />
+            {organization.isOwner && (
+              <Button
+                variant="text"
+                className="ml-auto px-0 text-xs text-pink-400"
+                disabled={isDeletePending}
+                onClick={() => {
+                  const confirmed = window.confirm(
+                    dictionary.organization_delete_confirm(organization.name),
+                  );
+                  if (!confirmed) return;
+                  deleteOrganization(undefined, {
+                    onSuccess: () => router.push("/"),
+                  });
+                }}
+              >
+                {dictionary.organization_delete}
+              </Button>
+            )}
           </Dialog.Content>
         </Dialog>
       </PageHeader>

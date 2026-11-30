@@ -10,7 +10,7 @@ export default async function insertOrganization(
     await sql<
       {
         id: string;
-        type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | null;
+        type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER" | null;
         name: string;
         description: string | null;
         imageUrl: string | null;
@@ -22,6 +22,7 @@ export default async function insertOrganization(
         street: string | null;
         createdAt: string;
         updatedAt: string;
+        isOwner: boolean;
       }[]
     >`
     INSERT INTO
@@ -52,6 +53,7 @@ export default async function insertOrganization(
       city,
       street,
       created_at::text,
-      updated_at::text;`
+      updated_at::text,
+      TRUE AS is_owner;`
   ).at(0);
 }

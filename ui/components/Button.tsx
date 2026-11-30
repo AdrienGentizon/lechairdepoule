@@ -2,6 +2,8 @@ import { ComponentProps } from "react";
 
 import { type VariantProps, cva } from "class-variance-authority";
 
+import cn from "../lib/cn";
+
 export const buttonClassName = cva(
   "inline-flex h-fit text-sm font-medium rounded-sm cursor-pointer items-center justify-center gap-1 border px-8 py-1 disabled:cursor-default disabled:opacity-50 aria-disabled:cursor-default aria-disabled:opacity-50 transition-colors",
   {
@@ -30,7 +32,7 @@ export default function Button({
   ...props
 }: ComponentProps<"button"> & VariantProps<typeof buttonClassName>) {
   return (
-    <button className={buttonClassName({ variant, className })} {...props}>
+    <button className={cn(buttonClassName({ variant }), className)} {...props}>
       {children}
     </button>
   );
