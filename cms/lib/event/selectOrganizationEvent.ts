@@ -15,6 +15,7 @@ export default async function selectOrganizationEvent({
         id: string;
         type: "EVENT" | "RELEASE";
         title: string;
+        shortDescription: string | null;
         description: string | null;
         imageKey: string | null;
         imageWidth: number | null;
@@ -38,6 +39,7 @@ export default async function selectOrganizationEvent({
       e.id::text,
       e.type,
       e.title,
+      e.short_description,
       e.description,
       e.image_key,
       e.image_width,

@@ -41,6 +41,7 @@ export type Event = {
   id: string;
   type: "EVENT" | "RELEASE";
   title: string;
+  shortDescription: string | null;
   description: string | null;
   imageUrl: string | null;
   imageWidth: number | null;

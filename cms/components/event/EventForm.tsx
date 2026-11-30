@@ -94,6 +94,9 @@ export default function EventForm({
           {
             type: eventType,
             title: toNullableString(formData.get("title")) ?? "",
+            shortDescription: toNullableString(
+              formData.get("shortDescription"),
+            ),
             description: toNullableString(formData.get("description")) ?? "",
             startDate: toNullableString(formData.get("startDate")) ?? "",
             startTime: toNullableString(formData.get("startTime")),
@@ -137,6 +140,16 @@ export default function EventForm({
           defaultValue={defaultValue?.title}
           errors={errors.title}
           onResetError={() => resetError("title")}
+        />
+
+        <InputField
+          label="Description courte"
+          hint="150 caractères max."
+          id="shortDescription"
+          name="shortDescription"
+          defaultValue={defaultValue?.shortDescription ?? ""}
+          errors={errors.shortDescription}
+          onResetError={() => resetError("shortDescription")}
         />
 
         <div className="flex flex-col">

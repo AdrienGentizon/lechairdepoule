@@ -16,6 +16,7 @@ export default async function insertEvent(
         id: string;
         type: "EVENT" | "RELEASE";
         title: string;
+        shortDescription: string | null;
         description: string | null;
         imageKey: string | null;
         imageWidth: number | null;
@@ -36,10 +37,11 @@ export default async function insertEvent(
       }[]
     >`
     INSERT INTO
-      events (type, title, description, image_key, image_width, image_height, start_date, start_time, end_date, end_time, timezone, price, venue, url, organization_id, venue_id, created_by, visibility, published_at, created_at, updated_at)
+      events (type, title, short_description, description, image_key, image_width, image_height, start_date, start_time, end_date, end_time, timezone, price, venue, url, organization_id, venue_id, created_by, visibility, published_at, created_at, updated_at)
     SELECT
       ${inputs.type},
       ${inputs.title},
+      ${inputs.shortDescription},
       ${inputs.description},
       ${inputs.imageKey},
       ${inputs.imageWidth}::int,
@@ -68,6 +70,7 @@ export default async function insertEvent(
       id::text,
       type,
       title,
+      short_description,
       description,
       image_key,
       image_width,

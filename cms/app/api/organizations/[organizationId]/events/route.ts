@@ -89,6 +89,7 @@ export async function POST(
       createdBy: user.id,
       type: inputs.type,
       title: inputs.title,
+      shortDescription: inputs.shortDescription,
       description: inputs.description,
       startDate: inputs.startDate,
       startTime: inputs.startTime,

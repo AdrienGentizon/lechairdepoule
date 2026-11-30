@@ -34,6 +34,7 @@ export type OrganizationInput = z.infer<typeof OrganizationInputSchema>;
 export const EventInputSchema = z.object({
   type: z.enum(["EVENT", "RELEASE"]),
   title: z.string().trim().min(1).max(100),
+  shortDescription: nullableString(150),
   description: z.string().trim().min(1).max(500),
   startDate: z.iso.date(),
   startTime: nullableString(5).pipe(z.iso.time({ precision: -1 }).nullable()),

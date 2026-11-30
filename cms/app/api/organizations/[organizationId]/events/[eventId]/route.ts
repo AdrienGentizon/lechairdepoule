@@ -115,6 +115,7 @@ export async function PATCH(
       organizationId,
       userId: user.id,
       title: inputs.title,
+      shortDescription: inputs.shortDescription,
       description: inputs.description,
       startDate: inputs.startDate,
       startTime: inputs.startTime,
