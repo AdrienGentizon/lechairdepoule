@@ -6,9 +6,13 @@ import { isEventType } from "../types";
 export default async function selectEvents({
   from,
   to,
+  organizationIds,
+  excludedOrganizationIds,
 }: {
   from: string;
-  to?: string;
+  to: string;
+  organizationIds?: string[];
+  excludedOrganizationIds?: string[];
 }) {
   return (
     await sql<
@@ -63,11 +67,10 @@ export default async function selectEvents({
       JOIN public.users u ON e.created_by = u.id
     WHERE
       e.deleted_at IS NULL
-      AND (
-        ${to ?? null}::timestamptz IS NULL
-        OR e.start_date <= (${to ?? null}::timestamptz AT TIME ZONE 'UTC')::date
-      )
+      AND e.start_date <= (${to}::timestamptz AT TIME ZONE 'UTC')::date
       AND COALESCE(e.end_date, e.start_date) >= (${from}::timestamptz AT TIME ZONE 'UTC')::date
+      ${organizationIds ? sql`AND e.organization_id IN ${sql(organizationIds)}` : sql``}
+      ${excludedOrganizationIds ? sql`AND e.organization_id NOT IN ${sql(excludedOrganizationIds)}` : sql``}
     ORDER BY
       e.start_date ASC,
       e.start_time ASC NULLS FIRST;`

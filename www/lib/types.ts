@@ -77,11 +77,6 @@ export function isEventType(
   );
 }
 
-export type ContentfulEvent = Event & {
-  shortDescription: string | null;
-  atPeinePerdue: boolean;
-};
-
 export type Conversation = {
   id: string;
   type: "TOPIC";

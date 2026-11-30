@@ -1,10 +1,9 @@
 import { putObject, toOrganizationObjectKey } from "@cdp/lib/s3";
 import { Result } from "@cdp/lib/types";
 
+import { CDP_ORGANIZATION_ID, PP_ORGANIZATION_ID } from "@/lib/const";
 import sql from "@/lib/db";
 
-const CDP_ORGANIZATION_ID = "35";
-const PP_ORGANIZATION_ID = "37";
 const CONTENTFUL_TIMEZONE = "Europe/Paris";
 const MAX_DIMENSION_IN_PIXELS = 1200;
 const WEBP_QUALITY = 80;

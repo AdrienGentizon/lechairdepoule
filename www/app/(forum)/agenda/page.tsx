@@ -7,7 +7,7 @@ import CreateEventButton from "@/components/CreateEventButton/CreateEventButton"
 import EventItem from "@/components/EventsList/EventItem";
 import EventsList from "@/components/EventsList/EventsList";
 import TextParser from "@/components/TextParser";
-import getCachedEvents from "@/lib/events/getChachedEvents";
+import getCachedAgendaEvents from "@/lib/events/getCachedAgendaEvents";
 
 export const metadata: Metadata = {
   title: "Agenda",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AgendaPage() {
-  const events = await getCachedEvents();
+  const events = await getCachedAgendaEvents();
 
   return (
     <>
