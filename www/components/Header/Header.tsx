@@ -6,7 +6,8 @@ import AgendaPNG from "@/public/agenda.png";
 import ContactPNG from "@/public/contact.png";
 import ForumPNG from "@/public/forum.png";
 import HorsLesMursPNG from "@/public/hors-les-murs.png";
-import PochetteDeLaSemaine from "@/public/pochette-de-la-semaine.png";
+import MJCPNG from "@/public/mjc.png";
+import PochetteDeLaSemainePNG from "@/public/pochette-de-la-semaine.png";
 
 import LogoSite from "../png/LogoSite";
 import HeaderClientLogic from "./HeaderClientLogic";
@@ -40,8 +41,14 @@ const navItems = [
     "data-nav-link-overlay": "/agenda",
   },
   {
+    href: "/mjc",
+    src: MJCPNG,
+    alt: "La M.J.C.",
+    "data-nav-link-overlay": "/mjc",
+  },
+  {
     href: "/album-covers",
-    src: PochetteDeLaSemaine,
+    src: PochetteDeLaSemainePNG,
     alt: "La pochette de la semaine",
     "data-nav-link-overlay": "/album-covers",
   },
@@ -51,7 +58,7 @@ export default function Header({ variant }: { variant?: "relative" }) {
   return (
     <header
       className={cn(
-        "portrait:max-w-dvw z-20 w-full bg-black pb-4 sm:max-w-2xl",
+        "max-w-dvw z-20 w-full bg-black sm:max-w-2xl",
         variant === "relative" && "relative",
       )}
     >
@@ -59,11 +66,14 @@ export default function Header({ variant }: { variant?: "relative" }) {
         <LogoSite />
       </Link>
       <HeaderClientLogic />
-      <nav aria-labelledby="nav-main-label">
+      <nav
+        aria-labelledby="nav-main-label"
+        className="relative overflow-x-auto py-4"
+      >
         <span id="nav-main-label" className="sr-only">
           Navigation principale
         </span>
-        <ul className="flex items-center justify-center gap-4 pt-4 text-sm font-light uppercase">
+        <ul className="mx-auto grid w-fit auto-cols-max grid-flow-col items-center gap-4 px-4 text-sm font-light uppercase">
           {navItems.map((item) => (
             <li key={item.href}>
               <Link href={item.href}>
@@ -71,7 +81,7 @@ export default function Header({ variant }: { variant?: "relative" }) {
                   <Image
                     src={item.src}
                     alt={item.alt}
-                    className="h-6 w-auto object-contain landscape:h-10"
+                    className="h-8 w-auto object-contain"
                     aria-hidden
                   />
                   <div

@@ -35,7 +35,7 @@ export const EventInputSchema = z.object({
   type: z.enum(["EVENT", "RELEASE"]),
   title: z.string().trim().min(1).max(100),
   shortDescription: nullableString(150),
-  description: z.string().trim().min(1).max(500),
+  description: z.string().trim().min(1).max(5000),
   startDate: z.iso.date(),
   startTime: nullableString(5).pipe(z.iso.time({ precision: -1 }).nullable()),
   endDate: nullableString(10).pipe(z.iso.date().nullable()),

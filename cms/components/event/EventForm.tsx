@@ -168,7 +168,7 @@ export default function EventForm({
           />
           <HintOrErrorMessage
             id="description"
-            hint="500 caractères max."
+            hint="5000 caractères max."
             errors={errors.description ?? []}
           />
         </div>

@@ -15,9 +15,12 @@ export default function contentful() {
   return client;
 }
 
-export type EntryTag = "contact" | "randomBackground";
+export type EntryTag = "contact" | "randomBackground" | "mjc";
 export type CollectionTag =
-  "eventCollection" | "itemCollection" | "albumCoverCollection";
+  | "eventCollection"
+  | "itemCollection"
+  | "albumCoverCollection"
+  | "videoCollection";
 
 type CollectionData<K extends CollectionTag, T = unknown> = {
   data?: Record<
