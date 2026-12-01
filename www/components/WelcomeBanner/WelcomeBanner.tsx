@@ -83,7 +83,7 @@ export default function WelcomeBanner() {
         <Link
           referrerPolicy="no-referrer"
           target="_blank"
-          href="/forum/cgu"
+          href="/legal"
           className="text-xs text-neutral-400 underline"
         >
           {`CGU`}

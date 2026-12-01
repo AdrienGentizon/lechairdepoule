@@ -35,7 +35,7 @@ import OrganizationForm from "@/components/organization/OrganizationForm";
 import useDeleteOrganization from "@/components/organization/useDeleteOrganization";
 import useUpdateOrganization from "@/components/organization/useUpdateOrganization";
 
-const TOS_HREF = "https://lechairdepoule.fr/forum/cgu";
+const TOS_HREF = "https://www.lechairdepoule.fr/legal";
 
 export default function OrganizationPage({
   organizationId,

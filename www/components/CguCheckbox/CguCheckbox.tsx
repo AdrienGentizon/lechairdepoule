@@ -1,6 +1,6 @@
 import { InputHTMLAttributes, useState } from "react";
 
-import forumCgu from "@cdp/lib/legal/forum/cgu";
+import wwwCgu from "@cdp/lib/legal/www/cgu";
 import Dialog from "@cdp/ui/Dialog";
 import MarkdownRenderer from "@cdp/ui/MarkdownRenderer";
 
@@ -30,7 +30,7 @@ export default function CguCheckbox({
               Lecture des conditions générales d&apos;utilisation du service
             </Dialog.Description>
             <div className="min-h-0 overflow-y-scroll">
-              <MarkdownRenderer content={forumCgu} />
+              <MarkdownRenderer content={wwwCgu} />
             </div>
             <footer className="flex flex-col gap-1">
               <button

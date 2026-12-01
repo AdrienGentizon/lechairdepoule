@@ -1,7 +1,7 @@
 import {
   BANNED_USER_RETENTION_IN_YEARS,
   INACTIVE_ACCOUNT_RETENTION_IN_YEARS,
-} from "@cdp/lib/legal/forum/cgu";
+} from "@cdp/lib/legal/www/cgu";
 
 import sql from "@/lib/db";
 

@@ -8,7 +8,7 @@ const PUBLIC_PATHS = [
   "/agenda",
   "/album-covers",
   "/forum",
-  "/forum/cgu",
+  "/legal",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

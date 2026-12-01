@@ -147,7 +147,7 @@ export default function CreateTopicForm({
             >
               Je m&apos;engage à respecter les{" "}
               <Link
-                href={`/forum/cgu`}
+                href={`/legal`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-purple-300 underline transition-colors hover:text-purple-400"

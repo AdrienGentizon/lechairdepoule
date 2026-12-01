@@ -1,4 +1,4 @@
-import { BANNED_USER_RETENTION_IN_YEARS } from "@cdp/lib/legal/forum/cgu";
+import { BANNED_USER_RETENTION_IN_YEARS } from "@cdp/lib/legal/www/cgu";
 
 import sql from "@/lib/db";
 

@@ -93,6 +93,9 @@
   body {
     @apply bg-background font-body text-foreground;
   }
+  .prose a {
+    @apply underline transition-colors hover:text-purple-300;
+  }
   *:focus-visible {
     @apply outline-none ring-1 ring-purple-500 ring-offset-2 ring-offset-purple-400;
   }

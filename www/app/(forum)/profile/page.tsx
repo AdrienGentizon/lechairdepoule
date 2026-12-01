@@ -134,7 +134,7 @@ function UserPage({ me }: { me: User }) {
           {`Conditions générales d'utilisation`}
         </h2>
         <Link
-          href={`/forum/cgu`}
+          href={`/legal`}
           className="inline-flex items-center gap-1 text-sm hover:text-purple-300"
         >
           <span className="underline">Lire les CGU</span>

@@ -12,7 +12,7 @@ import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
 
-const TOS_HREF = "https://lechairdepoule.fr/forum/cgu";
+const TOS_HREF = "https://www.lechairdepoule.fr/legal";
 
 export default function EventPage({
   organizationId,

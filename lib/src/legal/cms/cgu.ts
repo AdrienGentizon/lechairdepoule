@@ -5,146 +5,106 @@ const PUBLISHER = "Adrien Gentizon EI";
 const PUBLISHER_DETAILS =
   "Adrien Gentizon EI, entrepreneur individuel, 147 rue Oberkampf, 75011 Paris, SIRET 891 530 354 00028";
 const PUBLICATION_DIRECTOR = "Adrien Gentizon";
-const DATABASE_HOST = "Neon (serveurs situés à Francfort, Union européenne)";
 const INACTIVE_ACCOUNT_RETENTION = "1 an";
 
-const cmsCgu = `# Conditions Générales d'Utilisation de l'Agenda
+const cmsCgu = `# Mentions légales et conditions d'utilisation de l'Agenda
 
 **Dernière mise à jour : ${PUBLISHED_AT}**
 
----
+## En bref
 
-## 1. Objet et Acceptation des CGU
+- **L'Agenda** permet aux organisateurs (lieux, groupes, artistes, bookers) de publier leurs événements, diffusés ensuite sur des sites partenaires comme celui du Chair de Poule.
+- **Pas de publicité, pas de cookie de suivi.** Aucune donnée n'est vendue ni partagée à des fins commerciales.
+- **Nous avons seulement besoin** de votre email (pour vous envoyer un code de connexion) et d'un pseudo.
+- **Un seul cookie**, pour garder votre session ouverte.
+- **Les événements publiés sont publics** et vous êtes responsable de leur contenu.
+- **Votre compte est supprimé** après ${INACTIVE_ACCOUNT_RETENTION} sans connexion.
+- **Une question, une demande de suppression ?** Écrivez-nous à ${CONTACT_LINK}.
 
-### Préambule
-
-L'Agenda est un service édité par ${PUBLISHER}, ci-après dénommé « l'Éditeur ». Il permet aux organisateurs (lieux, groupes, artistes, bookers) de créer une organisation et de publier leurs événements et sorties, afin qu'ils soient diffusés sur les sites partenaires de l'Éditeur, notamment le site du Chair de Poule.
-
-L'utilisation de l'Agenda vaut acceptation sans réserve des présentes Conditions Générales d'Utilisation (CGU).
-
-### Modification des CGU
-
-Les CGU peuvent être modifiées à tout moment. Les utilisateurs en seront informés par email ou via une notification sur l'Agenda. La poursuite de l'utilisation du service après modification vaut acceptation des nouvelles conditions.
+Le détail complet figure ci-dessous.
 
 ---
 
-## 2. Compte et Identification
+## 1. Qui sommes-nous
 
-### Données requises
+L'Agenda est édité par ${PUBLISHER_DETAILS}.
 
-Pour utiliser l'Agenda, l'utilisateur fournit :
-
-- Un **email valide**, utilisé pour recevoir un code de connexion à usage unique.
-- Un **pseudo**.
-
-Un **cookie d'authentification** est déposé dans votre navigateur pour maintenir votre session. Strictement nécessaire au fonctionnement du service, il n'est pas soumis à consentement.
-
-### Responsabilités de l'utilisateur
-
-- L'utilisateur garantit que les informations fournies sont exactes et à jour.
-- L'utilisateur est responsable de la sécurité de son compte et s'engage à ne pas partager l'accès à sa boîte email ni ses codes de connexion.
-- L'utilisateur garantit être habilité à représenter les organisations qu'il crée.
+- **Directeur de la publication** : ${PUBLICATION_DIRECTOR}
+- **Hébergeur** : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis
+- **Contact** : ${CONTACT_LINK}
 
 ---
 
-## 3. Publication des Événements
+## 2. Vos données personnelles
 
-### Contenu publié
+Le responsable du traitement est ${PUBLISHER}.
 
-L'utilisateur s'engage à publier des informations exactes (dates, lieux, descriptions, visuels) et à les mettre à jour en cas de changement ou d'annulation.
+### Ce que nous collectons et pourquoi
 
-Il est interdit de publier :
+- **Email** : vous envoyer un code de connexion à usage unique et vous contacter au sujet du service (exécution des CGU).
+- **Pseudo** : vous identifier au sein de l'Agenda (exécution des CGU).
+- **Organisations, événements, images** : publier et diffuser vos événements (exécution des CGU).
+- **Cookie d'authentification** : garder votre session ouverte (exécution des CGU). Strictement nécessaire, il n'est pas soumis à consentement.
+- **Signalements** : améliorer et sécuriser le service (intérêt légitime).
 
-- Des contenus illégaux, haineux, discriminatoires ou contraires à l'ordre public.
-- Des contenus sans lien avec des événements culturels ou musicaux.
-- Des contenus protégés (textes, images, logos) sans l'autorisation de leurs ayants droit.
+### Combien de temps nous les gardons
 
-### Diffusion
+- **Compte** : tant que vous êtes actif, puis suppression ${INACTIVE_ACCOUNT_RETENTION} après votre dernière connexion.
+- **Organisations et événements** : tant que le compte existe, ou jusqu'à ce que vous les supprimiez.
 
-En publiant un événement, l'utilisateur autorise l'Éditeur à l'afficher sur l'Agenda et à le diffuser sur ses sites partenaires.
+### Qui y a accès
 
-### Modération
-
-L'Éditeur se réserve le droit de dépublier ou supprimer tout contenu non conforme aux CGU, et de suspendre le compte d'un utilisateur en cas de manquement. Ces décisions peuvent être contestées à l'adresse ${CONTACT_LINK}.
-
----
-
-## 4. Propriété Intellectuelle
-
-- L'utilisateur reste propriétaire de ses contenus mais accorde à l'Éditeur une licence non exclusive et gratuite pour les afficher, les adapter au format des supports de diffusion et les diffuser sur l'Agenda et ses sites partenaires, pour la durée de leur publication.
-- L'Agenda, son code et son interface sont la propriété de l'Éditeur.
-
----
-
-## 5. Protection des Données Personnelles
-
-### Responsable du traitement
-
-${PUBLISHER}, joignable à l'adresse ${CONTACT_LINK}.
-
-### Données collectées et finalités
-
-| Données | Finalité | Base légale |
-| --- | --- | --- |
-| Email | Connexion par code à usage unique, contact lié au service | Exécution des CGU |
-| Pseudo | Identification au sein de l'Agenda | Exécution des CGU |
-| Organisations, événements, images | Publication et diffusion des événements | Exécution des CGU |
-| Cookie d'authentification | Maintien de la session | Exécution des CGU |
-| Signalements | Amélioration et sécurité du service | Intérêt légitime |
-
-### Destinataires et prestataires
-
-Les données sont accessibles uniquement à l'Éditeur, ainsi qu'aux prestataires techniques suivants, agissant pour son compte :
-
-- Vercel (hébergement du site)
-- ${DATABASE_HOST} (base de données)
-- Cloudflare R2 (stockage des images)
-- Resend (envoi des emails de connexion)
+Seuls nous et nos prestataires techniques (hébergement, base de données, stockage des images, envoi d'emails), qui agissent pour notre compte.
 
 Certains de ces prestataires sont situés aux États-Unis. Ces transferts sont encadrés par le Data Privacy Framework UE–États-Unis ou par des clauses contractuelles types de la Commission européenne.
 
-Les événements publiés sont publics par nature. Aucune donnée n'est vendue ni utilisée à des fins publicitaires.
+### Vos droits
 
-### Durées de conservation
+Conformément au RGPD, vous pouvez accéder à vos données, les rectifier, les effacer, en limiter l'utilisation, les récupérer ou vous opposer à leur traitement.
 
-- **Compte** : tant que l'utilisateur est actif, puis suppression ${INACTIVE_ACCOUNT_RETENTION} après la dernière connexion.
-- **Organisations et événements** : tant que le compte existe, ou jusqu'à leur suppression par l'utilisateur.
+Pour exercer ces droits ou supprimer votre compte, écrivez-nous à ${CONTACT_LINK}. Nous répondons sous un mois maximum.
 
-### Droits des utilisateurs
-
-Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition sur vos données.
-
-Pour exercer ces droits ou supprimer votre compte, écrivez à ${CONTACT_LINK}. Nous répondons dans un délai d'un mois maximum.
-
-Vous pouvez également introduire une réclamation auprès de la CNIL (www.cnil.fr).
+En cas de désaccord, vous pouvez saisir la CNIL (www.cnil.fr).
 
 ---
 
-## 6. Responsabilités
+## 3. Utiliser l'Agenda
 
-### Responsabilité de l'Éditeur
+### Accepter les conditions
 
-- L'Éditeur met tout en œuvre pour assurer la disponibilité et la sécurité de l'Agenda, sans pouvoir garantir l'absence d'interruption.
-- L'Éditeur ne peut être tenu responsable en cas de perte de données, d'indisponibilité technique ou d'erreur dans les informations publiées par les utilisateurs.
+- Pour utiliser l'Agenda, vous devez accepter les présentes conditions.
+- Nous pouvons les modifier à tout moment. En cas de modification substantielle, nous vous demandons de les accepter à nouveau lors de votre prochaine visite, avant de continuer à utiliser l'Agenda.
 
-### Responsabilité de l'utilisateur
+### Votre compte
 
-- L'utilisateur est seul responsable des contenus qu'il publie et de leur conformité à la loi.
+Vous vous engagez à fournir des informations exactes, à garder l'accès à votre boîte email et vos codes de connexion pour vous, et à n'agir qu'au nom des organisations que vous êtes habilité à représenter.
+
+### Publier des événements
+
+Vous vous engagez à publier des informations exactes (dates, lieux, descriptions, visuels) et à les mettre à jour en cas de changement ou d'annulation.
+
+Sont interdits :
+
+- les contenus illégaux, haineux, discriminatoires ou contraires à l'ordre public ;
+- les contenus sans lien avec des événements culturels ou musicaux ;
+- les contenus protégés (textes, images, logos) sans l'autorisation de leurs ayants droit.
+
+### Modération
+
+Nous pouvons dépublier ou supprimer tout contenu qui ne respecte pas ces règles, et suspendre un compte en cas de manquement. Vous pouvez contester ces décisions à ${CONTACT_LINK}.
+
+### Vos contenus et les nôtres
+
+- Vous restez propriétaire de vos contenus, mais vous nous accordez une licence non exclusive et gratuite pour les afficher, les adapter au format des supports de diffusion et les diffuser sur l'Agenda et ses sites partenaires, pour la durée de leur publication.
+- L'Agenda, son code et son interface nous appartiennent.
 
 ---
 
-## 7. Loi Applicable et Litiges
+## 4. Responsabilités et litiges
 
-Les présentes CGU sont régies par le droit français. En cas de litige, une tentative de résolution à l'amiable sera privilégiée. À défaut, les tribunaux français seront compétents.
-
----
-
-## 8. Mentions légales
-
-- **Éditeur** : ${PUBLISHER_DETAILS}
-- **Contact** : ${CONTACT_LINK}
-- **Directeur de la publication** : ${PUBLICATION_DIRECTOR}
-- **Hébergeur** : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis
+- Nous faisons de notre mieux pour que l'Agenda soit disponible et sûr, mais nous ne pouvons pas garantir l'absence d'interruption, ni être tenus responsables d'une perte de données, d'une indisponibilité technique ou d'erreurs dans les informations publiées par les utilisateurs.
+- Vous êtes seul responsable des contenus que vous publiez et de leur conformité à la loi.
+- Ces conditions sont régies par le droit français. En cas de litige, nous privilégions une solution à l'amiable ; à défaut, les tribunaux français sont compétents.
 `;
 
 export default cmsCgu;
