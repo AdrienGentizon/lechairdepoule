@@ -2,10 +2,9 @@ import { InputHTMLAttributes, useState } from "react";
 
 import forumCgu from "@cdp/lib/legal/forum/cgu";
 import Dialog from "@cdp/ui/Dialog";
+import MarkdownRenderer from "@cdp/ui/MarkdownRenderer";
 
 import { cn } from "@/lib/utils";
-
-import MarkdownRenderer from "../MarkDownRenderer/MarkDownRenderer";
 
 export default function CguCheckbox({
   ...props

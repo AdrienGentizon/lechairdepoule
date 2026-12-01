@@ -2,7 +2,7 @@ import ReactMarkdown from "react-markdown";
 
 import remarkGfm from "remark-gfm";
 
-import { cn } from "@/lib/utils";
+import cn from "../lib/cn";
 
 interface MarkdownRendererProps {
   content: string;
@@ -60,12 +60,7 @@ export default function MarkdownRenderer({
             );
           },
           a: ({ href, children }) => (
-            <a
-              href={href}
-              className="text-blue-600 underline transition-colors hover:text-blue-800 hover:no-underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href={href} target="_blank" rel="noopener noreferrer">
               {children}
             </a>
           ),

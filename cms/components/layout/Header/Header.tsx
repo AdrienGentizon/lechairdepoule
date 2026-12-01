@@ -14,7 +14,7 @@ export default async function Header() {
         <Image
           src={AgendaPNG}
           alt=""
-          className="h-12 object-contain"
+          className="h-12 w-min object-contain"
           aria-hidden
         />
         <span className="sr-only">Agenda</span>

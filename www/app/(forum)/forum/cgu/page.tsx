@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 
 import forumCgu from "@cdp/lib/legal/forum/cgu";
-
-import MarkdownRenderer from "@/components/MarkDownRenderer/MarkDownRenderer";
+import MarkdownRenderer from "@cdp/ui/MarkdownRenderer";
 
 export const metadata: Metadata = {
   title: "Conditions générales d'utilisation",
