@@ -58,15 +58,28 @@ function Content({
   className,
   children,
   closable = true,
+  variant = "default",
   ...props
-}: ComponentProps<typeof BaseDialog.Popup> & { closable?: boolean }) {
+}: ComponentProps<typeof BaseDialog.Popup> & {
+  closable?: boolean;
+  variant?: "default" | "immersive";
+}) {
+  const isImmersive = variant === "immersive";
   return (
     <BaseDialog.Portal>
-      <BaseDialog.Backdrop className="data-ending-style:opacity-0 data-starting-style:opacity-0 fixed inset-0 min-h-dvh bg-black opacity-50 transition-opacity duration-150 supports-[-webkit-touch-callout:none]:absolute" />
+      <BaseDialog.Backdrop
+        className={cn(
+          "data-ending-style:opacity-0 data-starting-style:opacity-0 fixed inset-0 min-h-dvh bg-black transition-opacity duration-150 supports-[-webkit-touch-callout:none]:absolute",
+          !isImmersive && "opacity-50",
+          isImmersive && "opacity-90",
+        )}
+      />
       <BaseDialog.Popup
         className={cn(
-          "grid max-h-[90dvh] w-full max-w-[90dvw] grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-4 landscape:max-w-xl",
-          "data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-sm border border-neutral-500 bg-neutral-900 p-4 text-white transition-[scale,opacity] duration-100 ease-out",
+          "data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white transition-[scale,opacity] duration-100 ease-out",
+          !isImmersive &&
+            "grid max-h-[90dvh] w-full max-w-[90dvw] grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-4 rounded-sm border border-neutral-500 bg-neutral-900 p-4 landscape:max-w-xl",
+          isImmersive && "portrait:w-dvw",
           className,
         )}
         {...props}
@@ -74,7 +87,7 @@ function Content({
         {children}
         {closable && (
           <BaseDialog.Close className="absolute right-4 top-4 cursor-pointer opacity-70 transition-opacity hover:opacity-100">
-            <XIcon aria-hidden />
+            <XIcon aria-hidden className={cn(isImmersive && "size-8")} />
             <span className="sr-only">Fermer</span>
           </BaseDialog.Close>
         )}

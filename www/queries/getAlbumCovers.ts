@@ -14,12 +14,15 @@ type Picture = {
 type RawAlbumCover = {
   sys: { id: string };
   title: string;
+  credits: string | null;
   picture: Picture | null;
 };
 
 export type AlbumCover = RawAlbumCover & { picture: Picture };
 
 const PAGE_SIZE = 100;
+
+const FAVOURITE_COVER_ID = "2YLKidYf4f0WiLORwhBbBz";
 
 async function fetchAlbumCoversPage(skip: number) {
   const collection = (
@@ -33,6 +36,7 @@ async function fetchAlbumCoversPage(skip: number) {
             id
           }
           title
+          credits
           picture {
             sys {
               id
@@ -72,7 +76,11 @@ export default async function getAlbumCovers() {
   const remainingPages = await Promise.all(
     getRemainingSkips(firstPage.total).map(fetchAlbumCoversPage),
   );
-  return [firstPage, ...remainingPages]
+  const covers = [firstPage, ...remainingPages]
     .flatMap((page) => page.items)
     .filter(hasPicture);
+  return [
+    ...covers.filter((cover) => cover.sys.id === FAVOURITE_COVER_ID),
+    ...covers.filter((cover) => cover.sys.id !== FAVOURITE_COVER_ID),
+  ];
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 
+import AlbumCoverDialog from "@/components/AlbumCoverDialog/AlbumCoverDialog";
 import ContentfulImage from "@/components/ContentfulImage";
 import { cn } from "@/lib/utils";
 import getAlbumCovers from "@/queries/getAlbumCovers";
@@ -29,8 +29,6 @@ function getLoadingProps(isFirstChild: boolean) {
 }
 
 export default async function AlbumCoversPage() {
-  if (process.env.NODE_ENV !== "development") return notFound();
-
   const albumCovers = await getAlbumCovers();
 
   return (
@@ -48,14 +46,20 @@ export default async function AlbumCoversPage() {
                   isFirstChild && "col-span-full",
                 )}
               >
-                <ContentfulImage
-                  src={albumCover.picture.url}
-                  alt={`${albumCover.title} remake`}
-                  width={albumCover.picture.width}
-                  height={albumCover.picture.height}
-                  sizes={isFirstChild ? FIRST_CHILD_IMAGE_SIZES : IMAGE_SIZES}
-                  {...getLoadingProps(isFirstChild)}
-                />
+                <AlbumCoverDialog
+                  picture={albumCover.picture}
+                  title={albumCover.title}
+                  credits={albumCover.credits}
+                >
+                  <ContentfulImage
+                    src={albumCover.picture.url}
+                    alt={`${albumCover.title} remake`}
+                    width={albumCover.picture.width}
+                    height={albumCover.picture.height}
+                    sizes={isFirstChild ? FIRST_CHILD_IMAGE_SIZES : IMAGE_SIZES}
+                    {...getLoadingProps(isFirstChild)}
+                  />
+                </AlbumCoverDialog>
               </li>
             );
           })}

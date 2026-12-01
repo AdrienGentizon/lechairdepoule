@@ -39,15 +39,13 @@ const navItems = [
     alt: "Hors les murs",
     "data-nav-link-overlay": "/agenda",
   },
-];
-
-if (process.env.NODE_ENV === "development")
-  navItems.push({
+  {
     href: "/album-covers",
     src: PochetteDeLaSemaine,
     alt: "La pochette de la semaine",
     "data-nav-link-overlay": "/album-covers",
-  });
+  },
+];
 
 export default function Header({ variant }: { variant?: "relative" }) {
   return (
