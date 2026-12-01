@@ -16,18 +16,20 @@ export default function PageHeader({
   navBack?: { href: string; label: string; landmarkLabel: string };
 }) {
   return (
-    <header className="inline-flex items-center gap-4">
-      {navBack && (
-        <nav aria-label={navBack.landmarkLabel}>
-          <Link href={navBack.href}>
-            <ArrowLeftIcon size={24} aria-hidden />
-            <span className="sr-only">{navBack.label}</span>
-          </Link>
-        </nav>
-      )}
-      <div className="mr-auto">
-        <h1 className="text-2xl font-thin uppercase">{heading}</h1>
-        {subHeading}
+    <header className="flex flex-col gap-4 sm:flex-row sm:items-center">
+      <div className="mr-auto flex items-center gap-4">
+        {navBack && (
+          <nav aria-label={navBack.landmarkLabel}>
+            <Link href={navBack.href}>
+              <ArrowLeftIcon size={24} aria-hidden />
+              <span className="sr-only">{navBack.label}</span>
+            </Link>
+          </nav>
+        )}
+        <div>
+          <h1 className="text-2xl font-thin uppercase">{heading}</h1>
+          {subHeading}
+        </div>
       </div>
       {children}
     </header>

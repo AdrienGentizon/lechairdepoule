@@ -76,7 +76,7 @@ export default function OrganizationPage({
   }
 
   return (
-    <Main>
+    <Main className="relative grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-y-auto">
       <PageHeader
         heading={organization.name}
         navBack={{
@@ -197,7 +197,7 @@ export default function OrganizationPage({
         </div>
       )}
       {events.length > 0 && (
-        <ul role="list" className="flex flex-col pb-4 pt-6">
+        <ul role="list" className="flex flex-col overflow-y-auto pb-4 pt-6">
           {events.map((event) => {
             return (
               <li

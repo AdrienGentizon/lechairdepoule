@@ -45,13 +45,11 @@ export default function HomePage() {
   if (!me) return null;
 
   return (
-    <Main>
+    <Main className="grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-y-auto">
       <PageHeader heading={dictionary.organizations_h1}>
         {me.organizations.length > 0 && (
           <Dialog open={open} onOpenChange={setOpen}>
-            <Dialog.Trigger
-              render={<Button className="ml-auto" variant={"secondary"} />}
-            >
+            <Dialog.Trigger render={<Button variant={"secondary"} />}>
               <PlusCircleIcon size={18} aria-hidden />
               {dictionary.organization_create}
             </Dialog.Trigger>
@@ -93,7 +91,7 @@ export default function HomePage() {
       )}
       <ul
         role="list"
-        className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4"
+        className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4 overflow-y-auto"
       >
         {me.organizations.map((organization) => {
           const type = organization.type ?? "OTHER";
