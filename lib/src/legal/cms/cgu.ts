@@ -13,9 +13,9 @@ const cmsCgu = `# Mentions légales et conditions d'utilisation de l'Agenda
 
 ## En bref
 
-- **L'Agenda** permet aux organisateurs (lieux, groupes, artistes, bookers) de publier leurs événements, diffusés ensuite sur des sites partenaires comme celui du Chair de Poule.
-- **Pas de publicité, pas de cookie de suivi.** Aucune donnée n'est vendue ni partagée à des fins commerciales.
-- **Nous avons seulement besoin** de votre email (pour vous envoyer un code de connexion) et d'un pseudo.
+On ne collecte que le strict nécessaire au bon fonctionnement de votre site préféré.
+
+- **Nous avons seulement besoin** de votre email (pour vous envoyer un code de connexion) et d'un pseudo (visible publiquement).
 - **Un seul cookie**, pour garder votre session ouverte.
 - **Les événements publiés sont publics** et vous êtes responsable de leur contenu.
 - **Votre compte est supprimé** après ${INACTIVE_ACCOUNT_RETENTION} sans connexion.

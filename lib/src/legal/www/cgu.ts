@@ -23,7 +23,8 @@ const wwwCgu = `# Mentions légales et conditions d'utilisation
 
 ## En bref
 
-- **Pas de publicité, pas de cookie de suivi.** Aucune donnée n'est vendue ni partagée à des fins commerciales.
+On ne collecte que le strict nécessaire au bon fonctionnement de votre site préféré.
+
 - **Mesure d'audience anonyme** : nous comptons les visites sans cookie et sans conserver votre adresse IP.
 - **Sur le forum**, nous avons seulement besoin de votre email (pour vous envoyer un code de connexion) et d'un pseudo (visible publiquement).
 - **Un seul cookie**, pour garder votre session ouverte sur le forum.
