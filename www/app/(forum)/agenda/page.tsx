@@ -35,7 +35,7 @@ export default async function AgendaPage() {
               variant="HORS_LES_MURS"
               summary={{
                 title: event.title,
-                description: event.venue,
+                description: event.venue ?? event.shortDescription,
               }}
               event={event}
               image={
