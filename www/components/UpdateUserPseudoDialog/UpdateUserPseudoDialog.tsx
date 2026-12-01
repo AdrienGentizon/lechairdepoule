@@ -128,7 +128,7 @@ export default function UpdateUserPseudoDialog() {
   const { me } = useMe();
 
   if (!me) return null;
-  if (me.pseudo && me.tosAcceptedAt) return null;
+  if (me.pseudo && me.wwwTosAcceptedAt) return null;
 
   return (
     <Dialog open>

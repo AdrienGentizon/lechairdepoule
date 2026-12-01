@@ -7,7 +7,7 @@ export type User = {
   createdAt: string;
   bannedAt: string | null;
   deletedAt: string | null;
-  tosAcceptedAt: string | null;
+  wwwTosAcceptedAt: string | null;
 };
 
 export type BanAppeal = {

@@ -17,17 +17,19 @@ export default async function selectUserFromAuthId({
         createdAt: string;
         bannedAt: string | null;
         deletedAt: string | null;
-        tosAcceptedAt: string | null;
+        wwwTosAcceptedAt: string | null;
+        cmsTosAcceptedAt: string | null;
       }[]
     >`SELECT
         id::text,
         email,
         pseudo,
         role,
-        created_at::text as "createdAt",
-        banned_at::text as "bannedAt",
-        deleted_at::text as "deletedAt",
-        tos_accepted_at::text as "tosAcceptedAt"
+        created_at::text,
+        banned_at::text,
+        deleted_at::text,
+        www_tos_accepted_at::text,
+        cms_tos_accepted_at::text
       FROM public.users
       WHERE
         auth_provider=${authProvider}

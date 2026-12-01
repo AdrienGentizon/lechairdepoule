@@ -75,7 +75,7 @@ function UserPage({ me }: { me: User }) {
 
           updateUserPseudo({
             pseudo: parsedInputs.data.pseudo,
-            cgu: me.tosAcceptedAt !== null,
+            cgu: me.wwwTosAcceptedAt !== null,
           });
         }}
       >

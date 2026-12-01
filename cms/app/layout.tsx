@@ -4,6 +4,7 @@ import { Courier_Prime, Manrope } from "next/font/google";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import FloatingButtons from "@cdp/ui/FloatingButtons";
 
+import AcceptTosDialog from "@/components/auth/AcceptTosDialog";
 import ReactQueryProvider from "@/components/contexts/ReactQueryProvider";
 import LocaleProvider from "@/components/i18n/LocaleProvider";
 import Header from "@/components/layout/Header/Header";
@@ -51,6 +52,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <Header />
               {children}
               <FloatingButtons secondary={<UserReportButton />} />
+              <AcceptTosDialog />
             </ReactQueryProvider>
           </LocaleProvider>
         </div>

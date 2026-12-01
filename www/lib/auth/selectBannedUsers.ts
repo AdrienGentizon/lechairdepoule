@@ -10,7 +10,7 @@ export default async function selectBannedUsers() {
         createdAt: string;
         bannedAt: string | null;
         deletedAt: string | null;
-        tosAcceptedAt: string | null;
+        wwwTosAcceptedAt: string | null;
         appealId: string | null;
         appealBody: string | null;
         appealCreatedAt: string | null;
@@ -22,7 +22,7 @@ export default async function selectBannedUsers() {
       u.created_at::text as "createdAt",
       u.banned_at::text as "bannedAt",
       u.deleted_at::text as "deletedAt",
-      u.tos_accepted_at::text as "tosAcceptedAt",
+      u.www_tos_accepted_at::text as "wwwTosAcceptedAt",
       a.id::text as "appealId",
       a.body as "appealBody",
       a.created_at::text as "appealCreatedAt"

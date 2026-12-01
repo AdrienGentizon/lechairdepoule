@@ -22,7 +22,7 @@ export default async function updateUserAsBanned({
         createdAt: string;
         bannedAt: string | null;
         deletedAt: string | null;
-        tosAcceptedAt: string | null;
+        wwwTosAcceptedAt: string | null;
       }[]
     >`
     UPDATE public.users
@@ -38,6 +38,6 @@ export default async function updateUserAsBanned({
       created_at::text as "createdAt",
       banned_at::text as "bannedAt",
       deleted_at::text as "deletedAt",
-      tos_accepted_at::text as "tosAcceptedAt";`
+      www_tos_accepted_at::text as "wwwTosAcceptedAt";`
   ).at(0);
 }

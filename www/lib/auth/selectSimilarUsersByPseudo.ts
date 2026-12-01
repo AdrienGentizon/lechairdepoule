@@ -9,7 +9,7 @@ export default async function selectSimilarUsersByPseudo(search: string) {
       createdAt: string;
       bannedAt: string | null;
       deletedAt: string | null;
-      tosAcceptedAt: string | null;
+      wwwTosAcceptedAt: string | null;
       similarity: number;
     }[]
   >`SELECT
@@ -19,7 +19,7 @@ export default async function selectSimilarUsersByPseudo(search: string) {
       created_at::text as "createdAt",
       banned_at::text as "bannedAt",
       deleted_at::text as "deletedAt",
-      tos_accepted_at::text as "tosAcceptedAt",
+      www_tos_accepted_at::text as "wwwTosAcceptedAt",
       SIMILARITY(pseudo, ${search}) as "similarity"
     FROM public.users
     WHERE pseudo % ${search};`;

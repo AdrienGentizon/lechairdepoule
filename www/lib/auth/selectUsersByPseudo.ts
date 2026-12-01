@@ -9,7 +9,7 @@ export default async function selectUsersByPseudo(search: string) {
       createdAt: string;
       bannedAt: string | null;
       deletedAt: string | null;
-      tosAcceptedAt: string | null;
+      wwwTosAcceptedAt: string | null;
     }[]
   >`SELECT
       id::text,
@@ -18,7 +18,7 @@ export default async function selectUsersByPseudo(search: string) {
       created_at::text as "createdAt",
       banned_at::text as "bannedAt",
       deleted_at::text as "deletedAt",
-      tos_accepted_at::text as "tosAcceptedAt"
+      www_tos_accepted_at::text as "wwwTosAcceptedAt"
     FROM public.users
     WHERE LOWER(pseudo) = ${search.toLowerCase()};`;
 }

@@ -18,13 +18,16 @@ export default async function updateUser({
         createdAt: string;
         bannedAt: string | null;
         deletedAt: string | null;
-        tosAcceptedAt: string | null;
+        wwwTosAcceptedAt: string | null;
       }[]
     >`
     UPDATE public.users
     SET
       pseudo = ${pseudo},
-      tos_accepted_at = ${cgu ? Date.now() : null}
+      www_tos_accepted_at = CASE
+        WHEN ${cgu} THEN COALESCE(www_tos_accepted_at, NOW())
+        ELSE NULL
+      END
     WHERE id = ${userId}
     RETURNING
       id::text,
@@ -33,6 +36,6 @@ export default async function updateUser({
       created_at::text as "createdAt",
       banned_at::text as "bannedAt",
       deleted_at::text as "deletedAt",
-      tos_accepted_at::text as "tosAcceptedAt";`
+      www_tos_accepted_at::text as "wwwTosAcceptedAt";`
   ).at(0);
 }

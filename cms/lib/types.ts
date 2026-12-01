@@ -17,4 +17,7 @@ export type Organization = {
   isOwner: boolean;
 };
 
-export type Me = User & { organizations: Organization[] };
+export type Me = User & {
+  cmsTosAcceptedAt: string | null;
+  organizations: Organization[];
+};
