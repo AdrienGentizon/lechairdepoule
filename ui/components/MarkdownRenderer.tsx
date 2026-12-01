@@ -19,19 +19,32 @@ export default function MarkdownRenderer({
         remarkPlugins={[remarkGfm]}
         components={{
           h1: ({ children }) => (
-            <h1 className="text-2xl font-bold leading-8">{children}</h1>
+            <h1 className="text-xl font-light uppercase leading-8">
+              {children}
+            </h1>
           ),
           h2: ({ children }) => (
-            <h2 className="pt-4 text-xl font-semibold leading-8">{children}</h2>
+            <h2 className="mt-6 border-t border-neutral-500 pt-4 text-xl font-bold leading-8 first-of-type:border-t-0">
+              {children}
+            </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="pt-2 text-lg font-semibold leading-6">{children}</h3>
+            <h3 className="pt-2 font-semibold leading-6">{children}</h3>
           ),
           p: ({ children }) => (
-            <p className="pb-4 pt-2 leading-relaxed">{children}</p>
+            <p className="pb-4 pt-2 font-light leading-relaxed">{children}</p>
           ),
+          a: ({ href, children }) => (
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              {children}
+            </a>
+          ),
+          strong: ({ children }) => (
+            <strong className="font-medium">{children}</strong>
+          ),
+          em: ({ children }) => <em className="italic">{children}</em>,
           ul: ({ children }) => (
-            <ul className="list-inside list-disc space-y-2 pb-4 pt-2">
+            <ul className="list-inside list-disc space-y-2 pb-4 pt-2 font-light">
               {children}
             </ul>
           ),
@@ -59,15 +72,6 @@ export default function MarkdownRenderer({
               </code>
             );
           },
-          a: ({ href, children }) => (
-            <a href={href} target="_blank" rel="noopener noreferrer">
-              {children}
-            </a>
-          ),
-          strong: ({ children }) => (
-            <strong className="font-semibold">{children}</strong>
-          ),
-          em: ({ children }) => <em className="italic">{children}</em>,
         }}
       >
         {content}
