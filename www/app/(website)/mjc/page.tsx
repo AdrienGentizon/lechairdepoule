@@ -27,11 +27,11 @@ export default async function MJCPage() {
 
   return (
     <div>
-      <div className="font-courier p-4 pb-16">
+      <div className="font-courier text-balance p-4 pb-8 text-center landscape:pb-16">
         <RainbowText
           as="h1"
           text={mjcPage.welcomeTitle}
-          className="text-center text-xl font-semibold uppercase leading-loose"
+          className="pb-4 text-center text-xl font-semibold uppercase landscape:leading-loose"
         />
         <Markdown>{mjcPage.welcomeMessage}</Markdown>
       </div>
