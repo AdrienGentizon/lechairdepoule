@@ -202,7 +202,7 @@ export default function EventForm({
                   type="time"
                   defaultValue={defaultValue?.startTime ?? ""}
                   aria-label="Heure de début"
-                  className="w-min"
+                  className="w-28 shrink-0"
                   aria-invalid={(errors.startTime ?? []).length > 0}
                   onChange={() => resetError("startTime")}
                 />
@@ -236,7 +236,7 @@ export default function EventForm({
                   type="time"
                   defaultValue={defaultValue?.endTime ?? ""}
                   aria-label="Heure de fin"
-                  className="w-min"
+                  className="w-28 shrink-0"
                   aria-invalid={(errors.endTime ?? []).length > 0}
                   onChange={() => resetError("endTime")}
                 />
