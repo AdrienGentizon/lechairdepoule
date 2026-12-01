@@ -91,7 +91,7 @@ export default function HomePage() {
       )}
       <ul
         role="list"
-        className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4 overflow-y-auto"
+        className="auto-rows-40 grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4 overflow-y-auto"
       >
         {me.organizations.map((organization) => {
           const type = organization.type ?? "OTHER";
@@ -99,7 +99,7 @@ export default function HomePage() {
           return (
             <li
               key={organization.id}
-              className="has-focus-visible:outline-2 has-focus-visible:outline-offset-2 relative flex h-full min-h-32 flex-col gap-1 rounded bg-neutral-50 p-4 text-neutral-900"
+              className="has-focus-visible:outline-2 has-focus-visible:outline-offset-2 relative flex flex-col gap-1 rounded bg-neutral-50 p-4 text-neutral-900"
             >
               <h2 className="inline-flex items-center gap-2 font-medium">
                 <Link
