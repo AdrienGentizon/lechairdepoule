@@ -6,6 +6,7 @@ async function sendToLogsAPI(entry: Record<string, unknown>) {
   const url = process.env.LOGS_API_URL;
   const key = process.env.LOGS_API_KEY;
   if (!url || !key) return;
+  if (process.env.VERCEL_ENV !== "production") return;
 
   await fetch(url, {
     method: "POST",
