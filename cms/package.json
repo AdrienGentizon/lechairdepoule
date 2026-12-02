@@ -21,7 +21,7 @@
     "postgres": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-email": "catalog:",
+    "react-email": "6.11.18",
     "resend": "catalog:",
     "uuid": "catalog:",
     "zod": "catalog:"

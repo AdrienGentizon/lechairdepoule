@@ -32,7 +32,7 @@
     "pusher-js": "^8.6.0",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-email": "catalog:",
+    "react-email": "6.11.18",
     "react-markdown": "catalog:",
     "resend": "catalog:",
     "tailwind-merge": "catalog:",

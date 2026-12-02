@@ -19,7 +19,7 @@
     "@phosphor-icons/react": "catalog:",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
-    "react-email": "catalog:",
+    "react-email": "6.11.18",
     "react-markdown": "catalog:",
     "remark-gfm": "catalog:",
     "tailwind-merge": "catalog:"
