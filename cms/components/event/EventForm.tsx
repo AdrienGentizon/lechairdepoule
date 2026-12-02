@@ -34,10 +34,17 @@ function toNullableString(value: FormDataEntryValue | null) {
   return typeof value === "string" ? value : null;
 }
 
+function firstOfMonth(month: Date) {
+  const year = month.getFullYear();
+  const monthIndex = String(month.getMonth() + 1).padStart(2, "0");
+  return `${year}-${monthIndex}-01`;
+}
+
 export default function EventForm({
   eventType,
   defaultValue,
   defaultVenue,
+  defaultMonth,
   tosHref,
   isPending,
   error,
@@ -46,6 +53,7 @@ export default function EventForm({
   eventType: Event["type"];
   defaultValue?: Event;
   defaultVenue?: string | null;
+  defaultMonth?: Date;
   tosHref: string;
   isPending: boolean;
   error?: Error | null;
@@ -190,7 +198,10 @@ export default function EventForm({
                 name="startDate"
                 type="date"
                 required
-                defaultValue={defaultValue?.startDate ?? ""}
+                defaultValue={
+                  defaultValue?.startDate ??
+                  (defaultMonth ? firstOfMonth(defaultMonth) : "")
+                }
                 aria-describedby="hints--startDate errors--startDate"
                 aria-invalid={(errors.startDate ?? []).length > 0}
                 onChange={() => resetError("startDate")}

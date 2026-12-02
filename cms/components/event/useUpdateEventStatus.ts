@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import CustomError from "@cdp/lib/CustomError";
 import { Event } from "@cdp/lib/types";
 
+import updateEventsCache from "@/components/event/updateEventsCache";
 import { EventStatusInput } from "@/lib/validation";
 
 export default function useUpdateEventStatus(organizationId: string) {
@@ -31,12 +32,10 @@ export default function useUpdateEventStatus(organizationId: string) {
       return response.json() as Promise<Pick<Event, "id" | "deletedAt">>;
     },
     onSuccess: ({ id, deletedAt }) => {
-      queryClient.setQueryData<Event[]>(
-        ["organizations", organizationId, "events"],
-        (prev) =>
-          prev?.map((event) =>
-            event.id === id ? { ...event, deletedAt } : event,
-          ),
+      updateEventsCache(queryClient, organizationId, (events) =>
+        events.map((event) =>
+          event.id === id ? { ...event, deletedAt } : event,
+        ),
       );
       queryClient.setQueryData<Event>(
         ["organizations", organizationId, "events", id],

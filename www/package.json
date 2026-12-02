@@ -26,7 +26,7 @@
     "kysely": "catalog:",
     "kysely-postgres-js": "catalog:",
     "next": "catalog:",
-    "nuqs": "^2.10.1",
+    "nuqs": "catalog:",
     "postgres": "catalog:",
     "pusher": "^5.3.4",
     "pusher-js": "^8.6.0",

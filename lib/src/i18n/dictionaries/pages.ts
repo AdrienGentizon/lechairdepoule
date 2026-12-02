@@ -35,6 +35,10 @@ const en = {
   organization_created_at: (date: string) => `Created on ${date}`,
   events_empty_heading: "Nothing on the bill yet",
   events_empty: "Create my first event",
+  events_month_nav_landmark: "Month navigation",
+  events_month_previous: (month: string) => `Previous month, ${month}`,
+  events_month_next: (month: string) => `Next month, ${month}`,
+  events_month_clear: "Back to current month",
   event_create: "Create an event",
   event_create_type_titles: {
     EVENT: "New event",
@@ -90,6 +94,10 @@ const fr = {
   organization_created_at: (date: string) => `Créé le ${date}`,
   events_empty_heading: "Rien à l'affiche pour l'instant",
   events_empty: "Créer mon premier événement",
+  events_month_nav_landmark: "Navigation des mois",
+  events_month_previous: (month: string) => `Mois précédent, ${month}`,
+  events_month_next: (month: string) => `Mois suivant, ${month}`,
+  events_month_clear: "Revenir au mois en cours",
   event_create: "Créer un événement",
   event_create_type_titles: {
     EVENT: "Nouvel événement",

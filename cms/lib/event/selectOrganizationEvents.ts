@@ -3,9 +3,11 @@ import sql from "@/lib/db";
 export default async function selectOrganizationEvents({
   organizationId,
   userId,
+  month,
 }: {
   organizationId: string;
   userId: string;
+  month: string;
 }) {
   return sql<
     {
@@ -67,5 +69,6 @@ export default async function selectOrganizationEvents({
         )
       )
       AND o.deleted_at IS NULL
+      AND to_char(e.start_date, 'YYYY-MM') = ${month}
     ORDER BY e.start_date DESC, e.start_time DESC NULLS LAST;`;
 }

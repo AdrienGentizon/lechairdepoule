@@ -1,9 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import CustomError from "@cdp/lib/CustomError";
+import { toMonthParam } from "@cdp/lib/date";
 import uploadImage from "@cdp/lib/image/uploadImage";
 import { Event } from "@cdp/lib/types";
 
+import updateEventsCache from "@/components/event/updateEventsCache";
 import { EventInput } from "@/lib/validation";
 
 export default function useCreateEvent(
@@ -52,16 +54,14 @@ export default function useCreateEvent(
       return response.json() as Promise<Event>;
     },
     onSuccess: (event) => {
-      queryClient.setQueryData<Event[]>(
-        ["organizations", organizationId, "events"],
-        (prev) =>
-          prev
-            ? [event, ...prev].toSorted((a, b) =>
-                `${b.startDate}T${b.startTime ?? ""}`.localeCompare(
-                  `${a.startDate}T${a.startTime ?? ""}`,
-                ),
-              )
-            : prev,
+      updateEventsCache(queryClient, organizationId, (events, month) =>
+        toMonthParam(new Date(event.startDate)) === month
+          ? [event, ...events].toSorted((a, b) =>
+              `${b.startDate}T${b.startTime ?? ""}`.localeCompare(
+                `${a.startDate}T${a.startTime ?? ""}`,
+              ),
+            )
+          : events,
       );
       queryClient.setQueryData<Event>(
         ["organizations", organizationId, "events", event.id],

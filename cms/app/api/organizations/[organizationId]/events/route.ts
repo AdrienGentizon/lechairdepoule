@@ -29,9 +29,16 @@ export async function GET(
     if (!user || user.bannedAt) throw new CustomError("unauthorized", {}, 401);
     trace.push(getLoggableUser(user));
 
+    const month = req.nextUrl.searchParams.get("month");
+    if (!month || !/^\d{4}-\d{2}$/.test(month)) {
+      trace.push({ month });
+      throw new CustomError("bad_request", {}, 400);
+    }
+
     const events = await selectOrganizationEvents({
       organizationId,
       userId: user.id,
+      month,
     });
 
     trace.log();

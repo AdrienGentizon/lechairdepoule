@@ -1,18 +1,31 @@
 "use client";
 
 import {
+  CaretLeftIcon,
+  CaretRightIcon,
   EyeClosedIcon,
   EyeIcon,
   PencilSimpleIcon,
   PlusCircleIcon,
+  XCircleIcon,
 } from "@phosphor-icons/react";
 
 import { useState } from "react";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { createParser, useQueryState } from "nuqs";
 
-import { LOCALE, getEventTime } from "@cdp/lib/date";
+import {
+  LOCALE,
+  formatDate,
+  fromMonthParam,
+  getCurrentMonth,
+  getEventTime,
+  getNextMonth,
+  getPreviousMonth,
+  toMonthParam,
+} from "@cdp/lib/date";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import { Event } from "@cdp/lib/types";
 import Badge from "@cdp/ui/Badge";
@@ -22,6 +35,7 @@ import DetailsScrollIntoViewOnOpen from "@cdp/ui/DetailsScrollIntoViewOnOpen";
 import Dialog from "@cdp/ui/Dialog";
 import EventSummary from "@cdp/ui/EventSummary";
 import Loader from "@cdp/ui/Loader";
+import cn from "@cdp/ui/cn";
 
 import useMe from "@/components/auth/useMe";
 import EventForm from "@/components/event/EventForm";
@@ -38,6 +52,11 @@ import useUpdateOrganization from "@/components/organization/useUpdateOrganizati
 
 const TOS_HREF = "https://www.lechairdepoule.fr/legal";
 
+const monthParser = createParser({
+  parse: fromMonthParam,
+  serialize: toMonthParam,
+}).withDefault(getCurrentMonth(new Date()));
+
 export default function OrganizationPage({
   organizationId,
 }: {
@@ -45,8 +64,11 @@ export default function OrganizationPage({
 }) {
   const dictionary = useT(dictionaries);
   const { me } = useMe();
-  const { events, isLoading: isLoadingEvents } =
-    useOrganizationEvents(organizationId);
+  const [selectedMonth, setSelectedMonth] = useQueryState("month", monthParser);
+  const { events, isLoading: isLoadingEvents } = useOrganizationEvents(
+    organizationId,
+    selectedMonth,
+  );
   const { createEvent, isPending, error, reset } =
     useCreateEvent(organizationId);
   const { updateEventStatus, isPending: isStatusPending } =
@@ -77,109 +99,163 @@ export default function OrganizationPage({
     );
   }
 
+  const currentMonth = getCurrentMonth(new Date());
+  const isCurrentMonth =
+    selectedMonth.getFullYear() === currentMonth.getFullYear() &&
+    selectedMonth.getMonth() === currentMonth.getMonth();
+
   return (
     <Main className="relative grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-y-auto">
-      <PageHeader
-        heading={organization.name}
-        navBack={{
-          label: dictionary.nav_back(dictionary.home_h1),
-          landmarkLabel: dictionary.nav_back_landmark,
-          href: `/`,
-        }}
-      >
-        <Dialog
-          open={step.name !== "HIDDEN"}
-          onOpenChange={(open) => {
-            reset();
-            setStep(open ? { name: "EVENT_TYPE" } : { name: "HIDDEN" });
+      <div>
+        <PageHeader
+          heading={organization.name}
+          navBack={{
+            label: dictionary.nav_back(dictionary.home_h1),
+            landmarkLabel: dictionary.nav_back_landmark,
+            href: `/`,
           }}
         >
-          <Dialog.Trigger render={<Button />}>
-            <PlusCircleIcon size={18} aria-hidden />
-            {dictionary.event_create}
-          </Dialog.Trigger>
-          <Dialog.Content>
-            <Dialog.Title>
-              {step.name === "EVENT_INPUTS"
-                ? dictionary.event_create_type_titles[step.eventType]
-                : dictionary.event_create}
-            </Dialog.Title>
-            <Dialog.Description
-              className="sr-only"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              {step.name === "EVENT_INPUTS"
-                ? dictionary.event_create_step_inputs
-                : dictionary.event_create_step_type}
-            </Dialog.Description>
-            {step.name === "EVENT_TYPE" && (
-              <SelectEventType
-                onSelect={(eventType) =>
-                  setStep({ name: "EVENT_INPUTS", eventType })
-                }
-              />
-            )}
-            {step.name === "EVENT_INPUTS" && (
-              <EventForm
-                eventType={step.eventType}
-                defaultVenue={
-                  organization.type === "VENUE" ? organization.name : null
-                }
-                tosHref={TOS_HREF}
-                isPending={isPending}
-                error={error}
-                onSubmit={(inputs, cover) => {
-                  createEvent(
-                    { inputs, cover },
-                    { onSuccess: () => setStep({ name: "HIDDEN" }) },
-                  );
-                }}
-              />
-            )}
-          </Dialog.Content>
-        </Dialog>
-        <Dialog
-          open={isEditOrganizationOpen}
-          onOpenChange={setIsEditOrganizationOpen}
-        >
-          <Dialog.Trigger render={<Button variant="secondary" />}>
-            <PencilSimpleIcon size={18} aria-hidden />
-            {dictionary.organization_edit}
-          </Dialog.Trigger>
-          <Dialog.Content>
-            <Dialog.Title>{dictionary.organization_edit}</Dialog.Title>
-            <OrganizationForm
-              defaultValue={organization}
-              submitLabel={dictionary.organization_save}
-              isPending={isOrganizationPending}
-              onSubmit={(inputs) => {
-                updateOrganization(inputs, {
-                  onSuccess: () => setIsEditOrganizationOpen(false),
-                });
-              }}
-            />
-            {organization.isOwner && (
-              <Button
-                variant="text"
-                className="ml-auto px-0 text-xs text-pink-400"
-                disabled={isDeletePending}
-                onClick={() => {
-                  const confirmed = window.confirm(
-                    dictionary.organization_delete_confirm(organization.name),
-                  );
-                  if (!confirmed) return;
-                  deleteOrganization(undefined, {
-                    onSuccess: () => router.push("/"),
+          <Dialog
+            open={step.name !== "HIDDEN"}
+            onOpenChange={(open) => {
+              reset();
+              setStep(open ? { name: "EVENT_TYPE" } : { name: "HIDDEN" });
+            }}
+          >
+            <Dialog.Trigger render={<Button />}>
+              <PlusCircleIcon size={18} aria-hidden />
+              {dictionary.event_create}
+            </Dialog.Trigger>
+            <Dialog.Content>
+              <Dialog.Title>
+                {step.name === "EVENT_INPUTS"
+                  ? dictionary.event_create_type_titles[step.eventType]
+                  : dictionary.event_create}
+              </Dialog.Title>
+              <Dialog.Description
+                className="sr-only"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                {step.name === "EVENT_INPUTS"
+                  ? dictionary.event_create_step_inputs
+                  : dictionary.event_create_step_type}
+              </Dialog.Description>
+              {step.name === "EVENT_TYPE" && (
+                <SelectEventType
+                  onSelect={(eventType) =>
+                    setStep({ name: "EVENT_INPUTS", eventType })
+                  }
+                />
+              )}
+              {step.name === "EVENT_INPUTS" && (
+                <EventForm
+                  eventType={step.eventType}
+                  defaultVenue={
+                    organization.type === "VENUE" ? organization.name : null
+                  }
+                  defaultMonth={selectedMonth}
+                  tosHref={TOS_HREF}
+                  isPending={isPending}
+                  error={error}
+                  onSubmit={(inputs, cover) => {
+                    createEvent(
+                      { inputs, cover },
+                      { onSuccess: () => setStep({ name: "HIDDEN" }) },
+                    );
+                  }}
+                />
+              )}
+            </Dialog.Content>
+          </Dialog>
+          <Dialog
+            open={isEditOrganizationOpen}
+            onOpenChange={setIsEditOrganizationOpen}
+          >
+            <Dialog.Trigger render={<Button variant="secondary" />}>
+              <PencilSimpleIcon size={18} aria-hidden />
+              {dictionary.organization_edit}
+            </Dialog.Trigger>
+            <Dialog.Content>
+              <Dialog.Title>{dictionary.organization_edit}</Dialog.Title>
+              <OrganizationForm
+                defaultValue={organization}
+                submitLabel={dictionary.organization_save}
+                isPending={isOrganizationPending}
+                onSubmit={(inputs) => {
+                  updateOrganization(inputs, {
+                    onSuccess: () => setIsEditOrganizationOpen(false),
                   });
                 }}
-              >
-                {dictionary.organization_delete}
-              </Button>
+              />
+              {organization.isOwner && (
+                <Button
+                  variant="text"
+                  className="ml-auto px-0 text-xs text-pink-400"
+                  disabled={isDeletePending}
+                  onClick={() => {
+                    const confirmed = window.confirm(
+                      dictionary.organization_delete_confirm(organization.name),
+                    );
+                    if (!confirmed) return;
+                    deleteOrganization(undefined, {
+                      onSuccess: () => router.push("/"),
+                    });
+                  }}
+                >
+                  {dictionary.organization_delete}
+                </Button>
+              )}
+            </Dialog.Content>
+          </Dialog>
+        </PageHeader>
+        <nav
+          aria-label={dictionary.events_month_nav_landmark}
+          className="flex items-center justify-center gap-4 py-2"
+        >
+          <button
+            type="button"
+            className="text-neutral-300 transition-colors hover:text-purple-400"
+            onClick={() => setSelectedMonth(getPreviousMonth)}
+            aria-label={dictionary.events_month_previous(
+              formatDate(getPreviousMonth(selectedMonth), "MMMM-YY"),
             )}
-          </Dialog.Content>
-        </Dialog>
-      </PageHeader>
+          >
+            <CaretLeftIcon size={20} aria-hidden />
+          </button>
+          <span className="relative">
+            <span
+              aria-live="polite"
+              className={cn(
+                "block w-32 rounded border border-transparent text-center font-light uppercase",
+                !isCurrentMonth && "border-neutral-300",
+              )}
+            >
+              {formatDate(selectedMonth, "MMMM-YY")}
+            </span>
+            <button
+              type="button"
+              className="absolute right-0 top-0 -translate-y-1/2 translate-x-1/2 rounded-full bg-black transition-colors hover:text-purple-400 disabled:invisible"
+              disabled={isCurrentMonth}
+              onClick={() => setSelectedMonth(null)}
+              title={dictionary.events_month_clear}
+            >
+              <XCircleIcon size={16} weight="fill" aria-hidden />
+              <span className="sr-only">{dictionary.events_month_clear}</span>
+            </button>
+          </span>
+          <button
+            type="button"
+            className="text-neutral-300 transition-colors hover:text-purple-400"
+            onClick={() => setSelectedMonth(getNextMonth)}
+            aria-label={dictionary.events_month_next(
+              formatDate(getNextMonth(selectedMonth), "MMMM-YY"),
+            )}
+          >
+            <CaretRightIcon size={20} aria-hidden />
+          </button>
+        </nav>
+      </div>
       {isLoadingEvents && <Loader />}
       {!isLoadingEvents && events.length === 0 && (
         <div className="flex h-full flex-col items-center justify-center gap-4 text-center">

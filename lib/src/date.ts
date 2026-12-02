@@ -1,5 +1,33 @@
 export const LOCALE = "fr-FR";
 
+export function getCurrentMonth(date: Date) {
+  return new Date(date.getFullYear(), date.getMonth(), 1);
+}
+
+export function getPreviousMonth(date: Date) {
+  return new Date(date.getFullYear(), date.getMonth() - 1, 1);
+}
+
+export function getNextMonth(date: Date) {
+  return new Date(date.getFullYear(), date.getMonth() + 1, 1);
+}
+
+export function formatDate(date: Date, variant?: "MMMM-YY") {
+  const options: Parameters<Date["toLocaleDateString"]>[1] =
+    variant === "MMMM-YY" ? { month: "long", year: "2-digit" } : {};
+
+  return date.toLocaleDateString(LOCALE, options);
+}
+
+export function toMonthParam(date: Date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+}
+
+export function fromMonthParam(param: string) {
+  const [year, month] = param.split("-").map(Number);
+  return new Date(year, month - 1, 1);
+}
+
 export function getEventTime(time: string) {
   const [hours, minutes] = time.split(":");
   if (hours === "00" && minutes === "00") return "minuit";
