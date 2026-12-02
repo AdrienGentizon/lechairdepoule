@@ -40,6 +40,7 @@ export default function RainbowText({
         {[...text].map((char, index) => (
           <span
             key={index}
+            className="motion-reduce:animate-none!"
             style={{
               animation: `${animationName} ${DURATION_SECONDS}s linear infinite`,
               animationDelay: `${-index * DELAY_PER_CHAR_SECONDS}s`,

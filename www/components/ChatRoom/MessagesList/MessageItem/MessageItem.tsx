@@ -106,6 +106,7 @@ function ToggleOrReplyIntoThreadButton({
       <button
         type="button"
         className="ml-auto cursor-pointer text-xs underline hover:text-purple-300"
+        aria-expanded={showThread}
         onClick={toggleThread}
       >
         {showThread || isFormActive

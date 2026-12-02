@@ -2,30 +2,33 @@
 
 import { EnvelopeIcon, XIcon } from "@phosphor-icons/react";
 
-import { ComponentRef, useEffect, useRef, useState } from "react";
-import { useFormStatus } from "react-dom";
+import {
+  ComponentRef,
+  useEffect,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
 
 import { useRouter } from "next/navigation";
+import { z } from "zod";
+
+import { InputField, TextareaField } from "@cdp/ui/Form";
 
 import sendContactEmail from "@/actions/sendContactEmail";
 import { cn } from "@/lib/utils";
 
 import Button from "../Button/Button";
-import { Input, Label, inputClassName } from "../Form/Form";
-
-function SubmitMessageButton() {
-  const { pending } = useFormStatus();
-  return (
-    <Button aria-disabled={pending} className="w-full" type="submit">
-      Envoyer
-    </Button>
-  );
-}
 
 export default function ContactForm() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const formRef = useRef<ComponentRef<"form">>(null);
+  const [isPending, startTransition] = useTransition();
+  const [errors, setErrors] = useState<{
+    email?: string[];
+    message?: string[];
+  }>({});
 
   const [actionResult, setActionResult] = useState<
     { status: number; message: string } | undefined
@@ -40,6 +43,7 @@ export default function ContactForm() {
     <>
       <button
         className="flex cursor-pointer items-center gap-2 font-extralight"
+        aria-expanded={open}
         onClick={() => {
           setOpen((prev) => !prev);
         }}
@@ -52,14 +56,37 @@ export default function ContactForm() {
       {open && (
         <form
           ref={formRef}
-          className="relative flex w-full max-w-md flex-col gap-4 bg-black px-4 pb-8 pt-4 sm:px-0"
-          action={async (formData) => {
-            const actionResult = await sendContactEmail(undefined, formData);
-            setActionResult(actionResult);
-            if (actionResult.status === 200)
+          noValidate
+          className="relative flex w-full max-w-md flex-col bg-black px-4 pb-8 pt-4 sm:px-0"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (isPending) return;
+
+            setActionResult(undefined);
+
+            const form = e.currentTarget;
+            const formData = new FormData(form);
+            const parsedInputs = z
+              .object({
+                email: z.email({ message: "Email invalide" }),
+                message: z.string().min(1, { message: "Le message est vide" }),
+              })
+              .safeParse(Object.fromEntries(formData));
+
+            if (!parsedInputs.success) {
+              return setErrors(z.flattenError(parsedInputs.error).fieldErrors);
+            }
+
+            startTransition(async () => {
+              const actionResult = await sendContactEmail(undefined, formData);
+              setActionResult(actionResult);
+              if (actionResult.status !== 200) return;
+
+              form.reset();
               setTimeout(() => {
                 router.push(`/`);
               }, 2000);
+            });
           }}
         >
           <button
@@ -70,54 +97,49 @@ export default function ContactForm() {
             <XIcon className="size-5 text-black sm:size-4" />
           </button>
 
-          <fieldset className="flex flex-col gap-2">
-            <Label htmlFor="email" className="font-sm font-semibold">
-              Email
-            </Label>
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="nanani@nanana.com"
-              className="font-courier"
-              required
-            />
-          </fieldset>
-          <fieldset className="flex flex-col gap-2">
-            <Label htmlFor="subject" className="font-sm font-semibold">
-              Objet
-            </Label>
-            <Input
-              id="subject"
-              name="subject"
-              type="text"
-              defaultValue={`Demande d'informations`}
-              className="font-courier"
-            />
-          </fieldset>
-          <fieldset className="flex flex-col gap-2">
-            <Label htmlFor="message" className="font-sm font-semibold">
-              Message
-            </Label>
-            <textarea
-              id="message"
-              name="message"
-              className={inputClassName("font-courier min-h-56 p-2")}
-              placeholder="Nanani nanana..."
-              required
-            />
-          </fieldset>
-          <SubmitMessageButton />
-          {actionResult && (
-            <p
-              className={cn(
-                "text-center font-light text-green-400",
-                actionResult.status > 200 && "text-red-400",
-              )}
-            >
-              {actionResult.message}
-            </p>
-          )}
+          <InputField
+            id="email"
+            label="Email"
+            name="email"
+            type="email"
+            placeholder="nanani@nanana.com"
+            required
+            errors={errors.email}
+            onResetError={() =>
+              setErrors((prev) => ({ ...prev, email: undefined }))
+            }
+          />
+          <InputField
+            id="subject"
+            label="Objet"
+            name="subject"
+            type="text"
+            defaultValue={`Demande d'informations`}
+          />
+          <TextareaField
+            id="message"
+            label="Message"
+            name="message"
+            className="min-h-32 p-2"
+            placeholder="Nanani nanana..."
+            required
+            errors={errors.message}
+            onResetError={() =>
+              setErrors((prev) => ({ ...prev, message: undefined }))
+            }
+          />
+          <Button aria-disabled={isPending} className="w-full" type="submit">
+            Envoyer
+          </Button>
+          <p
+            role="status"
+            className={cn(
+              "text-center font-light text-green-400",
+              actionResult && actionResult.status > 200 && "text-red-400",
+            )}
+          >
+            {actionResult?.message}
+          </p>
         </form>
       )}
     </>

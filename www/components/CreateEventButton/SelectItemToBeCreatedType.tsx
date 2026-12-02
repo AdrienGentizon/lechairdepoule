@@ -1,6 +1,7 @@
+import Form, { FormField, Label } from "@cdp/ui/Form";
+
 import Button from "../Button/Button";
 import ConversationIcon from "../ConversationsList/ConversationIcon";
-import Form, { FormField, Label } from "../Form/Form";
 
 export default function SelectItemToBeCreatedType({
   types,

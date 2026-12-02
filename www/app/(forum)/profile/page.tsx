@@ -8,14 +8,9 @@ import Link from "next/link";
 import z from "zod";
 
 import Button, { buttonClassName } from "@cdp/ui/Button";
+import Form, { InputField } from "@cdp/ui/Form";
 
 import SignOutButton from "@/components/Auth/SignOutButton";
-import Form, {
-  FieldError,
-  FormField,
-  Input,
-  Label,
-} from "@/components/Form/Form";
 import UserNotifications from "@/components/UserNotifications/UserNotifications";
 import useMe from "@/lib/auth/useMe";
 import useSearchSimilarUsersByPseudo from "@/lib/auth/useSearchSimilarUsersByPseudo";
@@ -38,11 +33,7 @@ function UserPage({ me }: { me: User }) {
       <h1 className="sr-only">Mon profil</h1>
       <Form
         id="update-user"
-        onFocus={() => {
-          if (Object.values(errors).length > 0) {
-            setErrors({});
-          }
-        }}
+        noValidate
         onSubmit={async (e) => {
           e.preventDefault();
           if (isPending || isSearching) return;
@@ -79,26 +70,25 @@ function UserPage({ me }: { me: User }) {
           });
         }}
       >
-        <FormField>
-          <Label htmlFor="pseudo" className="text-lg">
-            Pseudo
-          </Label>
-          <Input
-            key={me.pseudo ?? ""}
-            id="pseudo"
-            name="pseudo"
-            autoComplete="off"
-            defaultValue={me.pseudo ?? ""}
-            onChange={(e) => {
-              updateSearch(e.target.value);
-            }}
-          />
-          <FieldError>
-            {hasExactMatch
+        <InputField
+          key={me.pseudo ?? ""}
+          id="pseudo"
+          label="Pseudo"
+          errors={[
+            hasExactMatch
               ? "Pseudo déjà utilisé, veuillez en choisir un autre"
-              : errors.pseudo}
-          </FieldError>
-        </FormField>
+              : errors.pseudo,
+          ]}
+          onResetError={() =>
+            setErrors((prev) => ({ ...prev, pseudo: undefined }))
+          }
+          name="pseudo"
+          autoComplete="off"
+          defaultValue={me.pseudo ?? ""}
+          onChange={(e) => {
+            updateSearch(e.target.value);
+          }}
+        />
         <Button
           className="ml-auto"
           type="submit"

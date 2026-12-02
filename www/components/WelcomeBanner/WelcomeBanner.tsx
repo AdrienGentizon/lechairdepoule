@@ -72,13 +72,13 @@ export default function WelcomeBanner() {
             Modération et inscription
           </h3>
           <p>{`Une équipe de volontaires est en place pour répondre à vos requêtes si vous constater des comportements inapropriés.`}</p>
-          <p>
-            {`Un simple email vous sera alors demandé pour:`}
+          <div>
+            <p>{`Un simple email vous sera alors demandé pour:`}</p>
             <ul className="list-inside list-disc pt-1">
               <li>{`Créer ou participer à une discussion.`}</li>
               <li>{`Partager et modifier vos événements.`}</li>
             </ul>
-          </p>
+          </div>
         </div>
         <Link
           referrerPolicy="no-referrer"

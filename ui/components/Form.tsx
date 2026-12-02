@@ -74,16 +74,22 @@ export function HintOrErrorMessage({
   );
 }
 
-export function Input({ className, ...props }: ComponentProps<"input">) {
-  return (
-    <input
-      className={cn(
-        "font-courier w-full min-w-0 rounded-sm border border-neutral-300 bg-neutral-950 px-2 py-1 read-only:cursor-default read-only:caret-transparent read-only:opacity-50 disabled:opacity-50",
-        className,
-      )}
-      {...props}
-    />
+export const inputClassName = (className?: string) =>
+  cn(
+    "font-courier w-full min-w-0 rounded-sm border border-neutral-300 bg-neutral-950 px-2 py-1 read-only:cursor-default read-only:caret-transparent read-only:opacity-50 disabled:opacity-50",
+    className,
   );
+
+export function Input({ className, ...props }: ComponentProps<"input">) {
+  return <input className={inputClassName(className)} {...props} />;
+}
+
+export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
+  return <textarea className={inputClassName(className)} {...props} />;
+}
+
+export function FormField({ className, ...props }: ComponentProps<"div">) {
+  return <div className={cn("flex flex-col", className)} {...props} />;
 }
 
 export function InputField({
@@ -135,4 +141,50 @@ export function InputField({
       )}
     </div>
   );
+}
+
+export function TextareaField({
+  id,
+  label,
+  hint,
+  errors: errorsFromProps = [],
+  onResetError,
+  onChange,
+  "aria-invalid": _,
+  "aria-describedby": __,
+  ...props
+}: ComponentProps<"textarea"> & {
+  id: string;
+  label: ReactNode;
+  hint?: ReactNode;
+  errors?: (string | undefined)[];
+  onResetError?: () => void;
+  "aria-invalid"?: never;
+  "aria-describedby"?: never;
+}) {
+  const errors = errorsFromProps.filter((error) => error !== undefined);
+
+  return (
+    <div className="flex flex-col">
+      <Label htmlFor={id}>
+        {label}
+        {props.required && <span aria-hidden>*</span>}
+      </Label>
+      <Textarea
+        id={id}
+        aria-describedby={`hints--${id} errors--${id}`}
+        aria-invalid={errors.length > 0}
+        onChange={(e) => {
+          onChange?.(e);
+          if (errors.length > 0) onResetError?.();
+        }}
+        {...props}
+      />
+      <HintOrErrorMessage id={id} hint={hint} errors={errors} />
+    </div>
+  );
+}
+
+export default function Form({ className, ...props }: ComponentProps<"form">) {
+  return <form className={cn("flex flex-col gap-1", className)} {...props} />;
 }

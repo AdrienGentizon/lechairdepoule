@@ -1,6 +1,13 @@
 import { ComponentProps, useState } from "react";
 
 import Dialog from "@cdp/ui/Dialog";
+import Form, {
+  ErrorMessage,
+  FormField,
+  HintOrErrorMessage,
+  Label,
+  inputClassName,
+} from "@cdp/ui/Form";
 import Loader from "@cdp/ui/Loader";
 
 import useSubmitBanAppeal from "@/lib/forum/useSubmitBanAppeal";
@@ -8,12 +15,6 @@ import { BanAppealFormSchema } from "@/lib/schemas";
 
 import Button from "../Button/Button";
 import AugmentedTextarea from "../ChatRoom/SubmitMessageForm/AugmentedTextarea/AugmentedTextarea";
-import Form, {
-  FieldError,
-  FormField,
-  Label,
-  inputClassName,
-} from "../Form/Form";
 
 function BanAppealForm() {
   const [body, setBody] = useState("");
@@ -49,8 +50,8 @@ function BanAppealForm() {
       }}
     >
       <FormField>
-        <Label htmlFor="ban-appeal-body" aria-required>
-          Message
+        <Label htmlFor="ban-appeal-body">
+          Message<span aria-hidden>*</span>
         </Label>
         <AugmentedTextarea
           id="ban-appeal-body"
@@ -60,18 +61,26 @@ function BanAppealForm() {
           value={body}
           onChange={(e) => setBody(e.target.value)}
           required
+          aria-describedby="hints--ban-appeal-body errors--ban-appeal-body"
+          aria-invalid={error !== undefined}
         />
-        <FieldError>{error}</FieldError>
+        <HintOrErrorMessage
+          id="ban-appeal-body"
+          errors={error ? [error] : []}
+        />
       </FormField>
       <Button type="submit" disabled={isPending} className="self-end">
         Envoyer
         {isPending && <Loader position="relative" />}
       </Button>
       {submitError && (
-        <FieldError className="mt-2 rounded-sm border border-red-500 bg-red-500/15 px-2 text-center">
+        <ErrorMessage
+          role="alert"
+          className="mt-2 rounded-sm border border-red-500 bg-red-500/15 px-2 text-center"
+        >
           {submitError.message ??
             "Erreur inconnue, veuillez réessayer ou nous signaler un bug."}
-        </FieldError>
+        </ErrorMessage>
       )}
     </Form>
   );

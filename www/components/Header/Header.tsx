@@ -15,7 +15,8 @@ import HeaderClientLogic from "./HeaderClientLogic";
 function Title() {
   return (
     <Link href={`/`}>
-      <LogoSite />
+      <LogoSite aria-hidden />
+      <span className="sr-only">Accueil</span>
     </Link>
   );
 }
@@ -63,7 +64,8 @@ export default function Header({ variant }: { variant?: "relative" }) {
       )}
     >
       <Link href={`/`} className="block">
-        <LogoSite />
+        <LogoSite aria-hidden />
+        <span className="sr-only">Accueil</span>
       </Link>
       <HeaderClientLogic />
       <nav

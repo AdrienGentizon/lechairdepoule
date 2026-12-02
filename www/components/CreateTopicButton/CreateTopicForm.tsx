@@ -4,18 +4,20 @@ import { useState } from "react";
 
 import Link from "next/link";
 
+import Form, {
+  ErrorMessage,
+  FormField,
+  HintOrErrorMessage,
+  InputField,
+  Label,
+  inputClassName,
+} from "@cdp/ui/Form";
+
 import { ConversationFormSchema } from "@/lib/schemas";
 import { cn } from "@/lib/utils";
 
 import Button from "../Button/Button";
 import AugmentedTextarea from "../ChatRoom/SubmitMessageForm/AugmentedTextarea/AugmentedTextarea";
-import Form, {
-  FieldError,
-  FormField,
-  Input,
-  Label,
-  inputClassName,
-} from "../Form/Form";
 
 type ConversationFormValues = {
   title: string;
@@ -91,44 +93,50 @@ export default function CreateTopicForm({
       }}
     >
       <div className="overflow-y-scroll">
+        <InputField
+          id="title"
+          label={
+            <>
+              Titre{" "}
+              <em className="font-light not-italic text-neutral-300">
+                (100 caractères max.)
+              </em>
+            </>
+          }
+          errors={[errors.title]}
+          name="title"
+          type="text"
+          required
+          autoFocus
+          value={form.title ?? ""}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, title: e.target.value }))
+          }
+        />
         <FormField>
-          <Label htmlFor="title" aria-required>
-            Titre{" "}
-            <em className="font-light not-italic text-neutral-300">
-              (100 caractères max.)
-            </em>
-          </Label>
-          <Input
-            id="title"
-            name="title"
-            type="text"
-            required
-            autoFocus
-            value={form.title ?? ""}
-            onChange={(e) =>
-              setForm((prev) => ({ ...prev, title: e.target.value }))
-            }
-          />
-          <FieldError>{errors.title}</FieldError>
-        </FormField>
-        <FormField>
-          <Label htmlFor="description" aria-required>
+          <Label htmlFor="description">
             Description{" "}
             <em className="font-light not-italic text-neutral-300">
               (500 caractères max.)
             </em>
+            <span aria-hidden>*</span>
           </Label>
           <AugmentedTextarea
             id="description"
             name="description"
             className={inputClassName("min-h-20")}
             required
+            aria-describedby="hints--description errors--description"
+            aria-invalid={errors.description !== undefined}
             value={form.description ?? ""}
             onChange={(e) =>
               setForm((prev) => ({ ...prev, description: e.target.value }))
             }
           />
-          <FieldError>{errors.description}</FieldError>
+          <HintOrErrorMessage
+            id="description"
+            errors={errors.description ? [errors.description] : []}
+          />
         </FormField>
       </div>
       <div>
@@ -139,6 +147,8 @@ export default function CreateTopicForm({
               type="checkbox"
               checked={rulesAccepted}
               className="accent-purple-300"
+              aria-describedby="errors--rules-acceptance"
+              aria-invalid={errors.rules !== undefined}
               onChange={(e) => setRulesAccepted(e.target.checked)}
             />
             <label
@@ -158,6 +168,13 @@ export default function CreateTopicForm({
             </label>
           </div>
         )}
+        <ErrorMessage
+          id="errors--rules-acceptance"
+          role="alert"
+          className="sr-only"
+        >
+          {errors.rules}
+        </ErrorMessage>
         <Button
           form="conversation-form"
           type="submit"
@@ -168,10 +185,13 @@ export default function CreateTopicForm({
           {isPending && <CircleNotchIcon className="size-4 animate-spin" />}
         </Button>
         {error && (
-          <FieldError className="mt-2 rounded-sm border border-red-500 bg-red-500/15 px-2 text-center">
+          <ErrorMessage
+            role="alert"
+            className="mt-2 rounded-sm border border-red-500 bg-red-500/15 px-2 text-center"
+          >
             {error.message ??
               "Erreur inconnue, veuillez réessayer ou nous signaler un bug."}
-          </FieldError>
+          </ErrorMessage>
         )}
       </div>
     </Form>

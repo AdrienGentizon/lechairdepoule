@@ -19,7 +19,7 @@ function EmptyMessage({ heading, body }: { heading: string; body: string }) {
         width={64}
         height={107}
         aria-hidden
-        className="animate-swing mx-auto w-10 origin-top"
+        className="animate-swing mx-auto w-10 origin-top motion-reduce:animate-none"
       />
       <div>
         <h2 className="text-xl font-medium leading-8">{heading}</h2>

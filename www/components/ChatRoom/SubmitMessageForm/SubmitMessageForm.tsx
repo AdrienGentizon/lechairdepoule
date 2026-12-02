@@ -2,6 +2,8 @@ import { ReactNode, useState } from "react";
 
 import { z } from "zod";
 
+import { ErrorMessage } from "@cdp/ui/Form";
+
 import Button from "@/components/Button/Button";
 import { Me } from "@/lib/auth/useMe";
 import usePostConversationMessage from "@/lib/forum/usePostConversationMessage";
@@ -68,11 +70,11 @@ export default function SubmitMessageForm({
         );
       }}
     >
-      <label htmlFor="body" className="sr-only">
+      <label htmlFor={`body-${formId}`} className="sr-only">
         Message
       </label>
       <AugmentedTextarea
-        id="body"
+        id={`body-${formId}`}
         name="body"
         className={cn(
           "border-foreground bg-foreground font-courier min-h-20 w-full rounded-sm border px-4 py-2 text-black",
@@ -92,7 +94,7 @@ export default function SubmitMessageForm({
         }}
         required
       />
-      {error && <p className="text-red-500">{error.message}</p>}
+      {error && <ErrorMessage role="alert">{error.message}</ErrorMessage>}
       {isActive && (
         <div className="flex items-center justify-end gap-2 pb-2">
           {withCloseButton && (

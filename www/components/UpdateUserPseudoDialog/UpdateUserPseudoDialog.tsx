@@ -5,6 +5,7 @@ import { useState } from "react";
 import { z } from "zod";
 
 import Dialog from "@cdp/ui/Dialog";
+import Form, { InputField } from "@cdp/ui/Form";
 
 import useMe from "@/lib/auth/useMe";
 import useSearchSimilarUsersByPseudo from "@/lib/auth/useSearchSimilarUsersByPseudo";
@@ -12,7 +13,6 @@ import useUpdateUserPseudo from "@/lib/auth/useUpdateUserPseudo";
 
 import Button from "../Button/Button";
 import CguCheckbox from "../CguCheckbox/CguCheckbox";
-import Form, { FieldError, FormField, Input, Label } from "../Form/Form";
 
 function PseudoForm({ defaultPseudo }: { defaultPseudo: string }) {
   const {
@@ -38,11 +38,7 @@ function PseudoForm({ defaultPseudo }: { defaultPseudo: string }) {
 
   return (
     <Form
-      onFocus={() => {
-        if (Object.values(errors).length > 0) {
-          setErrors({});
-        }
-      }}
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
         if (isPending || isSearching) return;
@@ -87,24 +83,22 @@ function PseudoForm({ defaultPseudo }: { defaultPseudo: string }) {
         });
       }}
     >
-      <FormField>
-        <Label htmlFor="pseudo" aria-required>
-          Pseudo
-        </Label>
-        <Input
-          id="pseudo"
-          name="pseudo"
-          value={pseudo}
-          autoComplete="off"
-          onChange={(e) => {
-            setPseudo(e.target.value);
-            updateSearch(e.target.value);
-          }}
-          required
-        />
-
-        <FieldError>{pseudoError}</FieldError>
-      </FormField>
+      <InputField
+        id="pseudo"
+        label="Pseudo"
+        errors={[pseudoError]}
+        onResetError={() =>
+          setErrors((prev) => ({ ...prev, pseudo: undefined }))
+        }
+        name="pseudo"
+        value={pseudo}
+        autoComplete="off"
+        onChange={(e) => {
+          setPseudo(e.target.value);
+          updateSearch(e.target.value);
+        }}
+        required
+      />
       <CguCheckbox
         name="cgu"
         checked={cguAccepted}
