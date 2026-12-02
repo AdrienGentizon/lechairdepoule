@@ -62,7 +62,7 @@ export default function Header({ variant }: { variant?: "relative" }) {
         variant === "relative" && "relative",
       )}
     >
-      <Link href={`/`}>
+      <Link href={`/`} className="block">
         <LogoSite />
       </Link>
       <HeaderClientLogic />
@@ -76,7 +76,7 @@ export default function Header({ variant }: { variant?: "relative" }) {
         <ul className="mx-auto grid w-fit auto-cols-max grid-flow-col items-center gap-4 px-4 text-sm font-light uppercase">
           {navItems.map((item) => (
             <li key={item.href}>
-              <Link href={item.href}>
+              <Link href={item.href} className="block">
                 <div className="relative">
                   <Image
                     src={item.src}
