@@ -25,7 +25,14 @@ export async function POST(
     const parsedInputs = ImageUploadInputSchema.safeParse(payload);
     if (!parsedInputs.success) {
       trace.push(parsedInputs.error.message);
-      throw new CustomError("bad_request", {}, 400);
+      const isFileTooLarge = parsedInputs.error.issues.some(
+        (issue) => issue.path[0] === "size",
+      );
+      throw new CustomError(
+        isFileTooLarge ? "file_too_large" : "bad_request",
+        {},
+        400,
+      );
     }
 
     const organization = await selectUserOrganization({

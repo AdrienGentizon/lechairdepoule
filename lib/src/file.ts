@@ -8,7 +8,7 @@ export const ALLOWED_IMAGE_TYPES = [
 
 export const ALLOWED_IMAGE_MIMES = ALLOWED_IMAGE_TYPES.map(({ mime }) => mime);
 
-export const MAX_IMAGE_SIZE_IN_BYTES = 1024 * 1024;
+export const MAX_IMAGE_SIZE_IN_BYTES = 3 * 1024 * 1024;
 
 export function isAllowedImageMime(
   mime: string | undefined,
