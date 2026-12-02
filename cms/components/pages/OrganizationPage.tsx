@@ -1,8 +1,8 @@
 "use client";
 
 import {
-  CaretLeftIcon,
-  CaretRightIcon,
+  CaretCircleLeftIcon,
+  CaretCircleRightIcon,
   EyeClosedIcon,
   EyeIcon,
   PencilSimpleIcon,
@@ -105,7 +105,7 @@ export default function OrganizationPage({
     selectedMonth.getMonth() === currentMonth.getMonth();
 
   return (
-    <Main className="relative grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-y-auto">
+    <Main className="relative grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-6 overflow-y-auto">
       <div>
         <PageHeader
           heading={organization.name}
@@ -211,31 +211,34 @@ export default function OrganizationPage({
         </PageHeader>
         <nav
           aria-label={dictionary.events_month_nav_landmark}
-          className="flex items-center justify-center gap-4 py-2"
+          className="flex items-center justify-between gap-4 pt-6 landscape:justify-start"
         >
           <button
             type="button"
-            className="text-neutral-300 transition-colors hover:text-purple-400"
+            className="transition-colors hover:text-purple-400"
             onClick={() => setSelectedMonth(getPreviousMonth)}
             aria-label={dictionary.events_month_previous(
               formatDate(getPreviousMonth(selectedMonth), "MMMM-YY"),
             )}
           >
-            <CaretLeftIcon size={20} aria-hidden />
+            <CaretCircleLeftIcon
+              className="size-6 landscape:size-5"
+              aria-hidden
+            />
           </button>
           <span className="relative">
             <span
               aria-live="polite"
               className={cn(
-                "block w-32 rounded border border-transparent text-center font-light uppercase",
-                !isCurrentMonth && "border-neutral-300",
+                "block w-44 rounded border border-neutral-400 py-0.5 text-center text-sm font-medium uppercase text-neutral-100 landscape:w-32",
+                isCurrentMonth && "border-neutral-500 bg-neutral-900",
               )}
             >
               {formatDate(selectedMonth, "MMMM-YY")}
             </span>
             <button
               type="button"
-              className="absolute right-0 top-0 -translate-y-1/2 translate-x-1/2 rounded-full bg-black transition-colors hover:text-purple-400 disabled:invisible"
+              className="absolute right-0 top-0 -translate-y-1/2 translate-x-1/2 rounded-full bg-black text-neutral-200 transition-colors hover:text-purple-400 disabled:invisible"
               disabled={isCurrentMonth}
               onClick={() => setSelectedMonth(null)}
               title={dictionary.events_month_clear}
@@ -246,13 +249,16 @@ export default function OrganizationPage({
           </span>
           <button
             type="button"
-            className="text-neutral-300 transition-colors hover:text-purple-400"
+            className="transition-colors hover:text-purple-400"
             onClick={() => setSelectedMonth(getNextMonth)}
             aria-label={dictionary.events_month_next(
               formatDate(getNextMonth(selectedMonth), "MMMM-YY"),
             )}
           >
-            <CaretRightIcon size={20} aria-hidden />
+            <CaretCircleRightIcon
+              className="size-6 landscape:size-5"
+              aria-hidden
+            />
           </button>
         </nav>
       </div>
@@ -276,7 +282,7 @@ export default function OrganizationPage({
         </div>
       )}
       {events.length > 0 && (
-        <ul role="list" className="flex flex-col overflow-y-auto pb-4 pt-6">
+        <ul role="list" className="flex flex-col overflow-y-auto pb-4">
           {events.map((event) => {
             return (
               <li
