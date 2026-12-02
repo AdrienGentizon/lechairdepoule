@@ -3,10 +3,10 @@ import { ProhibitIcon } from "@phosphor-icons/react";
 import { ButtonHTMLAttributes, useState } from "react";
 
 import Dialog from "@cdp/ui/Dialog";
+import Loader from "@cdp/ui/Loader";
 
 import LogInButton from "@/components/Auth/LogInButton";
 import BannedUserDialogTrigger from "@/components/BannedUserDialogTrigger/BannedUserDialogTrigger";
-import Loader from "@/components/Loader/Loader";
 import { Me } from "@/lib/auth/useMe";
 import { isReportableMessage } from "@/lib/forum/permissions";
 import useReportMessage from "@/lib/forum/useReportMessage";

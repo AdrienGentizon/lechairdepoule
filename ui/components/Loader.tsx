@@ -1,6 +1,6 @@
 import { CircleNotchIcon } from "@phosphor-icons/react";
 
-import { cn } from "@/lib/utils";
+import cn from "../lib/cn";
 
 export default function Loader({ position }: { position?: "relative" }) {
   return (

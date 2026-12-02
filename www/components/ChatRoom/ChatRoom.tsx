@@ -2,10 +2,11 @@
 
 import { Suspense } from "react";
 
+import Loader from "@cdp/ui/Loader";
+
 import useMe from "@/lib/auth/useMe";
 import useConversation from "@/lib/forum/useConversation";
 
-import Loader from "../Loader/Loader";
 import { ChatRoomProvider } from "./ChatRoomContext";
 import ChatRoomHeader from "./ConversationHeader/ChatRoomHeader";
 import MessagesList from "./MessagesList/MessagesList";

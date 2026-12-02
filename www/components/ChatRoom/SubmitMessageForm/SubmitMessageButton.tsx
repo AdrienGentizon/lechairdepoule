@@ -1,9 +1,10 @@
 import { ReactNode } from "react";
 
+import Loader from "@cdp/ui/Loader";
+
 import LogInButton from "@/components/Auth/LogInButton";
 import BannedUserDialogTrigger from "@/components/BannedUserDialogTrigger/BannedUserDialogTrigger";
 import Button from "@/components/Button/Button";
-import Loader from "@/components/Loader/Loader";
 import { Me } from "@/lib/auth/useMe";
 
 function BannedUserSubmitButton({ buttonLabel }: { buttonLabel: ReactNode }) {

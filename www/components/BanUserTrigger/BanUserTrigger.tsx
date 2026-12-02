@@ -1,8 +1,8 @@
 import { ReactElement, useState } from "react";
 
 import Dialog from "@cdp/ui/Dialog";
+import Loader from "@cdp/ui/Loader";
 
-import Loader from "@/components/Loader/Loader";
 import { Me } from "@/lib/auth/useMe";
 import useBanUser from "@/lib/forum/useBanUser";
 

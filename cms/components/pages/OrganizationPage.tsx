@@ -21,6 +21,7 @@ import Details from "@cdp/ui/Details";
 import DetailsScrollIntoViewOnOpen from "@cdp/ui/DetailsScrollIntoViewOnOpen";
 import Dialog from "@cdp/ui/Dialog";
 import EventSummary from "@cdp/ui/EventSummary";
+import Loader from "@cdp/ui/Loader";
 
 import useMe from "@/components/auth/useMe";
 import EventForm from "@/components/event/EventForm";
@@ -44,7 +45,8 @@ export default function OrganizationPage({
 }) {
   const dictionary = useT(dictionaries);
   const { me } = useMe();
-  const { events } = useOrganizationEvents(organizationId);
+  const { events, isLoading: isLoadingEvents } =
+    useOrganizationEvents(organizationId);
   const { createEvent, isPending, error, reset } =
     useCreateEvent(organizationId);
   const { updateEventStatus, isPending: isStatusPending } =
@@ -178,7 +180,8 @@ export default function OrganizationPage({
           </Dialog.Content>
         </Dialog>
       </PageHeader>
-      {events.length === 0 && (
+      {isLoadingEvents && <Loader />}
+      {!isLoadingEvents && events.length === 0 && (
         <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
           <div className="text-center">
             <h2 className="text-xl font-semibold">

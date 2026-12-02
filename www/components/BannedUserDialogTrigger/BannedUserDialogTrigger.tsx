@@ -1,6 +1,7 @@
 import { ComponentProps, useState } from "react";
 
 import Dialog from "@cdp/ui/Dialog";
+import Loader from "@cdp/ui/Loader";
 
 import useSubmitBanAppeal from "@/lib/forum/useSubmitBanAppeal";
 import { BanAppealFormSchema } from "@/lib/schemas";
@@ -13,7 +14,6 @@ import Form, {
   Label,
   inputClassName,
 } from "../Form/Form";
-import Loader from "../Loader/Loader";
 
 function BanAppealForm() {
   const [body, setBody] = useState("");

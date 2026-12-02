@@ -1,9 +1,10 @@
 "use client";
 
+import Loader from "@cdp/ui/Loader";
+
 import Button from "@/components/Button/Button";
 import ConversationsList from "@/components/ConversationsList/ConversationsList";
 import CreateTopicButton from "@/components/CreateTopicButton/CreateTopicButton";
-import Loader from "@/components/Loader/Loader";
 import useConversations, {
   CONVERSATION_FILTERS,
 } from "@/lib/forum/useConversations";

@@ -6,7 +6,7 @@ import { Event } from "@cdp/lib/types";
 export default function useOrganizationEvents(organizationId: string) {
   const {
     data: events = [],
-    isFetching,
+    isLoading,
     error,
   } = useQuery({
     queryKey: ["organizations", organizationId, "events"],
@@ -24,7 +24,7 @@ export default function useOrganizationEvents(organizationId: string) {
 
   return {
     events,
-    isFetching,
+    isLoading,
     error,
   };
 }
