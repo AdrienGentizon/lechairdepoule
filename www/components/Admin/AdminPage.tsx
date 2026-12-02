@@ -70,7 +70,7 @@ export default function AdminPage() {
   if (me?.role !== "admin") return null;
 
   return (
-    <div className="no-scrollbar flex flex-col gap-2 overflow-y-scroll bg-black px-2 sm:max-w-2xl">
+    <div className="flex flex-col gap-2 overflow-y-scroll bg-black px-2 sm:max-w-2xl">
       <h1 className="bg-foreground text-background rounded-sm px-2 font-semibold">
         Administration du forum
       </h1>

@@ -13,7 +13,7 @@ export default function Main({
     <main
       id="main-content"
       className={cn(
-        "no-scrollbar portrait:max-w-dvw relative grid min-h-full w-full max-w-2xl grid-cols-1 grid-rows-1 overflow-y-scroll bg-black",
+        "portrait:max-w-dvw relative grid min-h-full w-full max-w-2xl grid-cols-1 grid-rows-1 overflow-y-scroll bg-black",
         className,
       )}
     >
