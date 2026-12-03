@@ -18,10 +18,7 @@ export default function contentful() {
 
 type EntryTag = "contact" | "randomBackground" | "mjc";
 type CollectionTag =
-  | "eventCollection"
-  | "itemCollection"
-  | "albumCoverCollection"
-  | "videoCollection";
+  "eventCollection" | "itemCollection" | "albumCoverCollection";
 
 type CollectionData<K extends CollectionTag, T = unknown> = {
   data?: Record<

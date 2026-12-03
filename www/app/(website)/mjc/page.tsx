@@ -6,7 +6,6 @@ import { notFound } from "next/navigation";
 import RainbowText from "@/components/RainbowText/RainbowText";
 import YoutubeIframe from "@/components/YoutubeIframe/YoutubeIframe";
 import getMJCPage from "@/queries/getMJCPage";
-import getVideos from "@/queries/getVideos";
 
 export const revalidate = 86400;
 
@@ -23,7 +22,9 @@ function getYoutubeId(youtubeUrl: string) {
 export default async function MJCPage() {
   const mjcPage = await getMJCPage();
   if (!mjcPage) return notFound();
-  const videos = await getVideos();
+  const videos = mjcPage.videosCollection.items.filter(
+    (video) => video !== null,
+  );
 
   return (
     <div>
@@ -38,13 +39,11 @@ export default async function MJCPage() {
       <ul className="flex flex-col gap-32 p-4 pb-16">
         {videos.map((video) => (
           <li key={video.sys.id} className="flex w-full flex-col gap-2">
+            <h2 className="text-lg font-medium uppercase">{video.title}</h2>
             <YoutubeIframe
               youtubeId={getYoutubeId(video.youtubeUrl)}
               title={video.title}
             />
-            <h2 className="text-right text-xs text-purple-300">
-              {video.title}
-            </h2>
             {video.description && (
               <p className="font-courier whitespace-pre-line text-sm text-neutral-200">
                 {video.description}
