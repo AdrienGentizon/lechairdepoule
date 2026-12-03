@@ -39,7 +39,7 @@ export default function YoutubeIframe({
             size={48}
             aria-hidden
             weight="fill"
-            className="rounded-full text-purple-400 opacity-75"
+            className="animate-rainbow rounded-full opacity-75 motion-reduce:animate-none"
           />
         </button>
       </div>

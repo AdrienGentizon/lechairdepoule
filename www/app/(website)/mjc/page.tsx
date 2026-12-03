@@ -1,3 +1,5 @@
+import { FilmStripIcon } from "@phosphor-icons/react/ssr";
+
 import Markdown from "react-markdown";
 
 import type { Metadata } from "next";
@@ -8,6 +10,8 @@ import YoutubeIframe from "@/components/YoutubeIframe/YoutubeIframe";
 import getMJCPage from "@/queries/getMJCPage";
 
 export const revalidate = 86400;
+
+const FILM_FRAME_COUNT = 40;
 
 export const metadata: Metadata = {
   title: "La M.J.C.",
@@ -28,7 +32,7 @@ export default async function MJCPage() {
 
   return (
     <div>
-      <div className="font-courier text-balance p-4 pb-8 text-center landscape:pb-16">
+      <div className="font-courier text-balance p-4 pt-10 text-center">
         <RainbowText
           as="h1"
           text={mjcPage.welcomeTitle}
@@ -39,7 +43,24 @@ export default async function MJCPage() {
       <ul className="flex flex-col gap-32 p-4 pb-16">
         {videos.map((video) => (
           <li key={video.sys.id} className="flex w-full flex-col gap-2">
-            <h2 className="text-lg font-medium uppercase">{video.title}</h2>
+            <div className="relative flex min-h-16 items-center justify-center overflow-hidden">
+              <div className="animate-travel absolute left-0 flex w-max motion-reduce:animate-none">
+                {Array.from({ length: FILM_FRAME_COUNT }, (_, index) => (
+                  <FilmStripIcon
+                    key={index}
+                    size={32}
+                    weight="thin"
+                    className="-mx-1 shrink-0 text-neutral-300"
+                    aria-hidden
+                  />
+                ))}
+              </div>
+              <span className="relative bg-black px-3 text-center text-xl font-medium uppercase text-pink-500 shadow-[0_0_4px_1px_black]">
+                <h2 className="animate-rainbow motion-reduce:animate-none">
+                  {video.title}
+                </h2>
+              </span>
+            </div>
             <YoutubeIframe
               youtubeId={getYoutubeId(video.youtubeUrl)}
               title={video.title}

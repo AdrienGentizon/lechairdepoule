@@ -3,6 +3,8 @@
 
 @theme inline {
   --animate-swing: swing 2.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  --animate-rainbow: rainbow 7s linear infinite;
+  --animate-travel: travel 3s linear infinite;
   --font-body: var(--font-family-body);
   --font-courier: var(--font-family-courier);
   --font-mono: monospace;
@@ -109,6 +111,40 @@
     black calc(100% - 1.25rem),
     transparent
   );
+}
+
+@keyframes rainbow {
+  0%,
+  100% {
+    color: #ff0000;
+  }
+  14.29% {
+    color: #ff8800;
+  }
+  28.57% {
+    color: #ffff00;
+  }
+  42.86% {
+    color: #00ff00;
+  }
+  57.14% {
+    color: #00ffff;
+  }
+  71.43% {
+    color: #0088ff;
+  }
+  85.71% {
+    color: #ff00ff;
+  }
+}
+
+@keyframes travel {
+  from {
+    transform: translateX(-48px);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 @keyframes swing {
