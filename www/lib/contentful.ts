@@ -1,6 +1,7 @@
 import { ContentfulClientApi, createClient } from "contentful";
 
 import env from "./env";
+import { CacheKey } from "./types";
 
 let client: undefined | ContentfulClientApi<undefined> = undefined;
 
@@ -15,8 +16,8 @@ export default function contentful() {
   return client;
 }
 
-export type EntryTag = "contact" | "randomBackground" | "mjc";
-export type CollectionTag =
+type EntryTag = "contact" | "randomBackground" | "mjc";
+type CollectionTag =
   | "eventCollection"
   | "itemCollection"
   | "albumCoverCollection"
@@ -52,7 +53,7 @@ export async function fetchCollectionGraphQL<T>(
           Authorization: `Bearer ${env().CONTENTFUL_DELIVERY_API_KEY}`,
         },
         body: JSON.stringify({ query }),
-        next: { tags: [tag], revalidate },
+        next: { tags: ["contentful" satisfies CacheKey], revalidate },
       },
     );
     return response.json() as Promise<CollectionData<typeof tag, T>>;
@@ -77,7 +78,7 @@ export async function fetchEntryGraphQL<T>(tag: EntryTag, query: string) {
           Authorization: `Bearer ${env().CONTENTFUL_DELIVERY_API_KEY}`,
         },
         body: JSON.stringify({ query }),
-        next: { tags: [tag] },
+        next: { tags: ["contentful" satisfies CacheKey] },
       },
     );
     return response.json() as Promise<EntryData<typeof tag, T>>;

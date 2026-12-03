@@ -131,7 +131,8 @@ export type CacheKey =
   | "users"
   | "banned-users"
   | "cachedAgenda"
-  | "cachedEvents";
+  | "cachedEvents"
+  | "contentful";
 
 export type BroadCastKey =
   "new_message" | "reported_message" | "banned_user" | "reported_conversation";

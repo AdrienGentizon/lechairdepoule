@@ -3,7 +3,6 @@ import { NextRequest, NextResponse } from "next/server";
 
 import Trace from "@cdp/lib/trace";
 
-import { CollectionTag, EntryTag } from "@/lib/contentful";
 import env from "@/lib/env";
 import insertContentfulEvent from "@/lib/events/insertContentfulEvent";
 import selectMigratedContentfulIds from "@/lib/events/selectMigratedContentfulIds";
@@ -24,10 +23,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: "Invalid secret" }, { status: 401 });
     }
 
-    revalidateTag("eventCollection" as CollectionTag, {});
-    revalidateTag("itemCollection" as CollectionTag, {});
-    revalidateTag("albumCoverCollection" as CollectionTag, {});
-    revalidateTag("contact" as EntryTag, {});
+    revalidateTag("contentful" satisfies CacheKey, {});
 
     const topic = requestHeaders.get("x-contentful-topic");
     const entry = (await req.json()) as {
