@@ -11,10 +11,12 @@ import { useState } from "react";
 
 import z from "zod";
 
+import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Button, { buttonClassName } from "@cdp/ui/Button";
 import { HintOrErrorMessage, InputField, Label } from "@cdp/ui/Form";
 import cn from "@cdp/ui/cn";
 
+import useT from "@/components/i18n/useT";
 import { Organization } from "@/lib/types";
 import { OrganizationInput, OrganizationInputSchema } from "@/lib/validation";
 import { frErrorMap } from "@/lib/validation";
@@ -23,23 +25,31 @@ export default function OrganizationForm({
   defaultValue,
   submitLabel,
   isPending,
+  errors: errorsFromProps,
+  onResetErrors,
   onSubmit,
 }: {
   defaultValue?: Organization;
   submitLabel: string;
   isPending: boolean;
+  errors?: Partial<Record<keyof OrganizationInput, string[]>>;
+  onResetErrors?: () => void;
   onSubmit: (inputs: OrganizationInput) => void;
 }) {
-  const [showDescriptionField, setShowDescriptionField] = useState(
-    Boolean(defaultValue?.description),
-  );
+  const dictionary = useT(dictionaries);
   const [showStreetField, setShowStreetField] = useState(
     Boolean(defaultValue?.street),
   );
 
-  const [errors, setErrors] = useState<
+  const [localErrors, setLocalErrors] = useState<
     Partial<Record<keyof OrganizationInput, string[]>>
   >({});
+  const errors = { ...localErrors, ...errorsFromProps };
+
+  function resetError(field: keyof OrganizationInput) {
+    setLocalErrors((prev) => ({ ...prev, [field]: undefined }));
+    onResetErrors?.();
+  }
 
   return (
     <form
@@ -56,7 +66,15 @@ export default function OrganizationForm({
         );
 
         if (!parsedInputs.success) {
-          return setErrors(z.flattenError(parsedInputs.error).fieldErrors);
+          return setLocalErrors(z.flattenError(parsedInputs.error).fieldErrors);
+        }
+
+        if (
+          defaultValue &&
+          parsedInputs.data.slug !== defaultValue.slug &&
+          !window.confirm(dictionary.organization_slug_confirm)
+        ) {
+          return;
         }
 
         onSubmit(parsedInputs.data);
@@ -70,50 +88,24 @@ export default function OrganizationForm({
         placeholder="Mon orga"
         defaultValue={defaultValue?.name}
         errors={errors.name}
-        onResetError={() => setErrors((prev) => ({ ...prev, name: undefined }))}
+        onResetError={() => resetError("name")}
       />
-      <div
-        className={cn(
-          "grid grid-cols-1 gap-4 pb-4",
-          showDescriptionField && "grid-cols-[1fr_auto] pb-0",
-        )}
-      >
-        {showDescriptionField && (
-          <InputField
-            label="Description"
-            id="description"
-            name="description"
-            autoFocus={!defaultValue?.description}
-            defaultValue={defaultValue?.description ?? ""}
-            errors={errors.description}
-            onResetError={() =>
-              setErrors((prev) => ({ ...prev, description: undefined }))
-            }
-          />
-        )}
-
-        <button
-          type="button"
-          className={
-            showDescriptionField
-              ? "cursor-pointer"
-              : buttonClassName({ variant: "secondary" })
-          }
-          onClick={() => setShowDescriptionField((prev) => !prev)}
-        >
-          {showDescriptionField ? (
-            <>
-              <TrashIcon size={20} aria-hidden className="text-red-500" />
-              <span className="sr-only">Retirer la description</span>
-            </>
-          ) : (
-            <>
-              <PlusCircleIcon size={18} aria-hidden />
-              Ajouter une description
-            </>
-          )}
-        </button>
-      </div>
+      {defaultValue && (
+        <InputField
+          label="Adresse de la page"
+          id="slug"
+          name="slug"
+          required
+          defaultValue={defaultValue.slug}
+          errors={errors.slug}
+          onResetError={() => resetError("slug")}
+        />
+      )}
+      <input
+        type="hidden"
+        name="description"
+        value={defaultValue?.description ?? ""}
+      />
 
       <div className="flex flex-col">
         <Label htmlFor="type">
@@ -126,7 +118,7 @@ export default function OrganizationForm({
           defaultValue={defaultValue?.type ?? "VENUE"}
           aria-describedby="hints--type errors--type"
           aria-invalid={(errors.type ?? []).length > 0}
-          onChange={() => setErrors((prev) => ({ ...prev, type: undefined }))}
+          onChange={() => resetError("type")}
           className="font-courier border-foreground bg-background w-full rounded-sm border px-2 py-1"
         >
           <option value="VENUE">Lieu</option>
@@ -158,9 +150,7 @@ export default function OrganizationForm({
             placeholder="75"
             defaultValue={defaultValue?.zipcode}
             errors={errors.zipcode}
-            onResetError={() =>
-              setErrors((prev) => ({ ...prev, zipcode: undefined }))
-            }
+            onResetError={() => resetError("zipcode")}
           />
           <InputField
             label="Ville"
@@ -171,9 +161,7 @@ export default function OrganizationForm({
             placeholder="La capitale"
             defaultValue={defaultValue?.city}
             errors={errors.city}
-            onResetError={() =>
-              setErrors((prev) => ({ ...prev, city: undefined }))
-            }
+            onResetError={() => resetError("city")}
           />
         </div>
       </div>
@@ -192,9 +180,7 @@ export default function OrganizationForm({
             autoFocus={!defaultValue?.street}
             defaultValue={defaultValue?.street ?? ""}
             errors={errors.street}
-            onResetError={() =>
-              setErrors((prev) => ({ ...prev, street: undefined }))
-            }
+            onResetError={() => resetError("street")}
           />
         )}
 

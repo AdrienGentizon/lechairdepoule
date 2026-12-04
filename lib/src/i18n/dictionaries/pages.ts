@@ -14,11 +14,16 @@ const en = {
   nav_back: (label: string) => `Back to ${label}`,
   page_header_nav_aria_label: "Page navigation",
   not_found: (label: string) => `${label} not found`,
+  not_found_h1: "Page not found",
+  not_found_message: "We couldn't find what you were looking for.",
+  not_found_back_home: "Back to home",
   organization: "Organization",
   organization_create: "Create an organization",
   organization_activate: "Activate my org",
   organization_edit: "Edit the organization",
   organization_save: "Save",
+  organization_slug_confirm:
+    "Changing the page address (slug) will break all previous links to this organization. Continue?",
   organizations_empty_heading: "Welcome",
   organizations_empty: "Create your org to share your events",
   organization_types: {
@@ -73,11 +78,16 @@ const fr = {
   nav_back: (label: string) => `Retour à ${label}`,
   page_header_nav_aria_label: "Navigation de la page",
   not_found: (label: string) => `${label} introuvable`,
+  not_found_h1: "Page introuvable",
+  not_found_message: "Nous n'avons pas trouvé ce que vous cherchiez.",
+  not_found_back_home: "Revenir à l'accueil",
   organization: "Organisation",
   organization_create: "Créer une organisation",
   organization_activate: "Activer mon orga",
   organization_edit: "Modifier l'organisation",
   organization_save: "Enregistrer",
+  organization_slug_confirm:
+    "Changer l'adresse de la page (slug) cassera tous les anciens liens vers cette organisation. Continuer ?",
   organizations_empty_heading: "Bienvenue",
   organizations_empty: "Créez votre orga pour partager vos événements",
   organization_types: {

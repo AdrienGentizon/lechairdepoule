@@ -2,6 +2,7 @@ import { User } from "@cdp/lib/types";
 
 export type Organization = {
   id: string;
+  slug: string;
   type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER" | null;
   name: string;
   description: string | null;

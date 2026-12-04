@@ -1,17 +1,10 @@
-import Link from "next/link";
+import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
+import NotFound from "@cdp/ui/NotFound";
 
-export default function NotFound() {
+export default function NotFoundPage() {
   return (
-    <div className="mx-auto flex flex-col items-center justify-center gap-4 bg-black">
-      <h1 className="text-center font-mono font-medium">
-        Désolé, cette page est introuvable
-      </h1>
-      <Link
-        href={`/`}
-        className="w-full rounded-sm border border-white py-1 text-center font-mono"
-      >
-        Retour
-      </Link>
+    <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-black">
+      <NotFound dictionary={dictionaries.fr} />
     </div>
   );
 }

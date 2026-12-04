@@ -11,6 +11,7 @@ import useMe from "@/components/auth/useMe";
 import EventsList, {
   useSearchParamsMonth,
 } from "@/components/event/EventsList";
+import UpdateOrganizationTrigger from "@/components/event/UpdateEventTrigger";
 import useOrganizationEvents from "@/components/event/useOrganizationEvents";
 import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
@@ -37,15 +38,15 @@ function Agenda({ organization }: { organization: Organization }) {
 }
 
 export default function OrganizationProfilePage({
-  organizationId,
+  organizationSlug,
 }: {
-  organizationId: string;
+  organizationSlug: string;
 }) {
   const { me, isFetching } = useMe();
   const dictionary = useT(dictionaries);
 
   const organization = me?.organizations.find(
-    ({ id }) => id === organizationId,
+    ({ slug }) => slug === organizationSlug,
   );
 
   if (isFetching)
@@ -71,7 +72,11 @@ export default function OrganizationProfilePage({
           linkAriaLabel: dictionary.page_header_nav_aria_label,
           href: `/`,
         }}
-      />
+      >
+        {organization.isOwner && (
+          <UpdateOrganizationTrigger organization={organization} />
+        )}
+      </PageHeader>
       <div className="relative grid grid-cols-1 gap-6 overflow-y-auto [grid-template-areas:'bio'_'agenda'_'aside'_'chat'] landscape:grid-cols-[2fr_1fr] landscape:[grid-template-areas:'bio_bio'_'agenda_aside'_'chat_chat']">
         <p className="font-courier text-pretty pt-4 font-light [grid-area:bio]">
           Lorem ipsum, dolor sit amet consectetur adipisicing elit.

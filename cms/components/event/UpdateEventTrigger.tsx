@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { useRouter } from "next/navigation";
 
+import CustomError from "@cdp/lib/CustomError";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Button from "@cdp/ui/Button";
 import Dialog from "@cdp/ui/Dialog";
@@ -21,8 +22,12 @@ export default function UpdateOrganizationTrigger({
 }) {
   const dictionary = useT(dictionaries);
 
-  const { updateOrganization, isPending: isOrganizationPending } =
-    useUpdateOrganization(organization.id);
+  const {
+    updateOrganization,
+    error,
+    reset: resetMutationError,
+    isPending: isOrganizationPending,
+  } = useUpdateOrganization(organization.id);
   const { deleteOrganization, isPending: isDeletePending } =
     useDeleteOrganization(organization.id);
   const router = useRouter();
@@ -44,9 +49,20 @@ export default function UpdateOrganizationTrigger({
           defaultValue={organization}
           submitLabel={dictionary.organization_save}
           isPending={isOrganizationPending}
+          errors={
+            error instanceof CustomError && error.key === "slug_taken"
+              ? { slug: [error.message] }
+              : undefined
+          }
+          onResetErrors={resetMutationError}
           onSubmit={(inputs) => {
             updateOrganization(inputs, {
-              onSuccess: () => setIsEditOrganizationOpen(false),
+              onSuccess: ({ slug }) => {
+                setIsEditOrganizationOpen(false);
+                if (slug !== organization.slug) {
+                  window.location.replace(`/organizations/${slug}`);
+                }
+              },
             });
           }}
         />

@@ -2,10 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 
 import CustomError from "@cdp/lib/CustomError";
 import getLoggableUser from "@cdp/lib/getLoggableUser";
+import { slugify } from "@cdp/lib/slugify";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
 import insertOrganization from "@/lib/organization/insertOrganization";
+import selectAvailableOrganizationSlug from "@/lib/organization/selectAvailableOrganizationSlug";
 import { Organization } from "@/lib/types";
 import { OrganizationInputSchema } from "@/lib/validation";
 
@@ -23,9 +25,13 @@ export async function POST(req: NextRequest) {
       throw new CustomError("bad_request", {}, 400);
     }
 
+    const slug = await selectAvailableOrganizationSlug({
+      baseSlug: slugify(parsedInputs.data.name) || "organization",
+    });
     const insertedOrganization = await insertOrganization({
       managedBy: user.id,
       ...parsedInputs.data,
+      slug,
     });
     if (!insertedOrganization) throw new CustomError("unknown_error");
 

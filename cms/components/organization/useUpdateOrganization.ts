@@ -12,6 +12,7 @@ export default function useUpdateOrganization(organizationId: string) {
     mutate: updateOrganization,
     error,
     isPending,
+    reset,
   } = useMutation({
     mutationFn: async (inputs: OrganizationInput) => {
       const response = await fetch(`/api/organizations/${organizationId}`, {
@@ -40,6 +41,7 @@ export default function useUpdateOrganization(organizationId: string) {
   return {
     updateOrganization,
     error,
+    reset,
     isPending,
   };
 }

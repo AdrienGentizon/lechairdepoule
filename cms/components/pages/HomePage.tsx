@@ -103,7 +103,7 @@ export default function HomePage() {
             >
               <h2 className="inline-flex items-center gap-2 font-medium">
                 <Link
-                  href={`/organizations/${organization.id}`}
+                  href={`/organizations/${organization.slug}`}
                   className="outline-none after:absolute after:inset-0"
                 >
                   {organization.name}

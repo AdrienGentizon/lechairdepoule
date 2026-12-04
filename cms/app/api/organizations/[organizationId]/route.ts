@@ -28,19 +28,23 @@ export async function PATCH(
       throw new CustomError("bad_request", {}, 400);
     }
 
-    const updatedOrganization = await updateOrganization({
+    const result = await updateOrganization({
       organizationId,
       userId: user.id,
       ...parsedInputs.data,
     });
-    if (!updatedOrganization) {
+    if (!result.success) {
       trace.push({ organizationId });
-      throw new CustomError("not_found", {}, 404);
+      throw new CustomError(
+        result.error,
+        {},
+        result.error === "slug_taken" ? 409 : 404,
+      );
     }
 
-    trace.push({ updatedOrganizationId: updatedOrganization.id });
+    trace.push({ updatedOrganizationId: result.data.id });
     trace.log();
-    return NextResponse.json<Organization>(updatedOrganization, {
+    return NextResponse.json<Organization>(result.data, {
       status: 200,
     });
   } catch (error) {

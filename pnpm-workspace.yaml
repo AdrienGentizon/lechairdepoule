@@ -36,6 +36,7 @@ catalog:
   resend: ^4.8.0
   tailwind-merge: ^3.7.1
   tailwindcss: ^4.3.5
+  tsx: ^4.23.15
   typescript: ^6.0.3
   typescript-eslint: ^8.73.0
   uuid: ^13.0.2

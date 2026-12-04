@@ -17,6 +17,7 @@ export type ErrorKeys =
   | "unsupported_file_type"
   | "upload_failed"
   | "pseudo_taken"
+  | "slug_taken"
   | AuthErrorKeys;
 
 export type Result<T = unknown> =

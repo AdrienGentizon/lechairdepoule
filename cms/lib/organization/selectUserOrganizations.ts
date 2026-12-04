@@ -8,6 +8,7 @@ export default async function selectUserOrganizations({
   return sql<
     {
       id: string;
+      slug: string;
       type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER" | null;
       name: string;
       description: string | null;
@@ -25,6 +26,7 @@ export default async function selectUserOrganizations({
   >`
     SELECT
       o.id::text,
+      o.slug,
       o.type,
       o.name,
       o.description,

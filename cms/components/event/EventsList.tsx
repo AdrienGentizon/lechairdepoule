@@ -25,7 +25,7 @@ import EventSummary from "@cdp/ui/EventSummary";
 import Loader from "@cdp/ui/Loader";
 import cn from "@cdp/ui/cn";
 
-import CreateEventTigger from "@/components/event/CreateEventTrigger";
+import CreateEventTrigger from "@/components/event/CreateEventTrigger";
 import EventsCalendarNav from "@/components/event/EventsCalendarNav";
 import useUpdateEventStatus from "@/components/event/useUpdateEventStatus";
 import useT from "@/components/i18n/useT";
@@ -56,14 +56,14 @@ function EmptyEventsMessageAndCTA({
         {dictionary.events_empty_heading}
       </h2>
       {organization.isOwner && (
-        <CreateEventTigger
+        <CreateEventTrigger
           organization={organization}
           defaultMonth={defaultMonth}
           render={<Button />}
         >
           <PlusCircleIcon size={18} aria-hidden />
           {dictionary.events_empty}
-        </CreateEventTigger>
+        </CreateEventTrigger>
       )}
     </div>
   );
@@ -174,7 +174,7 @@ export default function EventsList({
                         </span>
                       </button>
                       <Link
-                        href={`/organizations/${organization.id}/events/${event.id}`}
+                        href={`/organizations/${organization.slug}/events/${event.id}`}
                         className="text-neutral-300 hover:text-purple-400"
                         title={dictionary.event_edit(event.title)}
                       >

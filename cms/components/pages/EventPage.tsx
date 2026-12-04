@@ -1,5 +1,7 @@
 "use client";
 
+import { notFound } from "next/navigation";
+
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Toggle from "@cdp/ui/Toggle";
 
@@ -11,40 +13,30 @@ import useUpdateEventStatus from "@/components/event/useUpdateEventStatus";
 import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
+import { Organization } from "@/lib/types";
 
 const TOS_HREF = "https://www.lechairdepoule.fr/legal";
 
-export default function EventPage({
-  organizationId,
+function EventPage({
+  organization,
   eventId,
 }: {
-  organizationId: string;
+  organization: Organization;
   eventId: string;
 }) {
   const dictionary = useT(dictionaries);
-  const { me } = useMe();
   const { event, error: errorEvent } = useOrganizationEvent(
-    organizationId,
+    organization.id,
     eventId,
   );
   const { updateEvent, isPending, error } = useUpdateEvent(
-    organizationId,
+    organization.id,
     eventId,
   );
   const { updateEventStatus, isPending: isStatusPending } =
-    useUpdateEventStatus(organizationId);
+    useUpdateEventStatus(organization.id);
 
-  if (!me) return null;
-
-  const organization = me.organizations.find(({ id }) => id === organizationId);
-
-  if (!organization || errorEvent) {
-    return (
-      <Main>
-        <p>{errorEvent?.message ?? "Organisation introuvable"}</p>
-      </Main>
-    );
-  }
+  if (errorEvent) return notFound();
 
   if (!event) return null;
 
@@ -54,7 +46,7 @@ export default function EventPage({
         heading={event.title}
 
         navBack={{
-          href: `/organizations/${organization.id}`,
+          href: `/organizations/${organization.slug}`,
           navAriaLabel: dictionary.nav_back(organization.name),
           linkAriaLabel: dictionary.page_header_nav_aria_label,
         }}
@@ -88,4 +80,24 @@ export default function EventPage({
       </div>
     </Main>
   );
+}
+
+export default function Fetcher({
+  organizationSlug,
+  eventId,
+}: {
+  organizationSlug: string;
+  eventId: string;
+}) {
+  const { me } = useMe();
+
+  if (!me) return null;
+
+  const organization = me.organizations.find(
+    ({ slug }) => slug === organizationSlug,
+  );
+
+  if (!organization) return notFound();
+
+  return <EventPage organization={organization} eventId={eventId} />;
 }

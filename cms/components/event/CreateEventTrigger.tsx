@@ -12,7 +12,7 @@ import { Organization } from "@/lib/types";
 
 const TOS_HREF = "https://www.lechairdepoule.fr/legal";
 
-export default function CreateEventTigger({
+export default function CreateEventTrigger({
   organization,
   defaultMonth,
   children,

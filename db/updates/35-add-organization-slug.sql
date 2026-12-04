@@ -1,0 +1,5 @@
+BEGIN;
+
+ALTER TABLE organizations ADD COLUMN slug TEXT UNIQUE;
+
+COMMIT;

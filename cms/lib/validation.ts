@@ -1,5 +1,7 @@
 import z from "zod";
 
+import { slugify } from "@cdp/lib/slugify";
+
 export function nullableString(max: number) {
   return z
     .string()
@@ -27,6 +29,12 @@ export const OrganizationInputSchema = z.object({
   zipcode: z.string().trim().min(1).max(32),
   city: z.string().trim().min(1).max(255),
   street: nullableString(255),
+  slug: z
+    .string()
+    .max(255)
+    .transform(slugify)
+    .pipe(z.string().min(1))
+    .optional(),
 });
 
 export type OrganizationInput = z.infer<typeof OrganizationInputSchema>;

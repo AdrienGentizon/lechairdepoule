@@ -4,12 +4,14 @@ import { OrganizationInput } from "@/lib/validation";
 export default async function insertOrganization(
   inputs: OrganizationInput & {
     managedBy: string;
+    slug: string;
   },
 ) {
   return (
     await sql<
       {
         id: string;
+        slug: string;
         type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER" | null;
         name: string;
         description: string | null;
@@ -26,10 +28,11 @@ export default async function insertOrganization(
       }[]
     >`
     INSERT INTO
-      organizations (managed_by, type, name, description, country, zipcode, city, street, created_at, updated_at)
+      organizations (managed_by, slug, type, name, description, country, zipcode, city, street, created_at, updated_at)
     VALUES
       (
         ${inputs.managedBy},
+        ${inputs.slug},
         ${inputs.type},
         ${inputs.name},
         ${inputs.description},
@@ -40,8 +43,10 @@ export default async function insertOrganization(
         NOW(),
         NOW()
       )
+    ON CONFLICT (slug) DO NOTHING
     RETURNING
       id::text,
+      slug,
       type,
       name,
       description,
