@@ -39,6 +39,26 @@ export const OrganizationInputSchema = z.object({
 
 export type OrganizationInput = z.infer<typeof OrganizationInputSchema>;
 
+export const OrganizationBiographySchema = z.discriminatedUnion("version", [
+  z.object({ version: z.literal("1"), body: z.string().nullable() }),
+]);
+
+export type OrganizationBiography = z.infer<typeof OrganizationBiographySchema>;
+
+export const OrganizationBiographyInputSchema = z.object({
+  body: nullableString(5000),
+});
+
+export type OrganizationBiographyInput = z.infer<
+  typeof OrganizationBiographyInputSchema
+>;
+
+export const OrganizationVisualInputSchema = z.object({
+  objectKey: z.string().min(1),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+
 export const EventInputSchema = z.object({
   type: z.enum(["EVENT", "RELEASE"]),
   title: z.string().trim().min(1).max(100),

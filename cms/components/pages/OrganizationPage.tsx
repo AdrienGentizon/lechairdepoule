@@ -16,9 +16,17 @@ import useOrganizationEvents from "@/components/event/useOrganizationEvents";
 import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
+import EditableOrganizationBiography from "@/components/organization/EditableOrganizationBiography";
+import EditableOrganizationVisual from "@/components/organization/EditableOrganizationVisual";
 import { Organization } from "@/lib/types";
 
-function Agenda({ organization }: { organization: Organization }) {
+function Agenda({
+  organization,
+  className,
+}: {
+  organization: Organization;
+  className?: string;
+}) {
   const [selectedMonth, setSelectedMonth] = useSearchParamsMonth();
   const { events, isLoading } = useOrganizationEvents(
     organization.id,
@@ -29,7 +37,7 @@ function Agenda({ organization }: { organization: Organization }) {
     <EventsList
       events={events}
       organization={organization}
-      className="h-125 relative overflow-y-auto rounded border border-neutral-700 bg-neutral-900"
+      className={className}
       isLoading={isLoading}
       selectedMonth={selectedMonth}
       updateSelectedMonth={setSelectedMonth}
@@ -77,16 +85,11 @@ export default function OrganizationProfilePage({
           <UpdateOrganizationTrigger organization={organization} />
         )}
       </PageHeader>
-      <div className="relative grid grid-cols-1 gap-6 overflow-y-auto [grid-template-areas:'bio'_'agenda'_'aside'_'chat'] landscape:grid-cols-[2fr_1fr] landscape:[grid-template-areas:'bio_bio'_'agenda_aside'_'chat_chat']">
-        <p className="font-courier text-pretty pt-4 font-light [grid-area:bio]">
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-          Necessitatibus voluptate repudiandae ipsam voluptatum sint placeat in
-          quae delectus deserunt soluta impedit debitis tempora quibusdam autem
-          quas assumenda, nihil rerum odit? Laboriosam tempora saepe maiores
-          architecto totam praesentium iure soluta nobis veritatis eos, quaerat
-          mollitia hic tenetur aliquam sapiente unde dignissimos libero,
-          eligendi ducimus odit maxime pariatur. Rem laudantium natus magni.
-        </p>
+      <div className="relative grid grid-cols-1 gap-6 overflow-y-auto [grid-template-areas:'bio'_'agenda'_'aside'] landscape:grid-cols-[2fr_1fr] landscape:[grid-template-areas:'bio_bio'_'agenda_aside']">
+        <EditableOrganizationBiography
+          organizationId={organization.id}
+          className="relative min-h-24 rounded border border-neutral-700 bg-neutral-900 p-4 [grid-area:bio]"
+        />
         <section
           aria-labelledby="agenda-heading"
           className="[grid-area:agenda]"
@@ -94,9 +97,12 @@ export default function OrganizationProfilePage({
           <h2 id="agenda-heading" className="sr-only">
             Agenda
           </h2>
-          <Agenda organization={organization} />
+          <Agenda
+            organization={organization}
+            className="h-125 relative overflow-y-auto rounded border border-neutral-700 bg-neutral-900"
+          />
         </section>
-        <div className="grid grid-rows-[auto_1fr] gap-6 [grid-area:aside]">
+        <div className="landscape:h-125 grid grid-rows-[auto_minmax(0,1fr)] gap-6 [grid-area:aside]">
           <section
             aria-labelledby="playlist-heading"
             className="rounded border border-neutral-700 bg-neutral-900 p-4"
@@ -146,19 +152,11 @@ export default function OrganizationProfilePage({
               </li>
             </ul>
           </section>
-          <section
-            aria-labelledby="visual-heading"
-            className="rounded border border-neutral-700 bg-neutral-900 p-4"
-          >
-            <h2 id="visual-heading">Visual</h2>
-          </section>
+          <EditableOrganizationVisual
+            organizationId={organization.id}
+            className="relative min-h-24 rounded border border-neutral-700 bg-neutral-900 p-4"
+          />
         </div>
-        <section
-          aria-labelledby="chat-heading"
-          className="rounded border border-neutral-700 bg-neutral-900 p-4 [grid-area:chat]"
-        >
-          <h2 id="chat-heading">Chat</h2>
-        </section>
       </div>
     </Main>
   );

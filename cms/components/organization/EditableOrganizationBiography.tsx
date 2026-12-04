@@ -1,0 +1,87 @@
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
+
+import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
+import Button from "@cdp/ui/Button";
+import MarkdownRenderer from "@cdp/ui/MarkdownRenderer";
+
+import useT from "@/components/i18n/useT";
+import UpdateOrganizationBiographyTrigger from "@/components/organization/UpdateOrganizationBiographyTrigger";
+import useOrganization from "@/components/organization/useOrganization";
+
+function Biography({ organizationId }: { organizationId: string }) {
+  const dictionary = useT(dictionaries);
+  const { organization } = useOrganization(organizationId);
+
+  if (!organization) return null;
+
+  const body = organization.profile.biography?.body ?? null;
+
+  if (!body)
+    return (
+      <div className="h-full">
+        {organization.isOwner && (
+          <UpdateOrganizationBiographyTrigger
+            organizationId={organization.id}
+            defaultValue={body}
+            render={
+              <Button
+                variant="secondary"
+                size="icon"
+                className="absolute right-3 top-3 border-neutral-700"
+              />
+            }
+          >
+            <PlusIcon weight="bold" size={18} aria-hidden />
+            <span className="sr-only">
+              {dictionary.organization_biography_add}
+            </span>
+          </UpdateOrganizationBiographyTrigger>
+        )}
+        <p className="font-courier text-sm font-light text-neutral-300">
+          Pas de description
+        </p>
+      </div>
+    );
+
+  return (
+    <>
+      <MarkdownRenderer
+        content={body}
+        className="font-courier text-neutral-100"
+      />
+      {organization.isOwner && (
+        <UpdateOrganizationBiographyTrigger
+          organizationId={organization.id}
+          defaultValue={body}
+          render={
+            <Button
+              variant="secondary"
+              size="icon"
+
+              className="absolute right-3 top-3 border-neutral-700"
+            />
+          }
+        >
+          <PencilSimpleIcon size={18} aria-hidden />
+          <span className="sr-only">
+            {dictionary.organization_biography_edit}
+          </span>
+        </UpdateOrganizationBiographyTrigger>
+      )}
+    </>
+  );
+}
+
+export default function EditableOrganizationBiography({
+  organizationId,
+  className,
+}: {
+  organizationId: string;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <Biography organizationId={organizationId} />
+    </div>
+  );
+}

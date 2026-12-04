@@ -1,5 +1,7 @@
 import { User } from "@cdp/lib/types";
 
+import { OrganizationBiography } from "@/lib/validation";
+
 export type Organization = {
   id: string;
   slug: string;
@@ -16,6 +18,13 @@ export type Organization = {
   createdAt: string;
   updatedAt: string;
   isOwner: boolean;
+};
+
+export type OrganizationWithProfile = Organization & {
+  profile: {
+    biography: OrganizationBiography | null;
+    image: { url: string; width: number; height: number } | null;
+  };
 };
 
 export type Me = User & {

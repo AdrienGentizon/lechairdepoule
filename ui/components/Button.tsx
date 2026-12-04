@@ -18,6 +18,9 @@ export const buttonClassName = cva(
         icon: "p-1 w-fit",
         text: "text-foreground border-none bg-transparent p-0 underline",
       },
+      size: {
+        icon: "size-8 rounded-full p-0 text-base",
+      },
     },
     defaultVariants: {
       variant: "primary",
@@ -28,11 +31,15 @@ export const buttonClassName = cva(
 export default function Button({
   className,
   variant,
+  size,
   children,
   ...props
 }: ComponentProps<"button"> & VariantProps<typeof buttonClassName>) {
   return (
-    <button className={cn(buttonClassName({ variant }), className)} {...props}>
+    <button
+      className={cn(buttonClassName({ variant, size }), className)}
+      {...props}
+    >
       {children}
     </button>
   );

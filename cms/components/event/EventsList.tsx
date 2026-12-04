@@ -5,6 +5,7 @@ import {
   PlusCircleIcon,
 } from "@phosphor-icons/react";
 
+import Image from "next/image";
 import Link from "next/link";
 import { createParser, useQueryState } from "nuqs";
 
@@ -187,16 +188,14 @@ export default function EventsList({
                   </div>
                 </Details.Summary>
                 <Details.Content>
-                  {event.imageUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                  {event.imageUrl && event.imageWidth && event.imageHeight && (
+                    <Image
                       src={event.imageUrl}
-                      width={event.imageWidth ?? undefined}
-                      height={event.imageHeight ?? undefined}
+                      width={event.imageWidth}
+                      height={event.imageHeight}
                       alt=""
                       aria-hidden
-                      loading="lazy"
-                      className="mx-auto w-full object-cover"
+                      className="mx-auto h-auto w-full object-cover"
                     />
                   )}
                   {event.description && (

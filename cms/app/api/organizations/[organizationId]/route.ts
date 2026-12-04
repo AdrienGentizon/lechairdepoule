@@ -6,9 +6,38 @@ import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
 import deleteOrganization from "@/lib/organization/deleteOrganization";
+import selectUserOrganizationWithProfile from "@/lib/organization/selectUserOrganizationWithProfile";
 import updateOrganization from "@/lib/organization/updateOrganization";
-import { Organization } from "@/lib/types";
+import { Organization, OrganizationWithProfile } from "@/lib/types";
 import { OrganizationInputSchema } from "@/lib/validation";
+
+export async function GET(
+  req: NextRequest,
+  { params }: { params: Promise<{ organizationId: string }> },
+) {
+  const { organizationId } = await params;
+  const trace = new Trace(req);
+  try {
+    const user = await getAuthenticatedUser();
+    if (!user || user.bannedAt) throw new CustomError("unauthorized", {}, 401);
+    trace.push(getLoggableUser(user));
+
+    const selected = await selectUserOrganizationWithProfile({
+      organizationId,
+      userId: user.id,
+    });
+    if (!selected) {
+      trace.push({ organizationId });
+      throw new CustomError("not_found", {}, 404);
+    }
+
+    return NextResponse.json<OrganizationWithProfile>(selected.organization, {
+      status: 200,
+    });
+  } catch (error) {
+    return CustomError.toResponse(error, trace);
+  }
+}
 
 export async function PATCH(
   req: NextRequest,

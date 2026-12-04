@@ -14,7 +14,12 @@ export default function MarkdownRenderer({
   className,
 }: MarkdownRendererProps) {
   return (
-    <div className={cn("prose prose-lg max-w-none", className)}>
+    <div
+      className={cn(
+        "prose prose-lg max-w-none *:first:mt-0 *:first:pt-0",
+        className,
+      )}
+    >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
