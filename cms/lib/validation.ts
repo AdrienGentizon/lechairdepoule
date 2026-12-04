@@ -59,6 +59,20 @@ export const OrganizationVisualInputSchema = z.object({
   height: z.number().int().positive(),
 });
 
+export const OrganizationTrackInputSchema = z.object({
+  title: z.string().trim().min(1).max(100),
+  credits: nullableString(255),
+  file: z
+    .file()
+    .min(1)
+    .max(10 * 1024 * 1024)
+    .mime("audio/mpeg"),
+});
+
+export type OrganizationTrackInput = z.infer<
+  typeof OrganizationTrackInputSchema
+>;
+
 export const EventInputSchema = z.object({
   type: z.enum(["EVENT", "RELEASE"]),
   title: z.string().trim().min(1).max(100),

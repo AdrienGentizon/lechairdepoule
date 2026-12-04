@@ -9,7 +9,11 @@ import useT from "@/components/i18n/useT";
 import UpdateOrganizationVisualTrigger from "@/components/organization/UpdateOrganizationVisualTrigger";
 import useOrganization from "@/components/organization/useOrganization";
 
-function Visual({ organizationId }: { organizationId: string }) {
+export default function EditableOrganizationVisual({
+  organizationId,
+}: {
+  organizationId: string;
+}) {
   const dictionary = useT(dictionaries);
   const { organization } = useOrganization(organizationId);
 
@@ -72,19 +76,5 @@ function Visual({ organizationId }: { organizationId: string }) {
         </UpdateOrganizationVisualTrigger>
       )}
     </>
-  );
-}
-
-export default function EditableOrganizationVisual({
-  organizationId,
-  className,
-}: {
-  organizationId: string;
-  className?: string;
-}) {
-  return (
-    <div className={className}>
-      <Visual organizationId={organizationId} />
-    </div>
   );
 }

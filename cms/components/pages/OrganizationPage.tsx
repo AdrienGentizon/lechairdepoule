@@ -1,7 +1,5 @@
 "use client";
 
-import { PlayCircleIcon } from "@phosphor-icons/react";
-
 import { notFound } from "next/navigation";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
@@ -17,6 +15,7 @@ import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
 import EditableOrganizationBiography from "@/components/organization/EditableOrganizationBiography";
+import EditableOrganizationPlaylist from "@/components/organization/EditableOrganizationPlaylist";
 import EditableOrganizationVisual from "@/components/organization/EditableOrganizationVisual";
 import { Organization } from "@/lib/types";
 
@@ -95,7 +94,7 @@ export default function OrganizationProfilePage({
           className="[grid-area:agenda]"
         >
           <h2 id="agenda-heading" className="sr-only">
-            Agenda
+            {dictionary.organization_agenda}
           </h2>
           <Agenda
             organization={organization}
@@ -105,57 +104,22 @@ export default function OrganizationProfilePage({
         <div className="landscape:h-125 grid grid-rows-[auto_minmax(0,1fr)] gap-6 [grid-area:aside]">
           <section
             aria-labelledby="playlist-heading"
-            className="rounded border border-neutral-700 bg-neutral-900 p-4"
+            className="relative rounded border border-neutral-700 bg-neutral-900 p-4"
           >
             <h2 id="playlist-heading" className="pb-4 font-medium uppercase">
-              Playlist
+              {dictionary.organization_playlist}
             </h2>
-            <ul className="min-h-18">
-              <li>
-                <button className="grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-2">
-                  <PlayCircleIcon size={24} weight="fill" aria-hidden />
-                  <span className="@container overflow-hidden whitespace-nowrap text-left">
-                    <span className="font-courier flex w-max motion-reduce:animate-none">
-                      <span className="min-w-[100cqw] pr-8">Track #1</span>
-                      <span className="min-w-[100cqw] pr-8" aria-hidden>
-                        Track #1
-                      </span>
-                    </span>
-                  </span>
-                </button>
-              </li>
-              <li>
-                <button className="animate-rainbow grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-2">
-                  <PlayCircleIcon size={24} weight="fill" aria-hidden />
-                  <span className="@container overflow-hidden whitespace-nowrap text-left">
-                    <span className="animate-marquee font-courier flex w-max motion-reduce:animate-none">
-                      <span className="min-w-[100cqw] pr-8">Track #2</span>
-                      <span className="min-w-[100cqw] pr-8" aria-hidden>
-                        Track #2
-                      </span>
-                    </span>
-                  </span>
-                </button>
-              </li>
-              <li>
-                <button className="grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-2">
-                  <PlayCircleIcon size={24} weight="fill" aria-hidden />
-                  <span className="@container overflow-hidden whitespace-nowrap text-left">
-                    <span className="font-courier flex w-max motion-reduce:animate-none">
-                      <span className="min-w-[100cqw] pr-8">Track #3</span>
-                      <span className="min-w-[100cqw] pr-8" aria-hidden>
-                        Track #3
-                      </span>
-                    </span>
-                  </span>
-                </button>
-              </li>
-            </ul>
+            <EditableOrganizationPlaylist organizationId={organization.id} />
           </section>
-          <EditableOrganizationVisual
-            organizationId={organization.id}
+          <section
+            aria-labelledby="visual-heading"
             className="relative min-h-24 rounded border border-neutral-700 bg-neutral-900 p-4"
-          />
+          >
+            <h2 id="visual-heading" className="sr-only">
+              {dictionary.organization_visual}
+            </h2>
+            <EditableOrganizationVisual organizationId={organization.id} />
+          </section>
         </div>
       </div>
     </Main>
