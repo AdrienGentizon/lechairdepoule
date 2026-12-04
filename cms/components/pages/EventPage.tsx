@@ -55,8 +55,8 @@ export default function EventPage({
 
         navBack={{
           href: `/organizations/${organization.id}`,
-          label: dictionary.nav_back(organization.name),
-          landmarkLabel: dictionary.nav_back_landmark,
+          navAriaLabel: dictionary.nav_back(organization.name),
+          linkAriaLabel: dictionary.page_header_nav_aria_label,
         }}
       >
         <Toggle
