@@ -2,6 +2,7 @@ import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Button from "@cdp/ui/Button";
+import Loader from "@cdp/ui/Loader";
 import MarkdownRenderer from "@cdp/ui/MarkdownRenderer";
 
 import useT from "@/components/i18n/useT";
@@ -10,8 +11,9 @@ import useOrganization from "@/components/organization/useOrganization";
 
 function Biography({ organizationId }: { organizationId: string }) {
   const dictionary = useT(dictionaries);
-  const { organization } = useOrganization(organizationId);
+  const { organization, isLoading } = useOrganization(organizationId);
 
+  if (isLoading) return <Loader />;
   if (!organization) return null;
 
   const body = organization.profile.biography?.body ?? null;
@@ -47,7 +49,7 @@ function Biography({ organizationId }: { organizationId: string }) {
     <>
       <MarkdownRenderer
         content={body}
-        className="font-courier text-neutral-100"
+        className="font-courier text-neutral-100 [&_p]:whitespace-pre-wrap"
       />
       {organization.isOwner && (
         <UpdateOrganizationBiographyTrigger

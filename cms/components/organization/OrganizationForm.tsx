@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  CircleNotchIcon,
   FloppyDiskBackIcon,
   MapPinAreaIcon,
   PlusCircleIcon,
@@ -209,7 +210,15 @@ export default function OrganizationForm({
 
       <footer className="pt-8 text-right">
         <Button type="submit" className="w-full" aria-disabled={isPending}>
-          <FloppyDiskBackIcon size={18} aria-hidden />
+          {isPending ? (
+            <CircleNotchIcon
+              size={18}
+              aria-hidden
+              className="motion-safe:animate-spin"
+            />
+          ) : (
+            <FloppyDiskBackIcon size={18} aria-hidden />
+          )}
           {submitLabel}
         </Button>
       </footer>

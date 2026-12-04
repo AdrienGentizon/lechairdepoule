@@ -1,6 +1,6 @@
 "use client";
 
-import { FloppyDiskBackIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, FloppyDiskBackIcon } from "@phosphor-icons/react";
 
 import { useState } from "react";
 
@@ -70,7 +70,15 @@ export default function OrganizationBiographyForm({
       />
       <footer className="pt-8 text-right">
         <Button type="submit" className="w-full" aria-disabled={isPending}>
-          <FloppyDiskBackIcon size={18} aria-hidden />
+          {isPending ? (
+            <CircleNotchIcon
+              size={18}
+              aria-hidden
+              className="motion-safe:animate-spin"
+            />
+          ) : (
+            <FloppyDiskBackIcon size={18} aria-hidden />
+          )}
           {dictionary.organization_save}
         </Button>
       </footer>

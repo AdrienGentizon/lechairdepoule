@@ -1,4 +1,8 @@
-import { PencilSimpleIcon } from "@phosphor-icons/react";
+import {
+  CircleNotchIcon,
+  PencilSimpleIcon,
+  TrashIcon,
+} from "@phosphor-icons/react";
 
 import { useState } from "react";
 
@@ -81,6 +85,15 @@ export default function UpdateOrganizationTrigger({
               });
             }}
           >
+            {isDeletePending ? (
+              <CircleNotchIcon
+                size={18}
+                aria-hidden
+                className="motion-safe:animate-spin"
+              />
+            ) : (
+              <TrashIcon size={18} aria-hidden />
+            )}
             {dictionary.organization_delete}
           </Button>
         )}

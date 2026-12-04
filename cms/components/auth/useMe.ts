@@ -5,6 +5,7 @@ import { Me } from "@/lib/types";
 export default function useMe() {
   const {
     data: me,
+    isLoading,
     isFetching,
     error,
   } = useQuery({
@@ -23,6 +24,7 @@ export default function useMe() {
 
   return {
     me,
+    isLoading,
     isFetching,
     error,
   };

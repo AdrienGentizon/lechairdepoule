@@ -14,11 +14,13 @@ import {
 import { useState } from "react";
 
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 import { LOCALE } from "@cdp/lib/date";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Button from "@cdp/ui/Button";
 import Dialog from "@cdp/ui/Dialog";
+import Loader from "@cdp/ui/Loader";
 
 import useMe from "@/components/auth/useMe";
 import useT from "@/components/i18n/useT";
@@ -37,12 +39,19 @@ const organizationTypeIcons = {
 
 export default function HomePage() {
   const dictionary = useT(dictionaries);
-  const { me } = useMe();
+  const { me, isLoading } = useMe();
   const { createOrganization, isPending } = useCreateOrganization();
 
   const [open, setOpen] = useState(false);
 
-  if (!me) return null;
+  if (isLoading)
+    return (
+      <Main>
+        <Loader />
+      </Main>
+    );
+
+  if (!me) return notFound();
 
   return (
     <Main className="grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-y-auto">

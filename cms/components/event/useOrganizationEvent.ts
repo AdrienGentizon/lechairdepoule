@@ -9,7 +9,7 @@ export default function useOrganizationEvent(
 ) {
   const {
     data: event,
-    isFetching,
+    isLoading,
     error,
   } = useQuery({
     queryKey: ["organizations", organizationId, "events", eventId],
@@ -27,7 +27,7 @@ export default function useOrganizationEvent(
 
   return {
     event,
-    isFetching,
+    isLoading,
     error,
   };
 }

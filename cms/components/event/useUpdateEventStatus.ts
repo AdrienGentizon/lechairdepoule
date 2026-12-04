@@ -13,6 +13,7 @@ export default function useUpdateEventStatus(organizationId: string) {
     mutate: updateEventStatus,
     error,
     isPending,
+    variables,
     reset,
   } = useMutation({
     mutationFn: async ({
@@ -48,6 +49,8 @@ export default function useUpdateEventStatus(organizationId: string) {
     updateEventStatus,
     error,
     isPending,
+    isMutating: (eventId: string) =>
+      isPending && variables?.eventId === eventId,
     reset,
   };
 }

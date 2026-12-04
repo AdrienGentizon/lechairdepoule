@@ -2,6 +2,7 @@ import { PlayCircleIcon, PlusIcon } from "@phosphor-icons/react";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Button from "@cdp/ui/Button";
+import Loader from "@cdp/ui/Loader";
 import cn from "@cdp/ui/cn";
 
 import useT from "@/components/i18n/useT";
@@ -20,7 +21,14 @@ export default function EditableOrganizationPlaylist({
   organizationId: string;
 }) {
   const dictionary = useT(dictionaries);
-  const { organization } = useOrganization(organizationId);
+  const { organization, isLoading } = useOrganization(organizationId);
+
+  if (isLoading)
+    return (
+      <div className="min-h-18 relative">
+        <Loader />
+      </div>
+    );
 
   return (
     <>

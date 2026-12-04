@@ -1,4 +1,5 @@
 import {
+  CircleNotchIcon,
   EyeClosedIcon,
   EyeIcon,
   PencilSimpleIcon,
@@ -89,8 +90,11 @@ export default function EventsList({
 }) {
   const dictionary = useT(dictionaries);
 
-  const { updateEventStatus, isPending: isStatusPending } =
-    useUpdateEventStatus(organization.id);
+  const {
+    updateEventStatus,
+    isPending: isStatusPending,
+    isMutating,
+  } = useUpdateEventStatus(organization.id);
 
   return (
     <div className={cn("flex flex-col gap-3", className)}>
@@ -165,7 +169,13 @@ export default function EventsList({
                           })
                         }
                       >
-                        {event.deletedAt ? (
+                        {isMutating(event.id) ? (
+                          <CircleNotchIcon
+                            size={20}
+                            aria-hidden
+                            className="motion-safe:animate-spin"
+                          />
+                        ) : event.deletedAt ? (
                           <EyeClosedIcon size={20} aria-hidden />
                         ) : (
                           <EyeIcon size={20} aria-hidden />

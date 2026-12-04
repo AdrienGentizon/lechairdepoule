@@ -1,8 +1,11 @@
 "use client";
 
+import { CircleNotchIcon, EyeClosedIcon, EyeIcon } from "@phosphor-icons/react";
+
 import { notFound } from "next/navigation";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
+import Loader from "@cdp/ui/Loader";
 import Toggle from "@cdp/ui/Toggle";
 
 import useMe from "@/components/auth/useMe";
@@ -25,10 +28,11 @@ function EventPage({
   eventId: string;
 }) {
   const dictionary = useT(dictionaries);
-  const { event, error: errorEvent } = useOrganizationEvent(
-    organization.id,
-    eventId,
-  );
+  const {
+    event,
+    isLoading,
+    error: errorEvent,
+  } = useOrganizationEvent(organization.id, eventId);
   const { updateEvent, isPending, error } = useUpdateEvent(
     organization.id,
     eventId,
@@ -38,7 +42,14 @@ function EventPage({
 
   if (errorEvent) return notFound();
 
-  if (!event) return null;
+  if (isLoading)
+    return (
+      <Main>
+        <Loader />
+      </Main>
+    );
+
+  if (!event) return notFound();
 
   return (
     <Main className="grid min-h-0 grid-cols-1 grid-rows-[auto_minmax(0,1fr)]">
@@ -62,6 +73,17 @@ function EventPage({
             })
           }
         >
+          {isStatusPending ? (
+            <CircleNotchIcon
+              size={18}
+              aria-hidden
+              className="motion-safe:animate-spin"
+            />
+          ) : event.deletedAt ? (
+            <EyeClosedIcon size={18} aria-hidden />
+          ) : (
+            <EyeIcon size={18} aria-hidden />
+          )}
           {dictionary.event_published}
         </Toggle>
       </PageHeader>
@@ -89,7 +111,14 @@ export default function Fetcher({
   organizationSlug: string;
   eventId: string;
 }) {
-  const { me } = useMe();
+  const { me, isLoading } = useMe();
+
+  if (isLoading)
+    return (
+      <Main>
+        <Loader />
+      </Main>
+    );
 
   if (!me) return null;
 

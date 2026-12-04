@@ -1,5 +1,7 @@
 "use client";
 
+import { CheckIcon, CircleNotchIcon } from "@phosphor-icons/react";
+
 import { useState } from "react";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
@@ -62,6 +64,15 @@ export default function AcceptTosDialog() {
             className="w-full"
             aria-disabled={!checked || isPending}
           >
+            {isPending ? (
+              <CircleNotchIcon
+                size={18}
+                aria-hidden
+                className="motion-safe:animate-spin"
+              />
+            ) : (
+              <CheckIcon size={18} aria-hidden />
+            )}
             {dictionary.tos_dialog_accept}
           </Button>
         </form>

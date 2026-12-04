@@ -4,6 +4,7 @@ import Image from "next/image";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Button from "@cdp/ui/Button";
+import Loader from "@cdp/ui/Loader";
 
 import useT from "@/components/i18n/useT";
 import UpdateOrganizationVisualTrigger from "@/components/organization/UpdateOrganizationVisualTrigger";
@@ -15,8 +16,9 @@ export default function EditableOrganizationVisual({
   organizationId: string;
 }) {
   const dictionary = useT(dictionaries);
-  const { organization } = useOrganization(organizationId);
+  const { organization, isLoading } = useOrganization(organizationId);
 
+  if (isLoading) return <Loader />;
   if (!organization) return null;
 
   const { image } = organization.profile;
