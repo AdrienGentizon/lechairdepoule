@@ -2,9 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 
 import CustomError from "@cdp/lib/CustomError";
 import getLoggableUser from "@cdp/lib/getLoggableUser";
-import assertUploadedImage from "@cdp/lib/image/assertUploadedImage";
 import imagesStorage from "@cdp/lib/image/imagesStorage";
-import { toOrganizationObjectKeyPrefix } from "@cdp/lib/s3";
+import moveImageToValidatedZone from "@cdp/lib/image/moveImageToValidatedZone";
+import { createObjectKey, toObjectKeyPrefix } from "@cdp/lib/s3";
 import Trace from "@cdp/lib/trace";
 import { Event } from "@cdp/lib/types";
 
@@ -12,6 +12,7 @@ import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
 import selectOrganizationEvent from "@/lib/event/selectOrganizationEvent";
 import updateEvent from "@/lib/event/updateEvent";
 import revalidateWww from "@/lib/revalidateWww";
+import updateUploadRequestValidated from "@/lib/upload/updateUploadRequestValidated";
 import { EventUpdateInputSchema } from "@/lib/validation";
 
 export async function GET(
@@ -80,12 +81,28 @@ export async function PATCH(
 
     const { cover, ...inputs } = parsedInputs.data;
 
+    let validatedCover: {
+      objectKey: string;
+      width: number;
+      height: number;
+    } | null = null;
     if (cover.action === "REPLACE") {
-      trace.push({ objectKey: cover.objectKey });
-      await assertUploadedImage({
-        objectKey: cover.objectKey,
-        keyPrefix: toOrganizationObjectKeyPrefix(organizationId),
+      const { objectKey: quarantineObjectKey } = cover;
+      const validatedObjectKey = `${createObjectKey({
+        owner: { organizationId },
+        isQuarantine: false,
+      })}.webp`;
+      trace.push({ quarantineObjectKey, validatedObjectKey });
+      const moved = await moveImageToValidatedZone({
+        quarantineObjectKey,
+        quarantineObjectKeyPrefix: toObjectKeyPrefix({
+          owner: { organizationId },
+          isQuarantine: true,
+        }),
+        validatedObjectKey,
       });
+      if (!moved.success) throw new CustomError(moved.error, {}, 400);
+      validatedCover = { objectKey: validatedObjectKey, ...moved.data };
     }
 
     const image =
@@ -95,11 +112,11 @@ export async function PATCH(
             imageWidth: currentEvent.imageWidth,
             imageHeight: currentEvent.imageHeight,
           }
-        : cover.action === "REPLACE"
+        : validatedCover
           ? {
-              imageKey: cover.objectKey,
-              imageWidth: cover.width,
-              imageHeight: cover.height,
+              imageKey: validatedCover.objectKey,
+              imageWidth: validatedCover.width,
+              imageHeight: validatedCover.height,
             }
           : {
               imageKey: null,
@@ -125,9 +142,18 @@ export async function PATCH(
       ...image,
     });
     if (!updatedEvent) {
-      if (cover.action === "REPLACE")
-        await imagesStorage.deleteObject({ key: cover.objectKey });
+      if (validatedCover) {
+        await imagesStorage.deleteObject({ key: validatedCover.objectKey });
+      }
       throw new CustomError("unknown_error");
+    }
+
+    if (cover.action === "REPLACE" && validatedCover) {
+      await updateUploadRequestValidated({
+        storageProvider: "R2",
+        objectKey: cover.objectKey,
+        validatedObjectKey: validatedCover.objectKey,
+      });
     }
 
     if (currentEvent.imageKey && currentEvent.imageKey !== image.imageKey) {

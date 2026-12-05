@@ -16,6 +16,8 @@ export function isAllowedImageMime(
   return ALLOWED_IMAGE_MIMES.some((allowedMime) => allowedMime === mime);
 }
 
+export const MAX_IMAGE_UPLOADS_PER_DAY = 50;
+
 export const ImageUploadInputSchema = z.object({
   contentType: z.enum(ALLOWED_IMAGE_MIMES),
   size: z.number().int().positive().max(MAX_IMAGE_SIZE_IN_BYTES),

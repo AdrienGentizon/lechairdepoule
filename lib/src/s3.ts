@@ -19,28 +19,26 @@ export function getEnvVar(key: string) {
   return value;
 }
 
-export function toUserObjectKeyPrefix(userId: string) {
-  return `files/${userId}/`;
+export function toObjectKeyPrefix({
+  owner,
+  isQuarantine,
+}: {
+  owner: { userId: string } | { organizationId: string };
+  isQuarantine: boolean;
+}) {
+  const ownerPrefix =
+    "userId" in owner
+      ? `files/${owner.userId}/`
+      : `organizations/${owner.organizationId}/`;
+
+  return isQuarantine ? `quarantine/${ownerPrefix}` : ownerPrefix;
 }
 
-export function toUserObjectKey(userId: string) {
-  return `${toUserObjectKeyPrefix(userId)}${crypto.randomUUID()}`;
-}
-
-export function toOrganizationObjectKeyPrefix(organizationId: string) {
-  return `organizations/${organizationId}/`;
-}
-
-export function toOrganizationObjectKey(organizationId: string) {
-  return `${toOrganizationObjectKeyPrefix(organizationId)}${crypto.randomUUID()}`;
-}
-
-export function toQuarantineObjectKeyPrefix(organizationId: string) {
-  return `quarantine/${toOrganizationObjectKeyPrefix(organizationId)}`;
-}
-
-export function createQuarantineObjectKey(organizationId: string) {
-  return `${toQuarantineObjectKeyPrefix(organizationId)}${crypto.randomUUID()}`;
+export function createObjectKey(inputs: {
+  owner: { userId: string } | { organizationId: string };
+  isQuarantine: boolean;
+}) {
+  return `${toObjectKeyPrefix(inputs)}${crypto.randomUUID()}`;
 }
 
 function toAttachmentContentDisposition(name: string) {

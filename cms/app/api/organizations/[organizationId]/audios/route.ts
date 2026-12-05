@@ -9,10 +9,7 @@ import {
   MAX_TRACKS_PER_ORGANIZATION,
 } from "@cdp/lib/file";
 import getLoggableUser from "@cdp/lib/getLoggableUser";
-import {
-  toOrganizationObjectKey,
-  toQuarantineObjectKeyPrefix,
-} from "@cdp/lib/s3";
+import { createObjectKey, toObjectKeyPrefix } from "@cdp/lib/s3";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
@@ -96,11 +93,11 @@ export async function POST(
       credits,
     } = parsedInputs.data;
     trace.push({ quarantineObjectKey });
-    if (
-      !quarantineObjectKey.startsWith(
-        toQuarantineObjectKeyPrefix(organization.id),
-      )
-    ) {
+    const quarantineObjectKeyPrefix = toObjectKeyPrefix({
+      owner: { organizationId: organization.id },
+      isQuarantine: true,
+    });
+    if (!quarantineObjectKey.startsWith(quarantineObjectKeyPrefix)) {
       throw new CustomError("unauthorized", {}, 403);
     }
 
@@ -120,7 +117,10 @@ export async function POST(
       throw new CustomError(checked.error, {}, 400);
     }
 
-    const validatedObjectKey = `${toOrganizationObjectKey(organization.id)}.mp3`;
+    const validatedObjectKey = `${createObjectKey({
+      owner: { organizationId: organization.id },
+      isQuarantine: false,
+    })}.mp3`;
     trace.push({ validatedObjectKey });
     await audiosStorage.putObject({
       key: validatedObjectKey,

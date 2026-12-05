@@ -2,9 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 
 import CustomError from "@cdp/lib/CustomError";
 import getLoggableUser from "@cdp/lib/getLoggableUser";
-import assertUploadedImage from "@cdp/lib/image/assertUploadedImage";
 import imagesStorage from "@cdp/lib/image/imagesStorage";
-import { toOrganizationObjectKeyPrefix } from "@cdp/lib/s3";
+import moveImageToValidatedZone from "@cdp/lib/image/moveImageToValidatedZone";
+import { createObjectKey, toObjectKeyPrefix } from "@cdp/lib/s3";
 import Trace from "@cdp/lib/trace";
 import { Event } from "@cdp/lib/types";
 
@@ -13,6 +13,7 @@ import insertEvent from "@/lib/event/insertEvent";
 import selectOrganizationEvents from "@/lib/event/selectOrganizationEvents";
 import selectUserOrganization from "@/lib/organization/selectUserOrganization";
 import revalidateWww from "@/lib/revalidateWww";
+import updateUploadRequestValidated from "@/lib/upload/updateUploadRequestValidated";
 import { EventInputSchema } from "@/lib/validation";
 
 export async function GET(
@@ -80,12 +81,24 @@ export async function POST(
 
     const { cover, ...inputs } = parsedInputs.data;
 
+    let validatedCover: NonNullable<typeof cover> | null = null;
     if (cover) {
-      trace.push({ objectKey: cover.objectKey });
-      await assertUploadedImage({
-        objectKey: cover.objectKey,
-        keyPrefix: toOrganizationObjectKeyPrefix(organization.id),
+      const { objectKey: quarantineObjectKey } = cover;
+      const validatedObjectKey = `${createObjectKey({
+        owner: { organizationId: organization.id },
+        isQuarantine: false,
+      })}.webp`;
+      trace.push({ quarantineObjectKey, validatedObjectKey });
+      const moved = await moveImageToValidatedZone({
+        quarantineObjectKey,
+        quarantineObjectKeyPrefix: toObjectKeyPrefix({
+          owner: { organizationId: organization.id },
+          isQuarantine: true,
+        }),
+        validatedObjectKey,
       });
+      if (!moved.success) throw new CustomError(moved.error, {}, 400);
+      validatedCover = { objectKey: validatedObjectKey, ...moved.data };
     }
 
     const insertedEvent = await insertEvent({
@@ -103,13 +116,23 @@ export async function POST(
       price: inputs.price,
       venue: inputs.venue,
       url: inputs.url,
-      imageKey: cover?.objectKey ?? null,
-      imageWidth: cover?.width ?? null,
-      imageHeight: cover?.height ?? null,
+      imageKey: validatedCover?.objectKey ?? null,
+      imageWidth: validatedCover?.width ?? null,
+      imageHeight: validatedCover?.height ?? null,
     });
     if (!insertedEvent) {
-      if (cover) await imagesStorage.deleteObject({ key: cover.objectKey });
+      if (validatedCover) {
+        await imagesStorage.deleteObject({ key: validatedCover.objectKey });
+      }
       throw new CustomError("unknown_error");
+    }
+
+    if (cover && validatedCover) {
+      await updateUploadRequestValidated({
+        storageProvider: "R2",
+        objectKey: cover.objectKey,
+        validatedObjectKey: validatedCover.objectKey,
+      });
     }
 
     const revalidation = await revalidateWww();

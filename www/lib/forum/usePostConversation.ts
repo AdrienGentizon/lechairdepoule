@@ -32,7 +32,7 @@ export default function usePostConversation() {
           cover: cover
             ? await uploadImage({
                 file: cover,
-                uploadUrlEndpoint: "/api/images/upload-url",
+                presignedUrlEndpoint: "/api/images/presigned-url",
               })
             : null,
         } satisfies ConversationInput & { type: string }),

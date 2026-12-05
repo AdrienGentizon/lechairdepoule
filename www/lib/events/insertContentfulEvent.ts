@@ -1,5 +1,5 @@
 import imagesStorage from "@cdp/lib/image/imagesStorage";
-import { toOrganizationObjectKey } from "@cdp/lib/s3";
+import { createObjectKey } from "@cdp/lib/s3";
 import { Result } from "@cdp/lib/types";
 
 import { CDP_ORGANIZATION_ID, PP_ORGANIZATION_ID } from "@/lib/const";
@@ -28,7 +28,10 @@ async function uploadCover({
   );
   if (!response.ok) throw new Error(`cover fetch failed ${response.status}`);
 
-  const key = toOrganizationObjectKey(organizationId);
+  const key = createObjectKey({
+    owner: { organizationId },
+    isQuarantine: false,
+  });
   await imagesStorage.putObject({
     key,
     body: new Uint8Array(await response.arrayBuffer()),

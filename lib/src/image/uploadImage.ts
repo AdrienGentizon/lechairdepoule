@@ -4,21 +4,22 @@ import { ImageUploadUrl } from "@cdp/lib/types";
 
 export default async function uploadImage(inputs: {
   file: File;
-  uploadUrlEndpoint: string;
+  presignedUrlEndpoint: string;
 }) {
   const resizedImage = await resizeImage(inputs.file);
   if (!resizedImage.success) throw new CustomError(resizedImage.error, {}, 400);
 
-  const uploadUrlResponse = await fetch(inputs.uploadUrlEndpoint, {
+  const presignedUrlResponse = await fetch(inputs.presignedUrlEndpoint, {
     method: "POST",
     body: JSON.stringify({
       contentType: resizedImage.data.file.type,
       size: resizedImage.data.file.size,
     }),
   });
-  if (!uploadUrlResponse.ok)
-    throw await CustomError.fromResponse(uploadUrlResponse);
-  const { objectKey, url } = (await uploadUrlResponse.json()) as ImageUploadUrl;
+  if (!presignedUrlResponse.ok)
+    throw await CustomError.fromResponse(presignedUrlResponse);
+  const { objectKey, url } =
+    (await presignedUrlResponse.json()) as ImageUploadUrl;
 
   const uploadResponse = await fetch(url, {
     method: "PUT",

@@ -22,6 +22,7 @@ export async function GET(
       headers: {
         "Content-Type": object.contentType ?? "application/octet-stream",
         "Cache-Control": "public, max-age=31536000, immutable",
+        "X-Content-Type-Options": "nosniff",
       },
     });
   } catch (error) {

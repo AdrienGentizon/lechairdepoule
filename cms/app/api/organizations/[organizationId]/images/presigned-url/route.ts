@@ -1,15 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import CustomError from "@cdp/lib/CustomError";
-import { ImageUploadInputSchema } from "@cdp/lib/file";
+import {
+  ImageUploadInputSchema,
+  MAX_IMAGE_UPLOADS_PER_DAY,
+} from "@cdp/lib/file";
 import getLoggableUser from "@cdp/lib/getLoggableUser";
 import imagesStorage from "@cdp/lib/image/imagesStorage";
-import { toOrganizationObjectKey } from "@cdp/lib/s3";
+import { createObjectKey } from "@cdp/lib/s3";
 import Trace from "@cdp/lib/trace";
 import { ImageUploadUrl } from "@cdp/lib/types";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
 import selectUserOrganization from "@/lib/organization/selectUserOrganization";
+import insertUploadRequest from "@/lib/upload/insertUploadRequest";
 
 export async function POST(
   req: NextRequest,
@@ -45,17 +49,33 @@ export async function POST(
       throw new CustomError("not_found", {}, 404);
     }
 
-    const objectKey = toOrganizationObjectKey(organization.id);
-    const url = await imagesStorage.signUploadUrl({
-      key: objectKey,
+    const quarantineObjectKey = createObjectKey({
+      owner: { organizationId: organization.id },
+      isQuarantine: true,
+    });
+    const uploadRequest = await insertUploadRequest({
+      userId: user.id,
+      organizationId: organization.id,
+      mediaType: "IMAGE",
+      storageProvider: "R2",
+      objectKey: quarantineObjectKey,
+      maxUploadsPerDay: MAX_IMAGE_UPLOADS_PER_DAY,
+    });
+    if (!uploadRequest.success) {
+      trace.push({ organizationId });
+      throw new CustomError(uploadRequest.error, {}, 429);
+    }
+
+    const quarantineUploadUrl = await imagesStorage.signUploadUrl({
+      key: quarantineObjectKey,
       contentType: parsedInputs.data.contentType,
       size: parsedInputs.data.size,
     });
 
-    trace.push({ objectKey });
+    trace.push({ quarantineObjectKey });
     trace.log();
     return NextResponse.json<ImageUploadUrl>(
-      { objectKey, url },
+      { objectKey: quarantineObjectKey, url: quarantineUploadUrl },
       { status: 200 },
     );
   } catch (error) {

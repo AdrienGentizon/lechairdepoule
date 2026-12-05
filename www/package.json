@@ -35,6 +35,7 @@
     "react-email": "6.11.18",
     "react-markdown": "catalog:",
     "resend": "catalog:",
+    "sharp": "catalog:",
     "tailwind-merge": "catalog:",
     "uuid": "catalog:",
     "zod": "catalog:"

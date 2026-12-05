@@ -1,9 +1,10 @@
 import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
+import CustomError from "@cdp/lib/CustomError";
 import getLoggableUser from "@cdp/lib/getLoggableUser";
-import assertUploadedImage from "@cdp/lib/image/assertUploadedImage";
-import { toUserObjectKeyPrefix } from "@cdp/lib/s3";
+import moveImageToValidatedZone from "@cdp/lib/image/moveImageToValidatedZone";
+import { createObjectKey, toObjectKeyPrefix } from "@cdp/lib/s3";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
@@ -11,6 +12,7 @@ import insertConversation from "@/lib/forum/insertConversation";
 import selectConversations from "@/lib/forum/selectConversations";
 import { ConversationInputSchema } from "@/lib/schemas";
 import { CacheKey, Conversation } from "@/lib/types";
+import updateUploadRequestValidated from "@/lib/upload/updateUploadRequestValidated";
 
 export async function POST(req: NextRequest) {
   const trace = new Trace(req);
@@ -38,23 +40,43 @@ export async function POST(req: NextRequest) {
 
     const { cover } = parsedInputs.data;
 
+    let validatedCover: NonNullable<typeof cover> | null = null;
     if (cover) {
-      trace.push({ objectKey: cover.objectKey });
-      await assertUploadedImage({
-        objectKey: cover.objectKey,
-        keyPrefix: toUserObjectKeyPrefix(user.id),
+      const { objectKey: quarantineObjectKey } = cover;
+      const validatedObjectKey = `${createObjectKey({
+        owner: { userId: user.id },
+        isQuarantine: false,
+      })}.webp`;
+      trace.push({ quarantineObjectKey, validatedObjectKey });
+      const moved = await moveImageToValidatedZone({
+        quarantineObjectKey,
+        quarantineObjectKeyPrefix: toObjectKeyPrefix({
+          owner: { userId: user.id },
+          isQuarantine: true,
+        }),
+        validatedObjectKey,
       });
+      if (!moved.success) throw new CustomError(moved.error, {}, 400);
+      validatedCover = { objectKey: validatedObjectKey, ...moved.data };
     }
 
     const insertedConversation = await insertConversation({
       title: parsedInputs.data.title,
       description: parsedInputs.data.description,
       user: { id: user.id, pseudo: user.pseudo ?? "", bannedAt: user.bannedAt },
-      cover,
+      cover: validatedCover,
     });
 
     if (!insertedConversation)
       throw new Error(`cannot insert conversation ${parsedInputs.data}`);
+
+    if (cover && validatedCover) {
+      await updateUploadRequestValidated({
+        storageProvider: "R2",
+        objectKey: cover.objectKey,
+        validatedObjectKey: validatedCover.objectKey,
+      });
+    }
 
     revalidateTag("cachedAgenda" satisfies CacheKey, "max");
     trace.push({ insertedConversationId: insertedConversation.id });

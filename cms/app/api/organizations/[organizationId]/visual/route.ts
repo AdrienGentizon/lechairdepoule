@@ -2,15 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 
 import CustomError from "@cdp/lib/CustomError";
 import getLoggableUser from "@cdp/lib/getLoggableUser";
-import assertUploadedImage from "@cdp/lib/image/assertUploadedImage";
 import imagesStorage from "@cdp/lib/image/imagesStorage";
-import { toOrganizationObjectKeyPrefix } from "@cdp/lib/s3";
+import moveImageToValidatedZone from "@cdp/lib/image/moveImageToValidatedZone";
+import { createObjectKey, toObjectKeyPrefix } from "@cdp/lib/s3";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
 import selectUserOrganizationWithProfile from "@/lib/organization/selectUserOrganizationWithProfile";
 import upsertOrganizationVisual from "@/lib/organization/upsertOrganizationVisual";
 import { OrganizationWithProfile } from "@/lib/types";
+import updateUploadRequestValidated from "@/lib/upload/updateUploadRequestValidated";
 import { OrganizationVisualInputSchema } from "@/lib/validation";
 
 export async function PUT(
@@ -42,32 +43,48 @@ export async function PUT(
     }
     const { organization, visualStorageKey } = selectedOrganization;
 
-    const { objectKey, width, height } = parsedInputs.data;
-
-    trace.push({ objectKey });
-    await assertUploadedImage({
-      objectKey,
-      keyPrefix: toOrganizationObjectKeyPrefix(organization.id),
+    const { objectKey: quarantineObjectKey } = parsedInputs.data;
+    const validatedObjectKey = `${createObjectKey({
+      owner: { organizationId: organization.id },
+      isQuarantine: false,
+    })}.webp`;
+    trace.push({ quarantineObjectKey, validatedObjectKey });
+    const moved = await moveImageToValidatedZone({
+      quarantineObjectKey,
+      quarantineObjectKeyPrefix: toObjectKeyPrefix({
+        owner: { organizationId: organization.id },
+        isQuarantine: true,
+      }),
+      validatedObjectKey,
     });
+    if (!moved.success) throw new CustomError(moved.error, {}, 400);
+    const { width, height } = moved.data;
 
     const result = await upsertOrganizationVisual({
       organizationId,
       userId: user.id,
-      visual: parsedInputs.data,
+      visual: { objectKey: validatedObjectKey, width, height },
     });
     if (!result.success) {
+      await imagesStorage.deleteObject({ key: validatedObjectKey });
       trace.push({ organizationId });
       throw new CustomError(result.error, {}, 404);
     }
 
-    if (visualStorageKey && visualStorageKey !== objectKey) {
+    await updateUploadRequestValidated({
+      storageProvider: "R2",
+      objectKey: quarantineObjectKey,
+      validatedObjectKey,
+    });
+
+    if (visualStorageKey) {
       await imagesStorage.deleteObject({ key: visualStorageKey });
     }
 
     trace.push({ updatedVisualOrganizationId: organization.id });
     trace.log();
     return NextResponse.json<OrganizationWithProfile["profile"]["image"]>(
-      { url: imagesStorage.toPublicUrl(objectKey), width, height },
+      { url: imagesStorage.toPublicUrl(validatedObjectKey), width, height },
       { status: 200 },
     );
   } catch (error) {

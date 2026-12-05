@@ -11,7 +11,7 @@ export default async function insertUploadRequest({
   maxUploadsPerDay,
 }: {
   userId: string;
-  organizationId: string;
+  organizationId: string | null;
   mediaType: "AUDIO" | "IMAGE";
   storageProvider: "R2" | "BUNNY";
   objectKey: string;

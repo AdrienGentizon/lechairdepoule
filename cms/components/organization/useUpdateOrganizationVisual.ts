@@ -26,7 +26,7 @@ export default function useUpdateOrganizationVisual(organizationId: string) {
               body: JSON.stringify(
                 await uploadImage({
                   file: visual.file,
-                  uploadUrlEndpoint: `/api/organizations/${organizationId}/images/upload-url`,
+                  presignedUrlEndpoint: `/api/organizations/${organizationId}/images/presigned-url`,
                 }),
               ),
             },

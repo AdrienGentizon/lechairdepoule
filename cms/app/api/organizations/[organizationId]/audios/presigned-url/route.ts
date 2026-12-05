@@ -7,7 +7,7 @@ import {
   MAX_TRACKS_PER_ORGANIZATION,
 } from "@cdp/lib/file";
 import getLoggableUser from "@cdp/lib/getLoggableUser";
-import { createQuarantineObjectKey } from "@cdp/lib/s3";
+import { createObjectKey } from "@cdp/lib/s3";
 import Trace from "@cdp/lib/trace";
 import { AudioUploadUrl } from "@cdp/lib/types";
 
@@ -61,7 +61,10 @@ export async function POST(
       throw new CustomError("track_limit_reached", {}, 409);
     }
 
-    const quarantineObjectKey = createQuarantineObjectKey(organization.id);
+    const quarantineObjectKey = createObjectKey({
+      owner: { organizationId: organization.id },
+      isQuarantine: true,
+    });
     const uploadRequest = await insertUploadRequest({
       userId: user.id,
       organizationId: organization.id,

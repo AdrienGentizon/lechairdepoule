@@ -42,7 +42,7 @@ export default function useCreateEvent(
               cover.action === "REPLACE"
                 ? await uploadImage({
                     file: cover.file,
-                    uploadUrlEndpoint: `/api/organizations/${organizationId}/images/upload-url`,
+                    presignedUrlEndpoint: `/api/organizations/${organizationId}/images/presigned-url`,
                   })
                 : null,
           } satisfies EventInput),
