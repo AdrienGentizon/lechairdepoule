@@ -33,6 +33,11 @@ const en = {
   organization_track_credits: "Credits",
   organization_track_file: "Audio file",
   organization_track_file_hint: "MP3, 10 MB max.",
+  organization_track_limit_reached: (max: number) =>
+    `A playlist holds ${max} tracks at most. Delete one to add another.`,
+  organization_track_delete: (title: string) => `Delete ${title}`,
+  organization_track_delete_confirm: (title: string) =>
+    `You are about to delete "${title}". Continue?`,
   organization_visual_add: "Add a visual",
   organization_visual_edit: "Edit the visual",
   organization_visual_empty: "No visual",
@@ -113,6 +118,11 @@ const fr = {
   organization_track_credits: "Crédits",
   organization_track_file: "Fichier audio",
   organization_track_file_hint: "MP3, 10 Mo max.",
+  organization_track_limit_reached: (max: number) =>
+    `Une playlist contient ${max} morceaux au maximum. Supprimez-en un pour en ajouter.`,
+  organization_track_delete: (title: string) => `Supprimer ${title}`,
+  organization_track_delete_confirm: (title: string) =>
+    `Vous allez supprimer "${title}". Continuer ?`,
   organization_visual_add: "Ajouter un visuel",
   organization_visual_edit: "Modifier le visuel",
   organization_visual_empty: "Pas de visuel",

@@ -1,19 +1,18 @@
-import { PlayCircleIcon, PlusIcon } from "@phosphor-icons/react";
+import { PlusIcon, SpeakerXIcon, TrashIcon } from "@phosphor-icons/react";
+
+import { useState } from "react";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Button from "@cdp/ui/Button";
+import { ErrorMessage } from "@cdp/ui/Form";
 import Loader from "@cdp/ui/Loader";
-import cn from "@cdp/ui/cn";
 
 import useT from "@/components/i18n/useT";
+import AudioTrack from "@/components/organization/AudioTrack";
 import CreateOrganizationTrackTrigger from "@/components/organization/CreateOrganizationTrackTrigger";
+import useDeleteOrganizationTrack from "@/components/organization/useDeleteOrganizationTrack";
 import useOrganization from "@/components/organization/useOrganization";
-
-const PLACEHOLDER_TRACKS = [
-  { title: "Track #1", isPlaying: false },
-  { title: "Track #2", isPlaying: true },
-  { title: "Track #3", isPlaying: false },
-];
+import useOrganizationTracks from "@/components/organization/useOrganizationTracks";
 
 export default function EditableOrganizationPlaylist({
   organizationId,
@@ -23,7 +22,15 @@ export default function EditableOrganizationPlaylist({
   const dictionary = useT(dictionaries);
   const { organization, isLoading } = useOrganization(organizationId);
 
-  if (isLoading)
+  const { tracks, isLoading: isLoadingTracks } =
+    useOrganizationTracks(organizationId);
+  const [playingTrack, setPlayingTrack] = useState<
+    (typeof tracks)[number] | undefined
+  >(undefined);
+  const { deleteOrganizationTrack, error, isPending } =
+    useDeleteOrganizationTrack(organizationId);
+
+  if (isLoading || isLoadingTracks)
     return (
       <div className="min-h-18 relative">
         <Loader />
@@ -35,6 +42,7 @@ export default function EditableOrganizationPlaylist({
       {organization?.isOwner && (
         <CreateOrganizationTrackTrigger
           organizationId={organization.id}
+          trackCount={tracks.length}
           render={
             <Button
               variant="secondary"
@@ -47,33 +55,58 @@ export default function EditableOrganizationPlaylist({
           <span className="sr-only">{dictionary.organization_track_add}</span>
         </CreateOrganizationTrackTrigger>
       )}
-      <ul className="min-h-18">
-        {PLACEHOLDER_TRACKS.map(({ title, isPlaying }) => (
-          <li key={title}>
-            <button
-              className={cn(
-                "grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-2",
-                isPlaying && "animate-rainbow",
-              )}
-            >
-              <PlayCircleIcon size={24} weight="fill" aria-hidden />
-              <span className="@container overflow-hidden whitespace-nowrap text-left">
-                <span
-                  className={cn(
-                    "font-courier flex w-max motion-reduce:animate-none",
-                    isPlaying && "animate-marquee",
-                  )}
-                >
-                  <span className="min-w-[100cqw] pr-8">{title}</span>
-                  <span className="min-w-[100cqw] pr-8" aria-hidden>
-                    {title}
-                  </span>
-                </span>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      {tracks.length === 0 && (
+        <p className="min-h-18 font-courier flex flex-col items-center justify-center gap-1 text-sm font-medium text-neutral-100">
+          <SpeakerXIcon size={18} aria-hidden />
+          playlist vide
+        </p>
+      )}
+      {tracks.length > 0 && (
+        <ul className="min-h-18">
+          {tracks.map((track) => {
+            const isPlaying = playingTrack?.id === track.id;
+
+            return (
+              <li key={track.id} className="flex items-center gap-2">
+                <AudioTrack
+                  track={track}
+                  isPlaying={isPlaying}
+                  onToggle={() =>
+                    setPlayingTrack(isPlaying ? undefined : track)
+                  }
+                  onEnded={() => setPlayingTrack(undefined)}
+                />
+                {organization?.isOwner && (
+                  <button
+                    type="button"
+                    className="cursor-pointer"
+                    aria-disabled={isPending}
+                    onClick={() => {
+                      if (isPending) return;
+                      const confirmed = window.confirm(
+                        dictionary.organization_track_delete_confirm(
+                          track.title,
+                        ),
+                      );
+                      if (confirmed) deleteOrganizationTrack(track.id);
+                    }}
+                  >
+                    <TrashIcon
+                      size={16}
+                      aria-hidden
+                      className="text-neutral-300"
+                    />
+                    <span className="sr-only">
+                      {dictionary.organization_track_delete(track.title)}
+                    </span>
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {error && <ErrorMessage role="alert">{error.message}</ErrorMessage>}
     </>
   );
 }

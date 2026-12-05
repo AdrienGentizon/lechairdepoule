@@ -1,4 +1,4 @@
-import { toPublicUrl } from "@cdp/lib/s3";
+import imagesStorage from "@cdp/lib/image/imagesStorage";
 
 import sql from "@/lib/db";
 import { Organization, OrganizationWithProfile } from "@/lib/types";
@@ -76,7 +76,7 @@ export default async function selectUserOrganizationWithProfile({
         image:
           visualStorageKey && visualWidth && visualHeight
             ? {
-                url: toPublicUrl(visualStorageKey),
+                url: imagesStorage.toPublicUrl(visualStorageKey),
                 width: visualWidth,
                 height: visualHeight,
               }

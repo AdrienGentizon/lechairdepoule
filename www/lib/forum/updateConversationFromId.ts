@@ -1,4 +1,4 @@
-import { toPublicUrl } from "@cdp/lib/s3";
+import imagesStorage from "@cdp/lib/image/imagesStorage";
 
 import sql from "../db";
 import { isConversationType } from "../types";
@@ -56,7 +56,7 @@ export default async function updateConversationFromId({
     .map(({ type, coverKey, ...conversation }) => ({
       ...conversation,
       type: isConversationType(type) ? type : "TOPIC",
-      coverUrl: coverKey ? toPublicUrl(coverKey) : null,
+      coverUrl: coverKey ? imagesStorage.toPublicUrl(coverKey) : null,
     }))
     .at(0);
 }

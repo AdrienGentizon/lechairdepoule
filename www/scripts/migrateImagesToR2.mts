@@ -1,6 +1,6 @@
 import postgres from "postgres";
 
-import { putObject } from "@cdp/lib/s3";
+import imagesStorage from "@cdp/lib/image/imagesStorage";
 
 const PAUSE_BETWEEN_UPLOADS_IN_MS = 500;
 
@@ -26,7 +26,7 @@ async function migrateImage(image: {
       return { success: false, error: `fetch failed ${response.status}` };
 
     const key = `legacy/${image.source}/${image.id}`;
-    await putObject({
+    await imagesStorage.putObject({
       key,
       body: new Uint8Array(await response.arrayBuffer()),
       contentType:

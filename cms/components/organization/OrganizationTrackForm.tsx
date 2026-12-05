@@ -1,6 +1,6 @@
 "use client";
 
-import { FloppyDiskBackIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, FloppyDiskBackIcon } from "@phosphor-icons/react";
 
 import { useState } from "react";
 
@@ -8,7 +8,7 @@ import z from "zod";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Button from "@cdp/ui/Button";
-import { InputField } from "@cdp/ui/Form";
+import { ErrorMessage, InputField } from "@cdp/ui/Form";
 
 import useT from "@/components/i18n/useT";
 import {
@@ -18,8 +18,12 @@ import {
 } from "@/lib/validation";
 
 export default function OrganizationTrackForm({
+  isPending,
+  error,
   onSubmit,
 }: {
+  isPending: boolean;
+  error: Error | null;
   onSubmit: (inputs: OrganizationTrackInput) => void;
 }) {
   const dictionary = useT(dictionaries);
@@ -37,6 +41,7 @@ export default function OrganizationTrackForm({
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
+        if (isPending) return;
 
         const parsedInputs = OrganizationTrackInputSchema.safeParse(
           Object.fromEntries(new FormData(e.currentTarget).entries()),
@@ -77,10 +82,19 @@ export default function OrganizationTrackForm({
         onResetError={() => resetError("file")}
       />
       <footer className="pt-8 text-right">
-        <Button type="submit" className="w-full">
-          <FloppyDiskBackIcon size={18} aria-hidden />
+        <Button type="submit" className="w-full" aria-disabled={isPending}>
+          {isPending ? (
+            <CircleNotchIcon
+              size={18}
+              aria-hidden
+              className="motion-safe:animate-spin"
+            />
+          ) : (
+            <FloppyDiskBackIcon size={18} aria-hidden />
+          )}
           {dictionary.organization_save}
         </Button>
+        {error && <ErrorMessage role="alert">{error.message}</ErrorMessage>}
       </footer>
     </form>
   );

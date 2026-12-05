@@ -27,6 +27,13 @@ export type OrganizationWithProfile = Organization & {
   };
 };
 
+export type OrganizationTrack = {
+  id: string;
+  title: string;
+  credits: string | null;
+  url: string;
+};
+
 export type Me = User & {
   cmsTosAcceptedAt: string | null;
   organizations: Organization[];

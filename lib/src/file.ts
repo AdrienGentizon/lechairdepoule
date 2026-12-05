@@ -20,3 +20,14 @@ export const ImageUploadInputSchema = z.object({
   contentType: z.enum(ALLOWED_IMAGE_MIMES),
   size: z.number().int().positive().max(MAX_IMAGE_SIZE_IN_BYTES),
 });
+
+export const ALLOWED_AUDIO_MIMES = ["audio/mpeg"] as const;
+
+export const MAX_AUDIO_SIZE_IN_BYTES = 10 * 1024 * 1024;
+
+export const MAX_TRACKS_PER_ORGANIZATION = 3;
+
+export const AudioUploadInputSchema = z.object({
+  contentType: z.enum(ALLOWED_AUDIO_MIMES),
+  size: z.number().int().positive().max(MAX_AUDIO_SIZE_IN_BYTES),
+});

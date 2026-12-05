@@ -1,4 +1,4 @@
-import { toPublicUrl } from "@cdp/lib/s3";
+import imagesStorage from "@cdp/lib/image/imagesStorage";
 
 import sql from "../db";
 import { isEventType } from "../types";
@@ -89,7 +89,7 @@ export default async function selectEvents({
     }) => ({
       ...event,
       type: isEventType(type) ? type : "EVENT",
-      coverUrl: coverKey ? toPublicUrl(coverKey) : null,
+      coverUrl: coverKey ? imagesStorage.toPublicUrl(coverKey) : null,
       coverWidth: coverWidth ? parseInt(coverWidth) : null,
       coverHeight: coverHeight ? parseInt(coverHeight) : null,
       createdBy: {

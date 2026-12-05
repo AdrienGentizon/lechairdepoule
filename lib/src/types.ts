@@ -16,6 +16,8 @@ export type ErrorKeys =
   | "file_too_large"
   | "unsupported_file_type"
   | "upload_failed"
+  | "upload_limit_reached"
+  | "track_limit_reached"
   | "pseudo_taken"
   | "slug_taken"
   | AuthErrorKeys;
@@ -24,6 +26,11 @@ export type Result<T = unknown> =
   { success: true; data: T } | { success: false; error: ErrorKeys };
 
 export type ImageUploadUrl = {
+  objectKey: string;
+  url: string;
+};
+
+export type AudioUploadUrl = {
   objectKey: string;
   url: string;
 };

@@ -11,6 +11,8 @@ const en = {
   file_too_large: "file too large",
   unsupported_file_type: "unsupported file type",
   upload_failed: "unable to upload the file",
+  upload_limit_reached: "upload limit reached, try again tomorrow",
+  track_limit_reached: "track limit reached, delete a track first",
   pseudo_taken: "pseudo already taken, please choose another one",
   slug_taken: "address already taken, please choose another one",
   INVALID_OTP: "invalid verification code",
@@ -31,6 +33,9 @@ const fr = {
   file_too_large: "fichier trop volumineux",
   unsupported_file_type: "type de fichier non supporté",
   upload_failed: "impossible d'envoyer le fichier",
+  upload_limit_reached: "limite d'envois atteinte, réessayez demain",
+  track_limit_reached:
+    "limite de morceaux atteinte, supprimez d'abord un morceau",
   pseudo_taken: "pseudo déjà utilisé, veuillez en choisir un autre",
   slug_taken: "adresse déjà utilisée, veuillez en choisir une autre",
   INVALID_OTP: "code de vérification non valide",

@@ -1,6 +1,7 @@
 import CustomError from "@cdp/lib/CustomError";
-import { selectObject } from "@cdp/lib/s3";
 import Trace from "@cdp/lib/trace";
+
+import imagesStorage from "./imagesStorage";
 
 const PUBLIC_KEY_PREFIXES = ["organizations/", "files/", "legacy/"];
 
@@ -14,7 +15,7 @@ export async function GET(
     if (!PUBLIC_KEY_PREFIXES.some((prefix) => key.startsWith(prefix)))
       return new Response(null, { status: 404 });
 
-    const object = await selectObject({ key });
+    const object = await imagesStorage.selectObject({ key });
     if (!object) return new Response(null, { status: 404 });
 
     return new Response(object.body, {

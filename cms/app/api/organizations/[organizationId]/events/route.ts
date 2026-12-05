@@ -3,11 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import CustomError from "@cdp/lib/CustomError";
 import getLoggableUser from "@cdp/lib/getLoggableUser";
 import assertUploadedImage from "@cdp/lib/image/assertUploadedImage";
-import {
-  deleteObject,
-  toOrganizationObjectKeyPrefix,
-  toPublicUrl,
-} from "@cdp/lib/s3";
+import imagesStorage from "@cdp/lib/image/imagesStorage";
+import { toOrganizationObjectKeyPrefix } from "@cdp/lib/s3";
 import Trace from "@cdp/lib/trace";
 import { Event } from "@cdp/lib/types";
 
@@ -45,7 +42,7 @@ export async function GET(
     return NextResponse.json<Event[]>(
       events.map(({ imageKey, ...event }) => ({
         ...event,
-        imageUrl: imageKey ? toPublicUrl(imageKey) : null,
+        imageUrl: imageKey ? imagesStorage.toPublicUrl(imageKey) : null,
       })),
       { status: 200 },
     );
@@ -111,7 +108,7 @@ export async function POST(
       imageHeight: cover?.height ?? null,
     });
     if (!insertedEvent) {
-      if (cover) await deleteObject({ key: cover.objectKey });
+      if (cover) await imagesStorage.deleteObject({ key: cover.objectKey });
       throw new CustomError("unknown_error");
     }
 
@@ -125,7 +122,7 @@ export async function POST(
     return NextResponse.json<Event>(
       {
         ...event,
-        imageUrl: imageKey ? toPublicUrl(imageKey) : null,
+        imageUrl: imageKey ? imagesStorage.toPublicUrl(imageKey) : null,
       },
       { status: 200 },
     );

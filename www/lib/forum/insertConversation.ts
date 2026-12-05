@@ -1,4 +1,4 @@
-import { toPublicUrl } from "@cdp/lib/s3";
+import imagesStorage from "@cdp/lib/image/imagesStorage";
 
 import sql from "../db";
 import { Conversation, isConversationType } from "../types";
@@ -28,7 +28,7 @@ function getConversationFromRaw(
     type: isConversationType(raw.type) ? raw.type : "TOPIC",
     title: raw.title,
     description: raw.description,
-    coverUrl: raw.coverKey ? toPublicUrl(raw.coverKey) : null,
+    coverUrl: raw.coverKey ? imagesStorage.toPublicUrl(raw.coverKey) : null,
     coverWidth: raw.coverWidth ? parseInt(raw.coverWidth) : null,
     coverHeight: raw.coverHeight ? parseInt(raw.coverHeight) : null,
     isPinned: raw.isPinned,

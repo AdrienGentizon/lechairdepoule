@@ -1,5 +1,6 @@
 import z from "zod";
 
+import { ALLOWED_AUDIO_MIMES, MAX_AUDIO_SIZE_IN_BYTES } from "@cdp/lib/file";
 import { slugify } from "@cdp/lib/slugify";
 
 export function nullableString(max: number) {
@@ -65,13 +66,19 @@ export const OrganizationTrackInputSchema = z.object({
   file: z
     .file()
     .min(1)
-    .max(10 * 1024 * 1024)
-    .mime("audio/mpeg"),
+    .max(MAX_AUDIO_SIZE_IN_BYTES)
+    .mime([...ALLOWED_AUDIO_MIMES]),
 });
 
 export type OrganizationTrackInput = z.infer<
   typeof OrganizationTrackInputSchema
 >;
+
+export const OrganizationAudioInputSchema = OrganizationTrackInputSchema.omit({
+  file: true,
+}).extend({
+  objectKey: z.string().min(1),
+});
 
 export const EventInputSchema = z.object({
   type: z.enum(["EVENT", "RELEASE"]),

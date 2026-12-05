@@ -3,11 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import CustomError from "@cdp/lib/CustomError";
 import getLoggableUser from "@cdp/lib/getLoggableUser";
 import assertUploadedImage from "@cdp/lib/image/assertUploadedImage";
-import {
-  deleteObject,
-  toOrganizationObjectKeyPrefix,
-  toPublicUrl,
-} from "@cdp/lib/s3";
+import imagesStorage from "@cdp/lib/image/imagesStorage";
+import { toOrganizationObjectKeyPrefix } from "@cdp/lib/s3";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
@@ -64,13 +61,13 @@ export async function PUT(
     }
 
     if (visualStorageKey && visualStorageKey !== objectKey) {
-      await deleteObject({ key: visualStorageKey });
+      await imagesStorage.deleteObject({ key: visualStorageKey });
     }
 
     trace.push({ updatedVisualOrganizationId: organization.id });
     trace.log();
     return NextResponse.json<OrganizationWithProfile["profile"]["image"]>(
-      { url: toPublicUrl(objectKey), width, height },
+      { url: imagesStorage.toPublicUrl(objectKey), width, height },
       { status: 200 },
     );
   } catch (error) {
@@ -110,7 +107,7 @@ export async function DELETE(
     }
 
     if (visualStorageKey) {
-      await deleteObject({ key: visualStorageKey });
+      await imagesStorage.deleteObject({ key: visualStorageKey });
     }
 
     trace.push({ deletedVisualOrganizationId: organization.id });

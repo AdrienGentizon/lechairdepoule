@@ -3,7 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import CustomError from "@cdp/lib/CustomError";
 import { ImageUploadInputSchema } from "@cdp/lib/file";
 import getLoggableUser from "@cdp/lib/getLoggableUser";
-import { signUploadUrl, toOrganizationObjectKey } from "@cdp/lib/s3";
+import imagesStorage from "@cdp/lib/image/imagesStorage";
+import { toOrganizationObjectKey } from "@cdp/lib/s3";
 import Trace from "@cdp/lib/trace";
 import { ImageUploadUrl } from "@cdp/lib/types";
 
@@ -45,7 +46,7 @@ export async function POST(
     }
 
     const objectKey = toOrganizationObjectKey(organization.id);
-    const url = await signUploadUrl({
+    const url = await imagesStorage.signUploadUrl({
       key: objectKey,
       contentType: parsedInputs.data.contentType,
       size: parsedInputs.data.size,
