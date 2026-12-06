@@ -29,7 +29,7 @@ export default function AlbumCoverDialog({
             width={picture.width}
             height={picture.height}
             sizes={`(orientation: landscape) calc(100vh * ${aspectRatio}), 100vw`}
-            className="min-h-0 portrait:h-auto portrait:w-dvw landscape:h-full landscape:w-auto"
+            className="min-h-0 object-contain portrait:h-auto portrait:w-dvw landscape:h-full landscape:w-auto"
           />
           <figcaption className="p-4">
             <Dialog.Title>{title}</Dialog.Title>
