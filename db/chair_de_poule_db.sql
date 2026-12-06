@@ -135,6 +135,7 @@ CREATE TABLE organizations (
     created_at TIMESTAMPTZ NOT NULL,
     updated_at TIMESTAMPTZ NOT NULL,
     deleted_at TIMESTAMPTZ,
+    slug TEXT UNIQUE,
     CONSTRAINT user_fk FOREIGN KEY (managed_by) REFERENCES users(id) ON DELETE RESTRICT
 );
 
@@ -155,13 +156,10 @@ CREATE TABLE events (
     type TEXT NOT NULL,
     title TEXT NOT NULL,
     description TEXT,
-    image_url TEXT,
     image_width INTEGER,
     image_height INTEGER,
     image_key TEXT,
-    starts_at TIMESTAMPTZ,
-    ends_at TIMESTAMPTZ,
-    start_date DATE,
+    start_date DATE NOT NULL,
     start_time TIME,
     end_date DATE,
     end_time TIME,
@@ -174,10 +172,13 @@ CREATE TABLE events (
     updated_at TIMESTAMPTZ NOT NULL,
     deleted_at TIMESTAMPTZ,
     conversation_id INTEGER,
-    organization_id INTEGER,
+    organization_id INTEGER NOT NULL,
     venue_id INTEGER,
-    published_at TIMESTAMPTZ,
+    published_at TIMESTAMPTZ NOT NULL,
     visibility TEXT NOT NULL DEFAULT 'PUBLIC',
+    metadata JSONB NOT NULL DEFAULT '{}',
+    sold_out_at TIMESTAMPTZ,
+    short_description TEXT,
     CONSTRAINT user_fk FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT,
     CONSTRAINT conversation_fk FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE RESTRICT,
     CONSTRAINT organization_fk FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE RESTRICT,
@@ -207,6 +208,54 @@ CREATE TABLE user_reports (
     reviewed_at TIMESTAMPTZ,
     CONSTRAINT user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
 );
+
+CREATE TABLE organization_profiles (
+  id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  organization_id INTEGER NOT NULL UNIQUE,
+  biography JSONB NOT NULL DEFAULT '{"version":"1", "body": null}',
+  image_storage_key TEXT,
+  image_width INTEGER,
+  image_height INTEGER,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  deleted_at TIMESTAMPTZ,
+  CONSTRAINT organization_fk FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE RESTRICT,
+  CHECK (
+    image_storage_key IS NULL
+    OR (image_width IS NOT NULL AND image_height IS NOT NULL)
+  )
+);
+
+CREATE TABLE organization_audio (
+  id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  organization_id INTEGER NOT NULL,
+  object_storage_key TEXT NOT NULL,
+  title TEXT NOT NULL,
+  credits TEXT,
+  position INTEGER NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  deleted_at TIMESTAMPTZ,
+  CONSTRAINT organization_fk FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE RESTRICT
+);
+
+CREATE TABLE upload_requests (
+  id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id INTEGER NOT NULL,
+  organization_id INTEGER,
+  media_type TEXT NOT NULL CHECK (media_type IN ('AUDIO', 'IMAGE')),
+  storage_provider TEXT NOT NULL CHECK (storage_provider IN ('R2', 'BUNNY')),
+  object_key TEXT NOT NULL,
+  validated_object_key TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  validated_at TIMESTAMPTZ,
+  CONSTRAINT user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT,
+  CONSTRAINT organization_fk FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE RESTRICT,
+  CONSTRAINT upload_requests_object_uq UNIQUE (storage_provider, object_key)
+);
+
+CREATE INDEX upload_requests_user_media_created_idx
+  ON upload_requests (user_id, media_type, created_at);
 
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 -- CREATE INDEX trgm_idx_gist ON users USING GIST (pseudo gist_trgm_ops);
