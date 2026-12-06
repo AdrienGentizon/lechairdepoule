@@ -2,6 +2,7 @@ import {
   DeleteObjectCommand,
   GetObjectCommand,
   HeadObjectCommand,
+  ListObjectsV2Command,
   NoSuchKey,
   NotFound,
   PutObjectCommand,
@@ -106,6 +107,24 @@ export function createStorage({
     }
   }
 
+  async function selectObjectKeys() {
+    const keys: string[] = [];
+    let continuationToken: string | undefined;
+    do {
+      const page = await s3.send(
+        new ListObjectsV2Command({
+          Bucket: bucket,
+          ContinuationToken: continuationToken,
+        }),
+      );
+      for (const object of page.Contents ?? []) {
+        if (object.Key) keys.push(object.Key);
+      }
+      continuationToken = page.NextContinuationToken;
+    } while (continuationToken);
+    return keys;
+  }
+
   async function selectObject(inputs: { key: string }) {
     try {
       const object = await s3.send(
@@ -146,6 +165,7 @@ export function createStorage({
     signUploadUrl,
     signDownloadUrl,
     selectObjectMetadata,
+    selectObjectKeys,
     selectObject,
     putObject,
     deleteObject,

@@ -12,6 +12,9 @@ type Env = {
   // WWW - WEBHOOK
   WWW_URL: string;
   CMS_WEBHOOK_SECRET: string;
+
+  // STORAGE - BUNNY
+  IMAGE_S3_PUBLIC_URL: string;
 };
 
 let envVars: undefined | Env = undefined;
@@ -31,6 +34,7 @@ export default function env() {
       LOGS_API_URL: getEnvVar("LOGS_API_URL", "", false),
       WWW_URL: getEnvVar("WWW_URL"),
       CMS_WEBHOOK_SECRET: getEnvVar("CMS_WEBHOOK_SECRET"),
+      IMAGE_S3_PUBLIC_URL: getEnvVar("IMAGE_S3_PUBLIC_URL"),
     };
   }
 

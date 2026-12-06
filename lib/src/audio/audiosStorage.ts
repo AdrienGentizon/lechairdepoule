@@ -1,14 +1,14 @@
 import { createStorage, getEnvVar } from "@cdp/lib/s3";
 
 const audiosStorage = createStorage({
-  endpoint: getEnvVar("BUNNY_S3_ENDPOINT"),
-  region: getEnvVar("BUNNY_S3_REGION"),
+  endpoint: getEnvVar("AUDIO_S3_ENDPOINT"),
+  region: getEnvVar("AUDIO_S3_REGION"),
   credentials: {
-    accessKeyId: getEnvVar("BUNNY_S3_ACCESS_KEY_ID"),
-    secretAccessKey: getEnvVar("BUNNY_S3_SECRET_ACCESS_KEY"),
+    accessKeyId: getEnvVar("AUDIO_S3_ACCESS_KEY_ID"),
+    secretAccessKey: getEnvVar("AUDIO_S3_SECRET_ACCESS_KEY"),
   },
-  bucket: getEnvVar("BUNNY_S3_BUCKET"),
-  publicUrl: getEnvVar("BUNNY_S3_PUBLIC_URL"),
+  bucket: getEnvVar("AUDIO_S3_BUCKET"),
+  publicUrl: getEnvVar("AUDIO_S3_PUBLIC_URL"),
   requestChecksumCalculation: "WHEN_REQUIRED",
 });
 

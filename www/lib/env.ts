@@ -25,6 +25,9 @@ type Env = {
   // LOGS - AXIOM
   LOGS_API_KEY: string;
   LOGS_API_URL: string;
+
+  // STORAGE - BUNNY
+  IMAGE_S3_PUBLIC_URL: string;
 };
 
 let envVars: undefined | Env = undefined;
@@ -53,6 +56,7 @@ export default function env() {
       PUSHER_CLUSTER: getEnvVar("PUSHER_CLUSTER"),
       LOGS_API_KEY: getEnvVar("LOGS_API_KEY", "", false),
       LOGS_API_URL: getEnvVar("LOGS_API_URL", "", false),
+      IMAGE_S3_PUBLIC_URL: getEnvVar("IMAGE_S3_PUBLIC_URL"),
     };
   }
 

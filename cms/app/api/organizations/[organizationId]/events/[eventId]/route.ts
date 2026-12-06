@@ -150,7 +150,7 @@ export async function PATCH(
 
     if (cover.action === "REPLACE" && validatedCover) {
       await updateUploadRequestValidated({
-        storageProvider: "R2",
+        storageProvider: "BUNNY",
         objectKey: cover.objectKey,
         validatedObjectKey: validatedCover.objectKey,
       });

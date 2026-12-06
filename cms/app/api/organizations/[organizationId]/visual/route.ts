@@ -72,7 +72,7 @@ export async function PUT(
     }
 
     await updateUploadRequestValidated({
-      storageProvider: "R2",
+      storageProvider: "BUNNY",
       objectKey: quarantineObjectKey,
       validatedObjectKey,
     });

@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
       userId: user.id,
       organizationId: null,
       mediaType: "IMAGE",
-      storageProvider: "R2",
+      storageProvider: "BUNNY",
       objectKey: quarantineObjectKey,
       maxUploadsPerDay: MAX_IMAGE_UPLOADS_PER_DAY,
     });
