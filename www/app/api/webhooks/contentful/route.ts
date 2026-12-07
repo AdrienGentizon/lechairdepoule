@@ -5,7 +5,7 @@ import Trace from "@cdp/lib/trace";
 
 import env from "@/lib/env";
 import insertContentfulEvent from "@/lib/events/insertContentfulEvent";
-import selectMigratedContentfulIds from "@/lib/events/selectMigratedContentfulIds";
+import updateContentfulEvent from "@/lib/events/updateContentfulEvent";
 import { CacheKey } from "@/lib/types";
 import getContentfulEvent from "@/queries/getContentfulEvent";
 
@@ -34,14 +34,17 @@ export async function POST(req: NextRequest) {
       entry.sys.contentType?.sys.id === "event";
 
     if (isEventPublish) {
-      const [migratedId] = await selectMigratedContentfulIds([entry.sys.id]);
-      const contentfulEvent = migratedId
-        ? undefined
-        : await getContentfulEvent(entry.sys.id);
+      const contentfulEvent = await getContentfulEvent(entry.sys.id);
 
       if (contentfulEvent) {
-        const insertion = await insertContentfulEvent(contentfulEvent);
-        trace.push({ insertion });
+        const update = await updateContentfulEvent(contentfulEvent);
+        trace.push({ update });
+
+        if (!update.success && update.error === "not_found") {
+          const insertion = await insertContentfulEvent(contentfulEvent);
+          trace.push({ insertion });
+        }
+
         revalidateTag("cachedEvents" satisfies CacheKey, { expire: 0 });
       }
     }
