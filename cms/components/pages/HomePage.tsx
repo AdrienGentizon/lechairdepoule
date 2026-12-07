@@ -55,7 +55,10 @@ export default function HomePage() {
 
   return (
     <Main className="grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-y-auto">
-      <PageHeader heading={dictionary.organizations_h1}>
+      <PageHeader
+        heading={dictionary.organizations_h1}
+        className="justify-between"
+      >
         {me.organizations.length > 0 && (
           <Dialog open={open} onOpenChange={setOpen}>
             <Dialog.Trigger render={<Button variant={"secondary"} />}>

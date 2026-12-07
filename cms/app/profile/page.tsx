@@ -21,7 +21,7 @@ export default async function ProfilePage() {
 
   return (
     <Main className="max-w-2xl gap-6">
-      <PageHeader heading={dictionary.profile_h1} />
+      <PageHeader heading={dictionary.profile_h1} className="justify-between" />
 
       <UpdatePseudoForm
         locale={locale}

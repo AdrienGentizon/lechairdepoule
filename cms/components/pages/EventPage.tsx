@@ -55,7 +55,7 @@ function EventPage({
     <Main className="grid min-h-0 grid-cols-1 grid-rows-[auto_minmax(0,1fr)]">
       <PageHeader
         heading={event.title}
-
+        className="justify-between"
         navBack={{
           href: `/organizations/${organization.slug}`,
           navAriaLabel: dictionary.nav_back(organization.name),
