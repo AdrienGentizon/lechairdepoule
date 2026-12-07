@@ -4,6 +4,7 @@ import {
   EyeIcon,
   PencilSimpleIcon,
   PlusCircleIcon,
+  PlusIcon,
 } from "@phosphor-icons/react";
 
 import Image from "next/image";
@@ -64,7 +65,7 @@ function EmptyEventsMessageAndCTA({
           render={<Button />}
         >
           <PlusCircleIcon size={18} aria-hidden />
-          {dictionary.events_empty}
+          {dictionary.event_create}
         </CreateEventTrigger>
       )}
     </div>
@@ -99,11 +100,23 @@ export default function EventsList({
   return (
     <div className={cn("flex flex-col gap-3", className)}>
       {isLoading && <Loader />}
-      <EventsCalendarNav
-        selectedMonth={selectedMonth}
-        className="px-2 pt-3"
-        updateSelectedMonth={updateSelectedMonth}
-      />
+      <div className="flex items-center justify-between gap-4 px-2 pt-3">
+        <EventsCalendarNav
+          selectedMonth={selectedMonth}
+          updateSelectedMonth={updateSelectedMonth}
+        />
+        {organization.isOwner && (
+          <CreateEventTrigger
+            organization={organization}
+            defaultMonth={selectedMonth}
+            render={<Button variant="secondary" size="icon" />}
+            title={dictionary.event_create}
+          >
+            <PlusIcon size={18} weight="bold" aria-hidden />
+            <span className="sr-only">{dictionary.event_create}</span>
+          </CreateEventTrigger>
+        )}
+      </div>
 
       {!isLoading && events.length === 0 && (
         <EmptyEventsMessageAndCTA

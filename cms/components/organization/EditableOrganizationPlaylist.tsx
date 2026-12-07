@@ -47,6 +47,7 @@ export default function EditableOrganizationPlaylist({
             <Button
               variant="secondary"
               size="icon"
+              title={dictionary.organization_track_add}
               className="absolute right-3 top-3 border-neutral-700"
             />
           }

@@ -34,6 +34,7 @@ export default function EditableOrganizationVisual({
               <Button
                 variant="secondary"
                 size="icon"
+                title={dictionary.organization_visual_add}
                 className="absolute right-3 top-3 border-neutral-700"
               />
             }
@@ -69,6 +70,7 @@ export default function EditableOrganizationVisual({
             <Button
               variant="secondary"
               size="icon"
+              title={dictionary.organization_visual_edit}
               className="absolute right-3 top-3 border-neutral-700"
             />
           }
