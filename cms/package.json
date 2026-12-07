@@ -25,6 +25,7 @@
     "react-email": "6.11.18",
     "resend": "catalog:",
     "sharp": "catalog:",
+    "simple-icons": "catalog:",
     "uuid": "catalog:",
     "zod": "catalog:"
   },

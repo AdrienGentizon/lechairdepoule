@@ -1,6 +1,7 @@
 import imagesStorage from "@cdp/lib/image/imagesStorage";
 
 import sql from "@/lib/db";
+import { dropInvalidSocialLinks } from "@/lib/links";
 import { Organization, OrganizationWithProfile } from "@/lib/types";
 import { OrganizationBiographySchema } from "@/lib/validation";
 
@@ -15,6 +16,7 @@ export default async function selectUserOrganizationWithProfile({
     await sql<
       (Organization & {
         biography: unknown;
+        socialLinks: { version: string; links: unknown[] } | null;
         visualStorageKey: string | null;
         visualWidth: number | null;
         visualHeight: number | null;
@@ -37,6 +39,7 @@ export default async function selectUserOrganizationWithProfile({
       o.updated_at::text,
       o.managed_by = ${userId} AS is_owner,
       p.biography,
+      p.social_links,
       p.image_storage_key AS visual_storage_key,
       p.image_width AS visual_width,
       p.image_height AS visual_height
@@ -61,18 +64,26 @@ export default async function selectUserOrganizationWithProfile({
 
   const {
     biography,
+    socialLinks,
     visualStorageKey,
     visualWidth,
     visualHeight,
     ...selectedOrganization
   } = organization;
   const parsedBiography = OrganizationBiographySchema.safeParse(biography);
+  const validSocialLinks =
+    socialLinks?.version === "1"
+      ? dropInvalidSocialLinks(socialLinks.links)
+      : null;
 
   return {
     organization: {
       ...selectedOrganization,
       profile: {
         biography: parsedBiography.success ? parsedBiography.data : null,
+        socialLinks: validSocialLinks
+          ? { version: "1", links: validSocialLinks }
+          : null,
         image:
           visualStorageKey && visualWidth && visualHeight
             ? {

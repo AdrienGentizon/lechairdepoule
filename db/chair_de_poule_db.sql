@@ -213,6 +213,7 @@ CREATE TABLE organization_profiles (
   id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   organization_id INTEGER NOT NULL UNIQUE,
   biography JSONB NOT NULL DEFAULT '{"version":"1", "body": null}',
+  social_links JSONB NOT NULL DEFAULT '{"version":"1", "links": []}',
   image_storage_key TEXT,
   image_width INTEGER,
   image_height INTEGER,

@@ -16,6 +16,7 @@ import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
 import EditableOrganizationBiography from "@/components/organization/EditableOrganizationBiography";
 import EditableOrganizationPlaylist from "@/components/organization/EditableOrganizationPlaylist";
+import EditableOrganizationSocialLinks from "@/components/organization/EditableOrganizationSocialLinks";
 import EditableOrganizationVisual from "@/components/organization/EditableOrganizationVisual";
 import { Organization } from "@/lib/types";
 
@@ -80,6 +81,10 @@ export default function OrganizationProfilePage({
           href: `/`,
         }}
       >
+        <EditableOrganizationSocialLinks
+          organizationId={organization.id}
+          className="mr-auto"
+        />
         {organization.isOwner && (
           <UpdateOrganizationTrigger organization={organization} />
         )}

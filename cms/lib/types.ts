@@ -1,5 +1,6 @@
 import { User } from "@cdp/lib/types";
 
+import { OrganizationSocialLinks } from "@/lib/links";
 import { OrganizationBiography } from "@/lib/validation";
 
 export type Organization = {
@@ -23,6 +24,7 @@ export type Organization = {
 export type OrganizationWithProfile = Organization & {
   profile: {
     biography: OrganizationBiography | null;
+    socialLinks: OrganizationSocialLinks | null;
     image: { url: string; width: number; height: number } | null;
   };
 };
