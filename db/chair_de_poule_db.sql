@@ -174,7 +174,6 @@ CREATE TABLE events (
     conversation_id INTEGER,
     organization_id INTEGER NOT NULL,
     venue_id INTEGER,
-    published_at TIMESTAMPTZ NOT NULL,
     visibility TEXT NOT NULL DEFAULT 'PUBLIC',
     metadata JSONB NOT NULL DEFAULT '{}',
     sold_out_at TIMESTAMPTZ,

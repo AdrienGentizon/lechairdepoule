@@ -52,12 +52,7 @@ export type Message = {
 
 export type Event = Omit<
   SharedEvent,
-  | "imageUrl"
-  | "imageWidth"
-  | "imageHeight"
-  | "visibility"
-  | "publishedAt"
-  | "deletedAt"
+  "imageUrl" | "imageWidth" | "imageHeight" | "visibility" | "deletedAt"
 > & {
   coverUrl: string | null;
   coverWidth: number | null;

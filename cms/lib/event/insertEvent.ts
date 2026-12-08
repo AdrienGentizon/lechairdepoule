@@ -30,14 +30,13 @@ export default async function insertEvent(
         venue: string | null;
         url: string | null;
         visibility: string;
-        publishedAt: string | null;
         createdAt: string;
         updatedAt: string;
         deletedAt: string | null;
       }[]
     >`
     INSERT INTO
-      events (type, title, short_description, description, image_key, image_width, image_height, start_date, start_time, end_date, end_time, timezone, price, venue, url, organization_id, venue_id, created_by, visibility, published_at, created_at, updated_at)
+      events (type, title, short_description, description, image_key, image_width, image_height, start_date, start_time, end_date, end_time, timezone, price, venue, url, organization_id, venue_id, created_by, visibility, created_at, updated_at)
     SELECT
       ${inputs.type},
       ${inputs.title},
@@ -58,7 +57,6 @@ export default async function insertEvent(
       CASE WHEN o.type = 'VENUE' THEN o.id END,
       ${inputs.createdBy}::int,
       'PUBLIC',
-      NOW(),
       NOW(),
       NOW()
     FROM organizations o
@@ -92,7 +90,6 @@ export default async function insertEvent(
       venue,
       url,
       visibility,
-      published_at::text,
       created_at::text,
       updated_at::text,
       deleted_at::text;`

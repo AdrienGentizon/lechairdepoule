@@ -31,7 +31,6 @@ export default async function updateEvent(
         venue: string | null;
         url: string | null;
         visibility: string;
-        publishedAt: string | null;
         createdAt: string;
         updatedAt: string;
         deletedAt: string | null;
@@ -87,7 +86,6 @@ export default async function updateEvent(
       e.venue,
       e.url,
       e.visibility,
-      e.published_at::text,
       e.created_at::text,
       e.updated_at::text,
       e.deleted_at::text;`
