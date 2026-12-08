@@ -63,7 +63,6 @@ export type Event = {
   venue: string | null;
   url: string | null;
   visibility: string;
-  publishedAt: string | null;
   createdAt: string;
   updatedAt: string;
   deletedAt: string | null;
