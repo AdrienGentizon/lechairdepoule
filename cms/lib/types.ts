@@ -16,6 +16,7 @@ export type Organization = {
   zipcode: string;
   city: string;
   street: string | null;
+  coordinates: [number, number] | null;
   createdAt: string;
   updatedAt: string;
   isOwner: boolean;

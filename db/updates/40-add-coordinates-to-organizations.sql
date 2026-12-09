@@ -1,0 +1,8 @@
+BEGIN;
+
+CREATE EXTENSION IF NOT EXISTS postgis;
+
+ALTER TABLE organizations
+  ADD COLUMN coordinates GEOGRAPHY(Point, 4326);
+
+COMMIT;

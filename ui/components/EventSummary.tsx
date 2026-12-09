@@ -1,3 +1,5 @@
+import { ReactNode } from "react";
+
 import { LOCALE, getEventTime } from "@cdp/lib/date";
 
 import cn from "../lib/cn";
@@ -78,6 +80,9 @@ function TimetableAndEntryFee({
 }
 
 export default function EventSummary({
+  as: Tag = "summary",
+  className,
+  children,
   startDate,
   startTime,
   price,
@@ -86,19 +91,38 @@ export default function EventSummary({
   aria,
   variant = "HORS_LES_MURS",
 }: {
+  as?: "summary" | "li" | "div";
+  className?: string;
+  children?: ReactNode;
   startDate: string;
   startTime: string | null;
   price: string | null;
   title: string;
   description?: string | null;
-  aria: { title: string };
+  aria?: { title: string };
   variant?: "CDP" | "PP" | "HORS_LES_MURS";
 }) {
   const showTimetableAndEntryFee = !["CDP", "PP"].includes(variant);
+  const ariaTitle =
+    aria?.title ??
+    [
+      title,
+      description,
+      new Date(startDate).toLocaleDateString(LOCALE, {
+        timeZone: "UTC",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+      }),
+      startTime && getEventTime(startTime),
+      price,
+    ]
+      .filter(Boolean)
+      .join(", ");
 
   return (
-    <>
-      <span className="sr-only">{aria.title}</span>
+    <Tag className={cn("grid grid-cols-[5rem_1fr] gap-2", className)}>
+      <span className="sr-only">{ariaTitle}</span>
       <Datestamp startDate={startDate} />
       <div
         aria-hidden
@@ -112,6 +136,7 @@ export default function EventSummary({
           )}
         </div>
       </div>
-    </>
+      {children}
+    </Tag>
   );
 }

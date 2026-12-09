@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
 import CustomError from "@cdp/lib/CustomError";
@@ -135,6 +136,7 @@ export async function POST(
       });
     }
 
+    revalidateTag("cachedEvents", { expire: 0 });
     const revalidation = await revalidateWww();
     if (!revalidation.success) trace.pushError("www revalidation failed");
 

@@ -1,15 +1,18 @@
 "use client";
 
+import { PencilSimpleIcon } from "@phosphor-icons/react";
+
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
+import { buttonClassName } from "@cdp/ui/Button";
 import Loader from "@cdp/ui/Loader";
 
 import useMe from "@/components/auth/useMe";
-import EventsList, {
+import OrganizationEventsList, {
   useSearchParamsMonth,
-} from "@/components/event/EventsList";
-import UpdateOrganizationTrigger from "@/components/event/UpdateEventTrigger";
+} from "@/components/event/OrganizationEventsList";
 import useOrganizationEvents from "@/components/event/useOrganizationEvents";
 import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
@@ -34,7 +37,7 @@ function Agenda({
   );
 
   return (
-    <EventsList
+    <OrganizationEventsList
       events={events}
       organization={organization}
       className={className}
@@ -86,7 +89,13 @@ export default function OrganizationProfilePage({
           className="mr-auto"
         />
         {organization.isOwner && (
-          <UpdateOrganizationTrigger organization={organization} />
+          <Link
+            href={`/organizations/${organization.slug}/edit`}
+            className={buttonClassName({ variant: "secondary" })}
+          >
+            <PencilSimpleIcon size={18} aria-hidden />
+            {dictionary.organization_edit}
+          </Link>
         )}
       </PageHeader>
       <div className="relative grid grid-cols-1 gap-6 overflow-y-auto [grid-template-areas:'bio'_'agenda'_'aside'] landscape:grid-cols-[2fr_1fr] landscape:[grid-template-areas:'bio_bio'_'agenda_aside']">

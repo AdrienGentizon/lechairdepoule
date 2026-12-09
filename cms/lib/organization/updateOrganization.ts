@@ -23,6 +23,7 @@ export default async function updateOrganization(
         zipcode = ${inputs.zipcode},
         city = ${inputs.city},
         street = ${inputs.street},
+        coordinates = ST_SetSRID(ST_MakePoint(${inputs.coordinates?.[0] ?? null}::float8, ${inputs.coordinates?.[1] ?? null}::float8), 4326)::geography,
         updated_at = NOW()
       WHERE
         id = ${inputs.organizationId}
@@ -41,6 +42,7 @@ export default async function updateOrganization(
         zipcode,
         city,
         street,
+        ST_AsGeoJSON(coordinates)::json -> 'coordinates' AS coordinates,
         created_at::text,
         updated_at::text,
         TRUE AS is_owner;`;

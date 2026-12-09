@@ -50,31 +50,6 @@ function LogInLink({
   );
 }
 
-function ProfileLink({
-  locale,
-  className,
-  children,
-}: {
-  locale: Locale;
-  className?: string;
-  children: ReactNode;
-}) {
-  const dictionary = dictionaries[locale];
-
-  return (
-    <Link
-      href={`/profile`}
-      className={cn(
-        "text-foreground flex cursor-pointer hover:text-purple-300",
-        className,
-      )}
-    >
-      {children}
-      <span className="sr-only">{dictionary.my_profile}</span>
-    </Link>
-  );
-}
-
 export default function UserButton({
   locale,
   me,
@@ -82,6 +57,7 @@ export default function UserButton({
   error,
   className,
   children = <UserIcon />,
+  renderProfile,
 }: {
   locale: Locale;
   me: { id: string } | null | undefined;
@@ -89,14 +65,22 @@ export default function UserButton({
   error: Error | null;
   className?: string;
   children?: ReactNode;
+  renderProfile: (props: {
+    className: string;
+    label: string;
+    children: ReactNode;
+  }) => ReactNode;
 }) {
   if (isFetching) return null;
   if (!me && error) return <UnknownUserPlaceholder className={className} />;
   if (!me) return <LogInLink locale={locale} className={className} />;
 
-  return (
-    <ProfileLink locale={locale} className={className}>
-      {children}
-    </ProfileLink>
-  );
+  return renderProfile({
+    className: cn(
+      "text-foreground flex cursor-pointer hover:text-purple-300",
+      className,
+    ),
+    label: dictionaries[locale].my_profile,
+    children,
+  });
 }

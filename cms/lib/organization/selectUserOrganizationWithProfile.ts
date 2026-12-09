@@ -35,6 +35,7 @@ export default async function selectUserOrganizationWithProfile({
       o.zipcode,
       o.city,
       o.street,
+      ST_AsGeoJSON(o.coordinates)::json -> 'coordinates' AS coordinates,
       o.created_at::text,
       o.updated_at::text,
       o.managed_by = ${userId} AS is_owner,

@@ -68,6 +68,14 @@ export type Event = {
   deletedAt: string | null;
 };
 
+export type Location = {
+  name: string;
+  address: string;
+  city: string | null;
+  zipcode: string | null;
+  coordinates: [number, number];
+};
+
 export type UserReport = {
   id: string;
   userId: string;

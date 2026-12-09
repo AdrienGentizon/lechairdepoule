@@ -17,6 +17,7 @@
   --animate-rainbow: rainbow 7s linear infinite;
   --animate-travel: travel 3s linear infinite;
   --animate-marquee: marquee 8s linear infinite;
+  --animate-bounce-right: bounce-right 1250ms infinite;
 }
 
 @layer base {
@@ -87,6 +88,20 @@
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes bounce-right {
+  0% {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: ease-out;
+  }
+  30% {
+    transform: translate3d(4px, 0, 0);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
   }
 }
 

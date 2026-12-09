@@ -30,6 +30,10 @@ export const OrganizationInputSchema = z.object({
   zipcode: z.string().trim().min(1).max(32),
   city: z.string().trim().min(1).max(255),
   street: nullableString(255),
+  coordinates: z
+    .tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])
+    .nullish()
+    .transform((coordinates) => coordinates ?? null),
   slug: z
     .string()
     .max(255)
@@ -127,3 +131,13 @@ export const EventStatusInputSchema = z.object({
 });
 
 export type EventStatusInput = z.infer<typeof EventStatusInputSchema>;
+
+export const LocationSearchParamsSchema = z.object({
+  q: z.string().trim().min(3),
+  zipcode: z.string().trim().optional(),
+  precision: z.enum(["city", "address"]).default("address"),
+  country: z
+    .string()
+    .regex(/^[a-zA-Z]{2}$/)
+    .transform((country) => country.toLowerCase()),
+});
