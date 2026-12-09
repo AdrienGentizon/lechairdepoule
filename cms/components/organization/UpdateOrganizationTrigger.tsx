@@ -14,7 +14,7 @@ import Button from "@cdp/ui/Button";
 import Dialog from "@cdp/ui/Dialog";
 
 import useT from "@/components/i18n/useT";
-import OrganizationForm from "@/components/organization/OrganizationForm";
+import UpdateOrganizationForm from "@/components/organization/UpdateOrganizationForm";
 import useDeleteOrganization from "@/components/organization/useDeleteOrganization";
 import useUpdateOrganization from "@/components/organization/useUpdateOrganization";
 import { Organization } from "@/lib/types";
@@ -49,7 +49,7 @@ export default function UpdateOrganizationTrigger({
       </Dialog.Trigger>
       <Dialog.Content>
         <Dialog.Title>{dictionary.organization_edit}</Dialog.Title>
-        <OrganizationForm
+        <UpdateOrganizationForm
           defaultValue={organization}
           submitLabel={dictionary.organization_save}
           isPending={isOrganizationPending}

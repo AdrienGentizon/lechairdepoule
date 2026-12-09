@@ -22,13 +22,14 @@ export default async function insertOrganization(
         zipcode: string;
         city: string;
         street: string | null;
+        coordinates: [number, number] | null;
         createdAt: string;
         updatedAt: string;
         isOwner: boolean;
       }[]
     >`
     INSERT INTO
-      organizations (managed_by, slug, type, name, description, country, zipcode, city, street, created_at, updated_at)
+      organizations (managed_by, slug, type, name, description, country, zipcode, city, street, coordinates, created_at, updated_at)
     VALUES
       (
         ${inputs.managedBy},
@@ -40,6 +41,7 @@ export default async function insertOrganization(
         ${inputs.zipcode},
         ${inputs.city},
         ${inputs.street},
+        ST_SetSRID(ST_MakePoint(${inputs.coordinates?.[0] ?? null}::float8, ${inputs.coordinates?.[1] ?? null}::float8), 4326)::geography,
         NOW(),
         NOW()
       )
@@ -57,6 +59,7 @@ export default async function insertOrganization(
       zipcode,
       city,
       street,
+      ST_AsGeoJSON(coordinates)::json -> 'coordinates' AS coordinates,
       created_at::text,
       updated_at::text,
       TRUE AS is_owner;`

@@ -19,6 +19,7 @@ export default async function selectUserOrganizations({
       zipcode: string;
       city: string;
       street: string | null;
+      coordinates: [number, number] | null;
       createdAt: string;
       updatedAt: string;
       isOwner: boolean;
@@ -37,6 +38,7 @@ export default async function selectUserOrganizations({
       o.zipcode,
       o.city,
       o.street,
+      ST_AsGeoJSON(o.coordinates)::json -> 'coordinates' AS coordinates,
       o.created_at::text,
       o.updated_at::text,
       o.managed_by = u.id AS is_owner

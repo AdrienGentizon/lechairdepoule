@@ -2,13 +2,8 @@
 
 import {
   ArrowRightIcon,
-  ClipboardTextIcon,
   CrownSimpleIcon,
-  MicrophoneStageIcon,
-  PaintBrushIcon,
   PlusCircleIcon,
-  QuestionMarkIcon,
-  SpeakerHifiIcon,
 } from "@phosphor-icons/react";
 
 import { useState } from "react";
@@ -27,17 +22,10 @@ import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
 import OrganizationForm from "@/components/organization/OrganizationForm";
+import OrganizationIcon from "@/components/organization/OrganizationIcon";
 import useCreateOrganization from "@/components/organization/useCreateOrganization";
 
-const organizationTypeIcons = {
-  VENUE: SpeakerHifiIcon,
-  BAND: MicrophoneStageIcon,
-  ARTIST: PaintBrushIcon,
-  BOOKER: ClipboardTextIcon,
-  OTHER: QuestionMarkIcon,
-};
-
-export default function HomePage() {
+export default function OrganizationsPage() {
   const dictionary = useT(dictionaries);
   const { me, isLoading } = useMe();
   const { createOrganization, isPending } = useCreateOrganization();
@@ -65,7 +53,7 @@ export default function HomePage() {
               <PlusCircleIcon size={18} aria-hidden />
               {dictionary.organization_create}
             </Dialog.Trigger>
-            <Dialog.Content>
+            <Dialog.Content className="landscape:max-w-3xl">
               <Dialog.Title>{dictionary.organization_create}</Dialog.Title>
               <OrganizationForm
                 submitLabel={dictionary.organization_activate}
@@ -107,7 +95,6 @@ export default function HomePage() {
       >
         {me.organizations.map((organization) => {
           const type = organization.type ?? "OTHER";
-          const TypeIcon = organizationTypeIcons[type];
           return (
             <li
               key={organization.id}
@@ -130,7 +117,11 @@ export default function HomePage() {
                 )}
               </h2>
               <p className="inline-flex items-center gap-1 text-sm text-neutral-500">
-                <TypeIcon size={16} aria-hidden />
+                <OrganizationIcon
+                  type={organization.type}
+                  size={16}
+                  aria-hidden
+                />
                 {dictionary.organization_types[type]}
               </p>
               <p className="mt-auto text-xs text-neutral-500">

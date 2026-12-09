@@ -1,6 +1,8 @@
 const en = {
   root_skip_content: "Skip to content",
   home_h1: "Home",
+  home_events_heading: "This week",
+  home_events_show_all: "All organizations",
   log_in_h1: "Log in",
   profile_h1: "My profile",
   profile_cgu_heading: "Terms of use",
@@ -90,6 +92,8 @@ const en = {
 const fr = {
   root_skip_content: "Aller au contenu",
   home_h1: "Accueil",
+  home_events_heading: "Cette semaine",
+  home_events_show_all: "Toutes les orgas",
   log_in_h1: "Connexion",
   profile_h1: "Mon profil",
   profile_cgu_heading: "Conditions générales d'utilisation",

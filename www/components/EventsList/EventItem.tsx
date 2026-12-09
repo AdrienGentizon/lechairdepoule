@@ -29,20 +29,20 @@ export default function EventItem({
   return (
     <li className="border-foreground relative isolate border-b py-2 first:border-t">
       <Details id={event.id} name="events">
-        <Details.Summary className="grid grid-cols-[5rem_1fr] gap-2 pr-4">
-          <EventSummary
-            startDate={event.startDate}
-            startTime={event.startTime}
-            price={event.price}
-            title={summary.title}
-            description={summary.description}
-            aria={aria}
-            variant={variant}
-          />
+        <EventSummary
+          className="pr-4"
+          startDate={event.startDate}
+          startTime={event.startTime}
+          price={event.price}
+          title={summary.title}
+          description={summary.description}
+          aria={aria}
+          variant={variant}
+        >
           {variant === "PP" && (
             <PeinePerdue className="absolute right-4 top-1/2 z-10 size-16 origin-center -translate-y-1/2 rotate-12" />
           )}
-        </Details.Summary>
+        </EventSummary>
         <ImportToCalendarButton
           ics={{
             title: summary.title,

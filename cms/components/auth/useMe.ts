@@ -23,7 +23,19 @@ export default function useMe() {
   });
 
   return {
-    me,
+    me: me
+      ? {
+          ...me,
+          organizations: [
+            ...me.organizations
+              .filter((o) => o.isOwner)
+              .toSorted((a, b) => a.name.localeCompare(b.name)),
+            ...me.organizations
+              .filter((o) => !o.isOwner)
+              .toSorted((a, b) => a.name.localeCompare(b.name)),
+          ],
+        }
+      : undefined,
     isLoading,
     isFetching,
     error,

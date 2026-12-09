@@ -28,6 +28,24 @@ export function fromMonthParam(param: string) {
   return new Date(year, month - 1, 1);
 }
 
+export function getReferenceDates(now = new Date()) {
+  const [year, month, day] = now
+    .toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" })
+    .split("-")
+    .map(Number);
+
+  const today = new Date(Date.UTC(year, month - 1, day));
+  const daysSinceMonday = (today.getUTCDay() + 6) % 7;
+
+  return {
+    today,
+    weekMonday: new Date(Date.UTC(year, month - 1, day - daysSinceMonday)),
+    weekSunday: new Date(Date.UTC(year, month - 1, day - daysSinceMonday + 6)),
+    monthFirstDay: new Date(Date.UTC(year, month - 1, 1)),
+    monthLastDay: new Date(Date.UTC(year, month, 0)),
+  };
+}
+
 export function getEventTime(time: string) {
   const [hours, minutes] = time.split(":");
   if (hours === "00" && minutes === "00") return "minuit";

@@ -13,11 +13,15 @@ import { useState } from "react";
 import z from "zod";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
+import { Location } from "@cdp/lib/types";
 import Button, { buttonClassName } from "@cdp/ui/Button";
 import { HintOrErrorMessage, InputField, Label } from "@cdp/ui/Form";
 import cn from "@cdp/ui/cn";
 
 import useT from "@/components/i18n/useT";
+import LocationSuggestionsDialog from "@/components/organization/LocationSuggestionsDialog";
+import SelectCountry from "@/components/organization/SelectCountry";
+import useSearchLocations from "@/components/organization/useSearchLocations";
 import { Organization } from "@/lib/types";
 import { OrganizationInput, OrganizationInputSchema } from "@/lib/validation";
 import { frErrorMap } from "@/lib/validation";
@@ -47,9 +51,41 @@ export default function OrganizationForm({
   >({});
   const errors = { ...localErrors, ...errorsFromProps };
 
+  const [inputsToConfirm, setInputsToConfirm] =
+    useState<OrganizationInput | null>(null);
+  const {
+    searchLocations,
+    locations,
+    error: searchError,
+    isPending: isSearchPending,
+    reset: resetSearch,
+  } = useSearchLocations();
+
   function resetError(field: keyof OrganizationInput) {
     setLocalErrors((prev) => ({ ...prev, [field]: undefined }));
     onResetErrors?.();
+  }
+
+  function closeLocationSuggestions() {
+    setInputsToConfirm(null);
+    resetSearch();
+  }
+
+  function submitWithLocation(location: Location) {
+    if (!inputsToConfirm) return;
+    onSubmit({
+      ...inputsToConfirm,
+      zipcode: location.zipcode ?? inputsToConfirm.zipcode,
+      city: location.city ?? inputsToConfirm.city,
+      coordinates: location.coordinates,
+    });
+    closeLocationSuggestions();
+  }
+
+  function submitWithoutLocation() {
+    if (!inputsToConfirm) return;
+    onSubmit({ ...inputsToConfirm, coordinates: null });
+    closeLocationSuggestions();
   }
 
   return (
@@ -78,7 +114,15 @@ export default function OrganizationForm({
           return;
         }
 
-        onSubmit(parsedInputs.data);
+        setInputsToConfirm(parsedInputs.data);
+        searchLocations({
+          q: [parsedInputs.data.street, parsedInputs.data.city]
+            .filter(Boolean)
+            .join(" "),
+          country: parsedInputs.data.country,
+          zipcode: parsedInputs.data.zipcode,
+          precision: parsedInputs.data.street ? "address" : "city",
+        });
       }}
     >
       <InputField
@@ -131,16 +175,12 @@ export default function OrganizationForm({
         <HintOrErrorMessage id="type" errors={errors.type ?? []} />
       </div>
 
-      <input
-        type="hidden"
-        name="country"
-        value={defaultValue?.country ?? "FR"}
-      />
-      <div>
+      <div className="rounded border border-neutral-500 bg-neutral-800 p-2">
         <p className="inline-flex items-center gap-1 text-sm text-neutral-200">
           <MapPinAreaIcon size={16} aria-hidden />
           Pour proposer vos événements aux gens du coin.
         </p>
+        <SelectCountry defaultValue={defaultValue?.country} />
         <div className="grid grid-cols-[1fr_2fr] gap-4">
           <InputField
             label="Code postal"
@@ -165,47 +205,47 @@ export default function OrganizationForm({
             onResetError={() => resetError("city")}
           />
         </div>
-      </div>
-      <div
-        className={cn(
-          "grid grid-cols-1 gap-4",
-          showStreetField && "grid-cols-[1fr_auto]",
-        )}
-      >
-        {showStreetField && (
-          <InputField
-            label="Rue"
-            id="street"
-            name="street"
-            autoComplete="street-address"
-            autoFocus={!defaultValue?.street}
-            defaultValue={defaultValue?.street ?? ""}
-            errors={errors.street}
-            onResetError={() => resetError("street")}
-          />
-        )}
-
-        <button
-          type="button"
-          className={
-            showStreetField
-              ? "cursor-pointer"
-              : buttonClassName({ variant: "secondary" })
-          }
-          onClick={() => setShowStreetField((prev) => !prev)}
-        >
-          {showStreetField ? (
-            <>
-              <TrashIcon size={20} className="text-red-500" aria-hidden />
-              <span className="sr-only">Retirer la rue</span>
-            </>
-          ) : (
-            <>
-              <PlusCircleIcon size={18} aria-hidden />
-              Préciser une rue
-            </>
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-4",
+            showStreetField && "grid-cols-[1fr_auto]",
           )}
-        </button>
+        >
+          {showStreetField && (
+            <InputField
+              label="Rue"
+              id="street"
+              name="street"
+              autoComplete="street-address"
+              autoFocus={!defaultValue?.street}
+              defaultValue={defaultValue?.street ?? ""}
+              errors={errors.street}
+              onResetError={() => resetError("street")}
+            />
+          )}
+
+          <button
+            type="button"
+            className={
+              showStreetField
+                ? "cursor-pointer"
+                : buttonClassName({ variant: "secondary" })
+            }
+            onClick={() => setShowStreetField((prev) => !prev)}
+          >
+            {showStreetField ? (
+              <>
+                <TrashIcon size={20} className="text-red-500" aria-hidden />
+                <span className="sr-only">Retirer la rue</span>
+              </>
+            ) : (
+              <>
+                <PlusCircleIcon size={18} aria-hidden />
+                Préciser une rue
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
       <footer className="pt-8 text-right">
@@ -222,6 +262,15 @@ export default function OrganizationForm({
           {submitLabel}
         </Button>
       </footer>
+      <LocationSuggestionsDialog
+        open={inputsToConfirm !== null}
+        isPending={isSearchPending}
+        locations={locations}
+        error={searchError}
+        onConfirm={submitWithLocation}
+        onSkip={submitWithoutLocation}
+        onClose={closeLocationSuggestions}
+      />
     </form>
   );
 }

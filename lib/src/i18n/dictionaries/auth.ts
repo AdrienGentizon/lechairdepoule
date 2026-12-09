@@ -15,6 +15,8 @@ const en = {
   update: "Update",
   updating: "Updating…",
   my_profile: "My profile",
+  my_organizations: "My organizations",
+  my_settings: "My settings",
   unread_notifications: "unread notifications",
 };
 
@@ -35,6 +37,8 @@ const fr = {
   update: "Modifier",
   updating: "Modification en cours…",
   my_profile: "Mon profil",
+  my_organizations: "Mes organisations",
+  my_settings: "Mes paramètres",
   unread_notifications: "notifications non lues",
 } satisfies typeof en;
 

@@ -43,7 +43,7 @@ export function HintMessage({
   return (
     <div
       className={cn(
-        "font-courier text-pretty text-sm leading-loose",
+        "font-courier text-pretty text-sm leading-loose text-neutral-300",
         className,
       )}
       {...props}
@@ -62,13 +62,20 @@ export function HintOrErrorMessage({
   hint?: ReactNode;
   errors: string[];
 }) {
+  const hasErrors = errors.length > 0;
+  const hasHint = Boolean(hint);
+
   return (
     <>
-      <HintMessage id={`hints--${id}`} aria-live="polite">
+      <HintMessage id={`hints--${id}`} aria-live="polite" hidden={hasErrors}>
         {hint}
       </HintMessage>
-      <ErrorMessage id={`errors--${id}`} role="alert">
-        {errors.length > 0 ? errors.join(", ") : <>&nbsp;</>}
+      <ErrorMessage
+        id={`errors--${id}`}
+        role="alert"
+        hidden={!hasErrors && hasHint}
+      >
+        {hasErrors ? errors.join(", ") : <>&nbsp;</>}
       </ErrorMessage>
     </>
   );
