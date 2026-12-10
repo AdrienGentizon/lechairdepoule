@@ -30,6 +30,16 @@ const selectedCoordinatesStyle = new Style({
   }),
 });
 
+const TILE_URLS = {
+  toner: "https://tiles.stadiamaps.com/tiles/stamen_toner/{z}/{x}/{y}@2x.png",
+  tonerLite:
+    "https://tiles.stadiamaps.com/tiles/stamen_toner_lite/{z}/{x}/{y}@2x.png",
+  tonerDark:
+    "https://tiles.stadiamaps.com/tiles/stamen_toner_dark/{z}/{x}/{y}@2x.png",
+  tonerBlacklite:
+    "https://tiles.stadiamaps.com/tiles/stamen_toner_blacklite/{z}/{x}/{y}@2x.png",
+};
+
 const FIT_PADDING = [48, 48, 48, 48];
 const FIT_MAX_ZOOM = 15;
 
@@ -83,7 +93,15 @@ export default function Map({
       layers: [
         new TileLayer({
           source: new XYZ({
-            url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+            url: TILE_URLS.tonerDark,
+            tilePixelRatio: 2,
+            maxZoom: 20,
+            attributions: [
+              '&copy; <a href="https://stadiamaps.com/" target="_blank">Stadia Maps</a>',
+              '&copy; <a href="https://stamen.com/" target="_blank">Stamen Design</a>',
+              '&copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a>',
+              '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>',
+            ],
           }),
         }),
         new VectorLayer({
