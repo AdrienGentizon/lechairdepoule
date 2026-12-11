@@ -9,6 +9,7 @@ export default async function selectSimpleOrganizations() {
   return await sql<SimpleOrganization[]>`
     SELECT
       id::text,
+      slug,
       name,
       ST_AsGeoJSON(coordinates)::json -> 'coordinates' AS coordinates
     FROM organizations

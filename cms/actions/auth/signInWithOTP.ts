@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import z from "zod";
 
+import { isSlug } from "@cdp/lib/slugify";
 import Trace from "@cdp/lib/trace";
 import { AuthErrorKeys, Result } from "@cdp/lib/types";
 
@@ -41,6 +42,20 @@ async function upsertBetterAuthUser(inputs: {
 }
 
 const allowedReturnTo = ["/organizations?dialog=create"];
+
+const organizationPathPrefix = "/organizations/";
+
+const toSafeReturnTo = (returnTo?: string) => {
+  if (!returnTo) return "/";
+  if (allowedReturnTo.includes(returnTo)) return returnTo;
+  if (
+    returnTo.startsWith(organizationPathPrefix) &&
+    isSlug(returnTo.slice(organizationPathPrefix.length))
+  ) {
+    return returnTo;
+  }
+  return "/";
+};
 
 export default async function signInWithOTP(
   inputs: { email: string; otp: string },
@@ -117,5 +132,5 @@ export default async function signInWithOTP(
     return { success: false, error: `server_error` };
   }
 
-  redirect(allowedReturnTo.find((path) => path === options?.returnTo) ?? "/");
+  redirect(toSafeReturnTo(options?.returnTo));
 }

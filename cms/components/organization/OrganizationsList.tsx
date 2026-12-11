@@ -5,9 +5,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { useQueryState } from "nuqs";
 
+import { getReferenceDates } from "@cdp/lib/date";
 import { SimpleOrganization } from "@cdp/lib/types";
 import { FormField, Input, Label } from "@cdp/ui/Form";
 import cn from "@cdp/ui/cn";
+
+import OrganizationUpcomingEvents from "@/components/organization/OrganizationUpcomingEvents";
 
 const foldAccents = (value: string) =>
   value.normalize("NFD").replace(/\p{Diacritic}/gu, "");
@@ -17,6 +20,15 @@ const toSearchable = (value: string) => foldAccents(value).trim().toLowerCase();
 const toGroupLetter = (name: string) => {
   const firstCharacter = foldAccents(name).trim().charAt(0).toUpperCase();
   return /[A-Z]/.test(firstCharacter) ? firstCharacter : "#";
+};
+
+const toDateParam = (date: Date) => date.toISOString().slice(0, 10);
+
+const getUpcomingPeriod = () => {
+  const { today } = getReferenceDates();
+  const inTwoDays = new Date(today);
+  inTwoDays.setUTCDate(today.getUTCDate() + 2);
+  return { from: toDateParam(today), to: toDateParam(inTwoDays) };
 };
 
 export default function OrganizationsList({
@@ -33,6 +45,8 @@ export default function OrganizationsList({
   const [query, setQuery] = useState("");
   const [selectedOrganizationId, setSelectedOrganizationId] =
     useQueryState("organization");
+
+  const upcomingPeriod = getUpcomingPeriod();
 
   const matchingOrganizations = organizations
     .filter(({ name }) => toSearchable(name).includes(toSearchable(query)))
@@ -68,7 +82,7 @@ export default function OrganizationsList({
             <ul role="list" className="flex flex-col">
               {matchingOrganizations
                 .filter(({ name }) => toGroupLetter(name) === groupLetter)
-                .map(({ id, name }) => {
+                .map(({ id, slug, name }) => {
                   const isSelected = id === selectedOrganizationId;
                   return (
                     <li
@@ -88,6 +102,14 @@ export default function OrganizationsList({
                       >
                         {name}
                       </button>
+                      {isSelected && (
+                        <OrganizationUpcomingEvents
+                          organizationId={id}
+                          organizationSlug={slug}
+                          from={upcomingPeriod.from}
+                          to={upcomingPeriod.to}
+                        />
+                      )}
                     </li>
                   );
                 })}

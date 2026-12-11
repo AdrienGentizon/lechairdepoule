@@ -90,6 +90,7 @@ export type SimpleEvent = Pick<
 
 export type SimpleOrganization = {
   id: string;
+  slug: string;
   name: string;
   coordinates: [number, number];
 };
