@@ -8,8 +8,8 @@ import { ErrorMessage } from "@cdp/ui/Form";
 import Loader from "@cdp/ui/Loader";
 
 import useT from "@/components/i18n/useT";
-import AudioTrack from "@/components/organization/AudioTrack";
-import CreateOrganizationTrackTrigger from "@/components/organization/CreateOrganizationTrackTrigger";
+import AudioTrack from "@/components/organization/audio/AudioTrack";
+import CreateOrganizationTrackTrigger from "@/components/organization/audio/CreateOrganizationTrackTrigger";
 import useDeleteOrganizationTrack from "@/components/organization/useDeleteOrganizationTrack";
 import useOrganization from "@/components/organization/useOrganization";
 import useOrganizationTracks from "@/components/organization/useOrganizationTracks";

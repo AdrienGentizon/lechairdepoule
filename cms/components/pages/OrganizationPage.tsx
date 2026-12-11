@@ -18,9 +18,9 @@ import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
 import EditableOrganizationBiography from "@/components/organization/EditableOrganizationBiography";
-import EditableOrganizationPlaylist from "@/components/organization/EditableOrganizationPlaylist";
 import EditableOrganizationSocialLinks from "@/components/organization/EditableOrganizationSocialLinks";
 import EditableOrganizationVisual from "@/components/organization/EditableOrganizationVisual";
+import EditableOrganizationPlaylist from "@/components/organization/audio/EditableOrganizationPlaylist";
 import { Organization } from "@/lib/types";
 
 function Agenda({

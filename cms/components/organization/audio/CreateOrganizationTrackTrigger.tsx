@@ -5,7 +5,7 @@ import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Dialog from "@cdp/ui/Dialog";
 
 import useT from "@/components/i18n/useT";
-import OrganizationTrackForm from "@/components/organization/OrganizationTrackForm";
+import OrganizationTrackForm from "@/components/organization/audio/OrganizationTrackForm";
 import useCreateOrganizationTrack from "@/components/organization/useCreateOrganizationTrack";
 
 export default function CreateOrganizationTrackTrigger({
