@@ -9,7 +9,7 @@ export default async function Home() {
   return (
     <HomePage
       simpleOrganizations={simpleOrganizations}
-      variant={user && "public"}
+      variant={user ? undefined : "public"}
     />
   );
 }
