@@ -6,7 +6,7 @@ import Dialog from "@cdp/ui/Dialog";
 
 import useT from "@/components/i18n/useT";
 import OrganizationTrackForm from "@/components/organization/audio/OrganizationTrackForm";
-import useCreateOrganizationTrack from "@/components/organization/useCreateOrganizationTrack";
+import useCreateOrganizationTrack from "@/components/organization/hooks/useCreateOrganizationTrack";
 
 export default function CreateOrganizationTrackTrigger({
   organizationId,

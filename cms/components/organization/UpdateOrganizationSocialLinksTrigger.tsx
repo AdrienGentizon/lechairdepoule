@@ -5,7 +5,7 @@ import Dialog from "@cdp/ui/Dialog";
 
 import useT from "@/components/i18n/useT";
 import OrganizationSocialLinksForm from "@/components/organization/OrganizationSocialLinksForm";
-import useUpdateOrganizationSocialLinks from "@/components/organization/useUpdateOrganizationSocialLinks";
+import useUpdateOrganizationSocialLinks from "@/components/organization/hooks/useUpdateOrganizationSocialLinks";
 
 export default function UpdateOrganizationSocialLinksTrigger({
   organizationId,

@@ -11,8 +11,8 @@ import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
 import UpdateOrganizationForm from "@/components/organization/UpdateOrganizationForm";
-import useDeleteOrganization from "@/components/organization/useDeleteOrganization";
-import useUpdateOrganization from "@/components/organization/useUpdateOrganization";
+import useDeleteOrganization from "@/components/organization/hooks/useDeleteOrganization";
+import useUpdateOrganization from "@/components/organization/hooks/useUpdateOrganization";
 
 export default function UpdateOrganizationPage({
   organizationSlug,

@@ -15,5 +15,5 @@ export default async function signOut() {
     console.error(`[auth/signOut]`, error);
   }
 
-  redirect(`/log-in`);
+  redirect(`/`);
 }

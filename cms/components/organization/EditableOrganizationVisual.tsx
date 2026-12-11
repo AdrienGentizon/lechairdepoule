@@ -8,7 +8,7 @@ import Loader from "@cdp/ui/Loader";
 
 import useT from "@/components/i18n/useT";
 import UpdateOrganizationVisualTrigger from "@/components/organization/UpdateOrganizationVisualTrigger";
-import useOrganization from "@/components/organization/useOrganization";
+import useOrganization from "@/components/organization/hooks/useOrganization";
 
 export default function EditableOrganizationVisual({
   organizationId,

@@ -7,7 +7,7 @@ import MarkdownRenderer from "@cdp/ui/MarkdownRenderer";
 
 import useT from "@/components/i18n/useT";
 import UpdateOrganizationBiographyTrigger from "@/components/organization/UpdateOrganizationBiographyTrigger";
-import useOrganization from "@/components/organization/useOrganization";
+import useOrganization from "@/components/organization/hooks/useOrganization";
 
 function Biography({ organizationId }: { organizationId: string }) {
   const dictionary = useT(dictionaries);

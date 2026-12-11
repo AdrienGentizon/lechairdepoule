@@ -40,10 +40,14 @@ async function upsertBetterAuthUser(inputs: {
   }
 }
 
-export default async function signInWithOTP(inputs: {
-  email: string;
-  otp: string;
-}): Promise<Result<null>> {
+const allowedReturnTo = ["/organizations?dialog=create"];
+
+export default async function signInWithOTP(
+  inputs: { email: string; otp: string },
+  options?: {
+    returnTo?: string;
+  },
+): Promise<Result<null>> {
   const trace = new Trace(`signInWithOTP`);
   try {
     const parsedInputs = z
@@ -113,5 +117,5 @@ export default async function signInWithOTP(inputs: {
     return { success: false, error: `server_error` };
   }
 
-  redirect("/");
+  redirect(allowedReturnTo.find((path) => path === options?.returnTo) ?? "/");
 }

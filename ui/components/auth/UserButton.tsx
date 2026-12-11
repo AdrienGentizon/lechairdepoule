@@ -43,7 +43,7 @@ function LogInLink({
     >
       <UserCircleIcon
         aria-hidden
-        className="bg-background size-8 rounded-full text-purple-300"
+        className="bg-background size-8 rounded-full hover:text-purple-300"
       />
       <span className="sr-only">{dictionary.sign_in}</span>
     </Link>

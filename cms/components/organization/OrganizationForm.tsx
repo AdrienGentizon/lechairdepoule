@@ -21,7 +21,7 @@ import cn from "@cdp/ui/cn";
 import useT from "@/components/i18n/useT";
 import LocationSuggestionsDialog from "@/components/organization/LocationSuggestionsDialog";
 import SelectCountry from "@/components/organization/SelectCountry";
-import useSearchLocations from "@/components/organization/useSearchLocations";
+import useSearchLocations from "@/components/organization/hooks/useSearchLocations";
 import { Organization } from "@/lib/types";
 import { OrganizationInput, OrganizationInputSchema } from "@/lib/validation";
 import { frErrorMap } from "@/lib/validation";

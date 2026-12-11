@@ -5,7 +5,7 @@ import Dialog from "@cdp/ui/Dialog";
 
 import useT from "@/components/i18n/useT";
 import OrganizationVisualForm from "@/components/organization/OrganizationVisualForm";
-import useUpdateOrganizationVisual from "@/components/organization/useUpdateOrganizationVisual";
+import useUpdateOrganizationVisual from "@/components/organization/hooks/useUpdateOrganizationVisual";
 
 export default function UpdateOrganizationVisualTrigger({
   organizationId,

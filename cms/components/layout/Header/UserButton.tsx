@@ -11,9 +11,11 @@ import dictionaries from "@cdp/lib/i18n/dictionaries/auth";
 import { Locale } from "@cdp/lib/types";
 import { buttonClassName } from "@cdp/ui/Button";
 import Popover from "@cdp/ui/Popover";
+import SignOutButton from "@cdp/ui/auth/SignOutButton";
 import SharedUserButton from "@cdp/ui/auth/UserButton";
 import cn from "@cdp/ui/cn";
 
+import signOut from "@/actions/auth/signOut";
 import useMe from "@/components/auth/useMe";
 import OrganizationIcon from "@/components/organization/OrganizationIcon";
 
@@ -117,6 +119,11 @@ export default function UserButton({
                 </li>
               </ul>
             </nav>
+            <SignOutButton
+              className="w-full"
+              locale={locale}
+              signOut={signOut}
+            />
           </Popover.Content>
         </Popover>
       )}

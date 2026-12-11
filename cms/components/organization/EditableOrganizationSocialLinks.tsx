@@ -9,7 +9,7 @@ import SocialPlatformIcon, {
   socialPlatformLabels,
 } from "@/components/organization/SocialPlatformIcon";
 import UpdateOrganizationSocialLinksTrigger from "@/components/organization/UpdateOrganizationSocialLinksTrigger";
-import useOrganization from "@/components/organization/useOrganization";
+import useOrganization from "@/components/organization/hooks/useOrganization";
 
 export default function EditableOrganizationSocialLinks({
   organizationId,

@@ -5,7 +5,12 @@ import sendOTPToEmail from "@/actions/auth/sendOTPToEmail";
 import signInWithOTP from "@/actions/auth/signInWithOTP";
 import { getLocale, t } from "@/lib/i18n";
 
-export default async function LoginPage() {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ returnTo?: string }>;
+}) {
+  const { returnTo } = await searchParams;
   const locale = await getLocale();
   const dictionary = await t(dictionaries);
 
@@ -20,7 +25,10 @@ export default async function LoginPage() {
       <SignInForm
         locale={locale}
         sendOTPToEmail={sendOTPToEmail}
-        signInWithOTP={signInWithOTP}
+        signInWithOTP={async (inputs) => {
+          "use server";
+          return signInWithOTP(inputs, { returnTo });
+        }}
         className="h-full w-full max-w-sm justify-center"
       />
     </main>

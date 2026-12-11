@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import Link from "next/link";
 import { useQueryState } from "nuqs";
 
 import { SimpleOrganization } from "@cdp/lib/types";
@@ -22,10 +23,12 @@ export default function OrganizationsList({
   organizations,
   searchLabel,
   emptyMessage,
+  createLabel,
 }: {
   organizations: SimpleOrganization[];
   searchLabel: string;
   emptyMessage: string;
+  createLabel: string;
 }) {
   const [query, setQuery] = useState("");
   const [selectedOrganizationId, setSelectedOrganizationId] =
@@ -41,15 +44,20 @@ export default function OrganizationsList({
 
   return (
     <div className="flex min-h-0 flex-col gap-4">
-      <FormField>
-        <Label htmlFor="organizations-search">{searchLabel}</Label>
-        <Input
-          id="organizations-search"
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-      </FormField>
+      <div className="flex flex-col gap-1">
+        <FormField>
+          <Label htmlFor="organizations-search">{searchLabel}</Label>
+          <Input
+            id="organizations-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </FormField>
+        <Link href="/organizations?dialog=create" className="ml-auto text-xs">
+          {createLabel}
+        </Link>
+      </div>
       {matchingOrganizations.length === 0 && <p>{emptyMessage}</p>}
       <div className="flex flex-col gap-10 overflow-y-auto">
         {groupLetters.map((groupLetter) => (
@@ -70,7 +78,7 @@ export default function OrganizationsList({
                       <button
                         type="button"
                         className={cn(
-                          "w-full cursor-pointer py-2 pr-4 text-left font-light uppercase",
+                          "w-full cursor-pointer py-2 pr-4 text-left font-light uppercase transition-colors duration-100 hover:text-purple-400",
                           isSelected && "bg-foreground text-background px-2",
                         )}
                         aria-pressed={isSelected}

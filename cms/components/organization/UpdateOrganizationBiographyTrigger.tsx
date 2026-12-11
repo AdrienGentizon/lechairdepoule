@@ -5,7 +5,7 @@ import Dialog from "@cdp/ui/Dialog";
 
 import useT from "@/components/i18n/useT";
 import OrganizationBiographyForm from "@/components/organization/OrganizationBiographyForm";
-import useUpdateOrganizationBiography from "@/components/organization/useUpdateOrganizationBiography";
+import useUpdateOrganizationBiography from "@/components/organization/hooks/useUpdateOrganizationBiography";
 
 export default function UpdateOrganizationBiographyTrigger({
   organizationId,

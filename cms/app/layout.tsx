@@ -13,6 +13,7 @@ import LocaleProvider from "@/components/i18n/LocaleProvider";
 import Header from "@/components/layout/Header/Header";
 import Main from "@/components/layout/Main";
 import UserReportButton from "@/components/userReport/UserReportButton";
+import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
 import { getLocale, t } from "@/lib/i18n";
 
 import "./globals.css";
@@ -37,6 +38,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
   const dictionary = await t(dictionaries);
+  const user = await getAuthenticatedUser();
 
   return (
     <html lang={locale}>
@@ -46,7 +48,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <div className="relative isolate grid h-dvh grid-cols-1 grid-rows-[auto_1fr] justify-items-center portrait:w-dvw">
           <NuqsAdapter>
             <LocaleProvider locale={locale}>
-              <ReactQueryProvider>
+              <ReactQueryProvider key={user?.id ?? "anonymous"}>
                 <a
                   href={`#${Main.ID}`}
                   className="bg-foreground text-background sr-only absolute left-2 top-2 focus:not-sr-only focus:absolute focus:px-2"

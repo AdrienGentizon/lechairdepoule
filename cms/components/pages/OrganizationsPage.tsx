@@ -10,6 +10,7 @@ import { useState } from "react";
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { parseAsStringLiteral, useQueryState } from "nuqs";
 
 import { LOCALE } from "@cdp/lib/date";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
@@ -23,14 +24,19 @@ import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
 import OrganizationForm from "@/components/organization/OrganizationForm";
 import OrganizationIcon from "@/components/organization/OrganizationIcon";
-import useCreateOrganization from "@/components/organization/useCreateOrganization";
+import useCreateOrganization from "@/components/organization/hooks/useCreateOrganization";
 
 export default function OrganizationsPage() {
   const dictionary = useT(dictionaries);
   const { me, isLoading } = useMe();
-  const { createOrganization, isPending } = useCreateOrganization();
 
-  const [open, setOpen] = useState(false);
+  const [dialogStateFromParams] = useQueryState(
+    "dialog",
+    parseAsStringLiteral(["create"]),
+  );
+  const [open, setOpen] = useState(dialogStateFromParams === "create");
+
+  const { createOrganization, isPending } = useCreateOrganization();
 
   if (isLoading)
     return (

@@ -10,8 +10,10 @@ const PARIS: [number, number] = [2.3522, 48.8566];
 
 export default async function HomePage({
   simpleOrganizations,
+  variant,
 }: {
   simpleOrganizations: SimpleOrganization[];
+  variant?: "public";
 }) {
   const dictionary = await t(dictionaries);
 
@@ -35,6 +37,11 @@ export default async function HomePage({
           organizations={simpleOrganizations}
           searchLabel={dictionary.home_organizations_search}
           emptyMessage={dictionary.empty_array_message}
+          createLabel={
+            variant === "public"
+              ? dictionary.home_organization_create_log_in
+              : dictionary.home_organization_create
+          }
         />
       </section>
     </Main>

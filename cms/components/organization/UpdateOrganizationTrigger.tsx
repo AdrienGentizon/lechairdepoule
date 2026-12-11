@@ -15,8 +15,8 @@ import Dialog from "@cdp/ui/Dialog";
 
 import useT from "@/components/i18n/useT";
 import UpdateOrganizationForm from "@/components/organization/UpdateOrganizationForm";
-import useDeleteOrganization from "@/components/organization/useDeleteOrganization";
-import useUpdateOrganization from "@/components/organization/useUpdateOrganization";
+import useDeleteOrganization from "@/components/organization/hooks/useDeleteOrganization";
+import useUpdateOrganization from "@/components/organization/hooks/useUpdateOrganization";
 import { Organization } from "@/lib/types";
 
 export default function UpdateOrganizationTrigger({

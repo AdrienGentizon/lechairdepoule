@@ -10,9 +10,9 @@ import Loader from "@cdp/ui/Loader";
 import useT from "@/components/i18n/useT";
 import AudioTrack from "@/components/organization/audio/AudioTrack";
 import CreateOrganizationTrackTrigger from "@/components/organization/audio/CreateOrganizationTrackTrigger";
-import useDeleteOrganizationTrack from "@/components/organization/useDeleteOrganizationTrack";
-import useOrganization from "@/components/organization/useOrganization";
-import useOrganizationTracks from "@/components/organization/useOrganizationTracks";
+import useDeleteOrganizationTrack from "@/components/organization/hooks/useDeleteOrganizationTrack";
+import useOrganization from "@/components/organization/hooks/useOrganization";
+import useOrganizationTracks from "@/components/organization/hooks/useOrganizationTracks";
 
 export default function EditableOrganizationPlaylist({
   organizationId,
