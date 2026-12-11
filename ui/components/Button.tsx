@@ -21,7 +21,37 @@ export const buttonClassName = cva(
       size: {
         icon: "size-8 rounded-full p-0 text-base",
       },
+      fx: {
+        "8bit":
+          "active:shadow-none disabled:shadow-none aria-disabled:shadow-none",
+      },
     },
+    compoundVariants: [
+      {
+        variant: "primary",
+        fx: "8bit",
+        className:
+          "shadow-[2px_2px_0_0_var(--color-neutral-400)] hover:shadow-[2.5px_2.5px_0_0_var(--color-purple-300)]",
+      },
+      {
+        variant: "secondary",
+        fx: "8bit",
+        className:
+          "border-neutral-500 shadow-[2px_2px_0_0_var(--color-neutral-600)] hover:shadow-[2.5px_2.5px_0_0_var(--color-purple-400)]",
+      },
+      {
+        variant: "danger",
+        fx: "8bit",
+        className:
+          "border-red-700 shadow-[2px_2px_0_0_var(--color-red-700)] hover:shadow-[2.5px_2.5px_0_0_var(--color-red-700)]",
+      },
+      {
+        variant: "muted",
+        fx: "8bit",
+        className:
+          "border-neutral-400 shadow-[2px_2px_0_0_var(--color-neutral-400)]",
+      },
+    ],
     defaultVariants: {
       variant: "primary",
     },
@@ -32,12 +62,13 @@ export default function Button({
   className,
   variant,
   size,
+  fx,
   children,
   ...props
 }: ComponentProps<"button"> & VariantProps<typeof buttonClassName>) {
   return (
     <button
-      className={cn(buttonClassName({ variant, size }), className)}
+      className={cn(buttonClassName({ variant, size, fx }), className)}
       {...props}
     >
       {children}
