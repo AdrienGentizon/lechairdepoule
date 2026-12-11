@@ -2,19 +2,20 @@
 
 import { useState } from "react";
 
-import { parseAsString, useQueryState } from "nuqs";
+import { useQueryState } from "nuqs";
 
+import { SimpleOrganization } from "@cdp/lib/types";
 import Popover from "@cdp/ui/Popover";
 
 import Map from "@/components/Map/Map";
 
-export default function EventsMap({
+export default function OrganizationsMap({
   organizations,
   center,
   zoom,
   className,
 }: {
-  organizations: { id: string; name: string; coordinates: [number, number] }[];
+  organizations: SimpleOrganization[];
   center?: [number, number];
   zoom?: number;
   className?: string;
@@ -25,10 +26,8 @@ export default function EventsMap({
     y: number;
   } | null>(null);
 
-  const [selectedOrganizationId, setSelectedOrganizationId] = useQueryState(
-    "organization",
-    parseAsString.withOptions({ shallow: false }),
-  );
+  const [selectedOrganizationId, setSelectedOrganizationId] =
+    useQueryState("organization");
 
   const hoveredOrganization = organizations.find(
     ({ id }) => id === hovered?.id,

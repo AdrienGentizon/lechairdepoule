@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
 import CustomError from "@cdp/lib/CustomError";
@@ -71,6 +72,8 @@ export async function PATCH(
       );
     }
 
+    revalidateTag("simpleOrganizations", { expire: 0 });
+
     trace.push({ updatedOrganizationId: result.data.id });
     trace.log();
     return NextResponse.json<Organization>(result.data, {
@@ -100,6 +103,8 @@ export async function DELETE(
       trace.push({ organizationId });
       throw new CustomError("not_found", {}, 404);
     }
+
+    revalidateTag("simpleOrganizations", { expire: 0 });
 
     trace.push({ deletedOrganization });
     trace.log();

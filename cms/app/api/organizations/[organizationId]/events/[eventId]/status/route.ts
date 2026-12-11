@@ -39,7 +39,7 @@ export async function PATCH(
       throw new CustomError("not_found", {}, 404);
     }
 
-    revalidateTag("cachedEvents", { expire: 0 });
+    revalidateTag("eventsByPeriod", { expire: 0 });
     const revalidation = await revalidateWww();
     if (!revalidation.success) trace.pushError("www revalidation failed");
 

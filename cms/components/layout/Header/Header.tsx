@@ -1,7 +1,10 @@
+import { Suspense } from "react";
+
 import Image from "next/image";
 import Link from "next/link";
 
 import UserButton from "@/components/layout/Header/UserButton";
+import AppSearch, { SearchTrigger } from "@/components/search/AppSearch";
 import { getLocale } from "@/lib/i18n";
 import AgendaPNG from "@/public/agenda.png";
 
@@ -22,7 +25,12 @@ export default async function Header() {
       <nav>
         <ul></ul>
       </nav>
-      <UserButton locale={locale} className="absolute right-4 top-4" />
+      <div className="absolute right-4 top-4 flex items-center gap-2">
+        <Suspense fallback={<SearchTrigger />}>
+          <AppSearch />
+        </Suspense>
+        <UserButton locale={locale} />
+      </div>
     </header>
   );
 }

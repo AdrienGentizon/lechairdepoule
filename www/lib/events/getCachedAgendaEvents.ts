@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 
+import { TWELVE_HOURS_IN_SECONDS } from "@cdp/lib/date";
 import Trace from "@cdp/lib/trace";
 
 import { CDP_ORGANIZATION_ID, PP_ORGANIZATION_ID } from "../const";
@@ -36,7 +37,7 @@ const getCachedAgendaEvents = unstable_cache(
   ["cachedAgendaEvents"],
   {
     tags: ["cachedEvents"] satisfies CacheKey[],
-    revalidate: 43200,
+    revalidate: TWELVE_HOURS_IN_SECONDS,
   },
 );
 

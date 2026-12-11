@@ -68,6 +68,32 @@ export type Event = {
   deletedAt: string | null;
 };
 
+export type SimpleEvent = Pick<
+  Event,
+  | "id"
+  | "title"
+  | "type"
+  | "venue"
+  | "shortDescription"
+  | "startDate"
+  | "startTime"
+  | "endDate"
+  | "endTime"
+  | "timezone"
+> & {
+  organization: {
+    id: string;
+    name: string;
+    coordinates: [number, number] | null;
+  };
+};
+
+export type SimpleOrganization = {
+  id: string;
+  name: string;
+  coordinates: [number, number];
+};
+
 export type Location = {
   name: string;
   address: string;

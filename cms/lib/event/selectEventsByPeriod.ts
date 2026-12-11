@@ -1,3 +1,8 @@
+import { unstable_cache } from "next/cache";
+
+import { TWELVE_HOURS_IN_SECONDS } from "@cdp/lib/date";
+import { SimpleEvent } from "@cdp/lib/types";
+
 import sql from "@/lib/db";
 
 export default async function selectEventsByPeriod({
@@ -7,23 +12,24 @@ export default async function selectEventsByPeriod({
   from: string;
   to: string;
 }) {
-  return sql<
-    {
-      id: string;
-      type: "EVENT" | "RELEASE";
-      title: string;
-      shortDescription: string | null;
-      startDate: string;
-      startTime: string | null;
-      endDate: string | null;
-      endTime: string | null;
-      timezone: string;
-      venue: string | null;
-      organizationId: string;
-      organizationName: string;
-      coordinates: [number, number] | null;
-    }[]
-  >`
+  return (
+    await sql<
+      {
+        id: string;
+        type: "EVENT" | "RELEASE";
+        title: string;
+        shortDescription: string | null;
+        startDate: string;
+        startTime: string | null;
+        endDate: string | null;
+        endTime: string | null;
+        timezone: string;
+        venue: string | null;
+        organizationId: string;
+        organizationName: string;
+        coordinates: [number, number] | null;
+      }[]
+    >`
     SELECT
       e.id::text,
       e.type,
@@ -44,5 +50,22 @@ export default async function selectEventsByPeriod({
       AND o.deleted_at IS NULL
       AND e.start_date <= ${to}::date
       AND COALESCE(e.end_date, e.start_date) >= ${from}::date
-    ORDER BY e.start_date ASC, e.start_time ASC NULLS FIRST, e.title ASC;`;
+    ORDER BY e.start_date ASC, e.start_time ASC NULLS FIRST, e.title ASC;`
+  ).map((row) => {
+    const { organizationId, organizationName, coordinates, ...rest } = row;
+    return {
+      ...rest,
+      organization: {
+        id: organizationId,
+        name: organizationName,
+        coordinates,
+      },
+    };
+  });
 }
+
+export const getCachedEventsByPeriod = unstable_cache(
+  selectEventsByPeriod,
+  ["eventsByPeriod"],
+  { tags: ["eventsByPeriod"], revalidate: TWELVE_HOURS_IN_SECONDS },
+) satisfies (args: { from: string; to: string }) => Promise<SimpleEvent[]>;

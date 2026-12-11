@@ -1,8 +1,11 @@
 const en = {
   root_skip_content: "Skip to content",
+  app_search_trigger: "Search the whole app",
+  app_search_label: "Search",
+  app_search_placeholder: "Looking for something?",
   home_h1: "Home",
-  home_events_heading: "This week",
-  home_events_show_all: "All organizations",
+  home_organizations_heading: "Organizations",
+  home_organizations_search: "Find an organization",
   log_in_h1: "Log in",
   profile_h1: "My profile",
   profile_cgu_heading: "Terms of use",
@@ -91,9 +94,12 @@ const en = {
 
 const fr = {
   root_skip_content: "Aller au contenu",
+  app_search_trigger: "Recherche dans toute l'app",
+  app_search_label: "Rechercher",
+  app_search_placeholder: "Quelque chose à chercher ?",
   home_h1: "Accueil",
-  home_events_heading: "Cette semaine",
-  home_events_show_all: "Toutes les orgas",
+  home_organizations_heading: "Les orgas",
+  home_organizations_search: "Trouver une orga",
   log_in_h1: "Connexion",
   profile_h1: "Mon profil",
   profile_cgu_heading: "Conditions générales d'utilisation",

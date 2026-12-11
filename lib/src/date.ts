@@ -1,5 +1,7 @@
 export const LOCALE = "fr-FR";
 
+export const TWELVE_HOURS_IN_SECONDS = 12 * 60 * 60;
+
 export function getCurrentMonth(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), 1);
 }

@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
 import CustomError from "@cdp/lib/CustomError";
@@ -34,6 +35,8 @@ export async function POST(req: NextRequest) {
       slug,
     });
     if (!insertedOrganization) throw new CustomError("unknown_error");
+
+    revalidateTag("simpleOrganizations", { expire: 0 });
 
     trace.push({ insertedOrganizationId: insertedOrganization.id });
     trace.log();

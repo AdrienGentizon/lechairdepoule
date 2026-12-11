@@ -123,7 +123,7 @@ export function InputField({
   const errors = errorsFromProps.filter((error) => error !== undefined);
 
   return (
-    <div className="flex flex-col">
+    <FormField>
       <Label htmlFor={id} hidden={props.type === "hidden"}>
         {label}
         {props.required && <span aria-hidden>*</span>}
@@ -146,7 +146,7 @@ export function InputField({
       {props.type !== "hidden" && (
         <HintOrErrorMessage id={id} hint={hint} errors={errors} />
       )}
-    </div>
+    </FormField>
   );
 }
 

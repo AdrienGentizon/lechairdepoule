@@ -1,7 +1,5 @@
 import { Analytics } from "@vercel/analytics/next";
 
-import { Suspense } from "react";
-
 import type { Metadata } from "next";
 import { Courier_Prime, Manrope } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
@@ -46,24 +44,22 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         className={`${body.variable} ${courier.variable} dark overflow-x-hidden antialiased`}
       >
         <div className="relative isolate grid h-dvh grid-cols-1 grid-rows-[auto_1fr] justify-items-center portrait:w-dvw">
-          <Suspense>
-            <NuqsAdapter>
-              <LocaleProvider locale={locale}>
-                <ReactQueryProvider>
-                  <a
-                    href={`#${Main.ID}`}
-                    className="bg-foreground text-background sr-only absolute left-2 top-2 focus:not-sr-only focus:absolute focus:px-2"
-                  >
-                    {dictionary.root_skip_content}
-                  </a>
-                  <Header />
-                  {children}
-                  <FloatingButtons secondary={<UserReportButton />} />
-                  <AcceptTosDialog />
-                </ReactQueryProvider>
-              </LocaleProvider>
-            </NuqsAdapter>
-          </Suspense>
+          <NuqsAdapter>
+            <LocaleProvider locale={locale}>
+              <ReactQueryProvider>
+                <a
+                  href={`#${Main.ID}`}
+                  className="bg-foreground text-background sr-only absolute left-2 top-2 focus:not-sr-only focus:absolute focus:px-2"
+                >
+                  {dictionary.root_skip_content}
+                </a>
+                <Header />
+                {children}
+                <FloatingButtons secondary={<UserReportButton />} />
+                <AcceptTosDialog />
+              </ReactQueryProvider>
+            </LocaleProvider>
+          </NuqsAdapter>
         </div>
       </body>
       <Analytics />
