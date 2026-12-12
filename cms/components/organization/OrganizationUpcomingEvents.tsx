@@ -26,8 +26,8 @@ export default function OrganizationUpcomingEvents({
   });
 
   return (
-    <div className="flex flex-col gap-2 py-2">
-      {isLoading && <Loader position="relative" />}
+    <div className="relative flex flex-col gap-2 py-2">
+      {isLoading && <Loader />}
       {error && <p role="alert">{error.message}</p>}
       {!isLoading && !error && events.length === 0 && (
         <p className="font-courier py-1 text-center text-sm text-neutral-300">
