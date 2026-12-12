@@ -14,6 +14,7 @@
     "@cdp/ui": "workspace:*",
     "@phosphor-icons/react": "catalog:",
     "@tanstack/react-query": "catalog:",
+    "@vercel/analytics": "catalog:",
     "better-auth": "catalog:",
     "kysely": "catalog:",
     "kysely-postgres-js": "catalog:",

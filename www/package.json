@@ -16,7 +16,7 @@
     "@contentful/rich-text-types": "^17.2.7",
     "@phosphor-icons/react": "catalog:",
     "@tanstack/react-query": "catalog:",
-    "@vercel/analytics": "^1.6.1",
+    "@vercel/analytics": "catalog:",
     "@webscopeio/react-textarea-autocomplete": "^4.9.2",
     "better-auth": "catalog:",
     "class-variance-authority": "catalog:",

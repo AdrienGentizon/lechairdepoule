@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+
 import { Suspense } from "react";
 
 import type { Metadata } from "next";
@@ -64,6 +66,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </Suspense>
         </div>
       </body>
+      <Analytics />
     </html>
   );
 }
