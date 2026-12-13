@@ -1,4 +1,8 @@
-import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
+import {
+  PencilSimpleIcon,
+  PencilSimpleSlashIcon,
+  PlusIcon,
+} from "@phosphor-icons/react";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Button from "@cdp/ui/Button";
@@ -20,7 +24,7 @@ function Biography({ organizationId }: { organizationId: string }) {
 
   if (!body)
     return (
-      <div className="h-full">
+      <div className="flex h-full flex-col justify-center">
         {organization.isOwner && (
           <UpdateOrganizationBiographyTrigger
             organizationId={organization.id}
@@ -40,7 +44,8 @@ function Biography({ organizationId }: { organizationId: string }) {
             </span>
           </UpdateOrganizationBiographyTrigger>
         )}
-        <p className="font-courier text-sm font-light text-neutral-300">
+        <p className="font-courier flex flex-col items-center text-sm text-neutral-300">
+          <PencilSimpleSlashIcon size={16} aria-hidden />
           Pas de description
         </p>
       </div>

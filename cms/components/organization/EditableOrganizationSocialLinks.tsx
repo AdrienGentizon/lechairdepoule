@@ -29,12 +29,7 @@ export default function EditableOrganizationSocialLinks({
 
   return (
     <div
-      className={cn(
-        "relative flex items-center gap-3 px-3 py-2",
-        organization.isOwner &&
-          "rounded border border-neutral-700 bg-neutral-900 p-2",
-        className,
-      )}
+      className={cn("relative flex items-center gap-3 px-3 py-2", className)}
     >
       {links.length > 0 && (
         <ul
@@ -64,7 +59,9 @@ export default function EditableOrganizationSocialLinks({
         <UpdateOrganizationSocialLinksTrigger
           organizationId={organization.id}
           defaultLinks={links}
-          render={<Button variant="text" className="gap-2" />}
+          render={
+            <Button variant="text" className="gap-1 hover:text-purple-300" />
+          }
         >
           {links.length === 0 ? (
             <>

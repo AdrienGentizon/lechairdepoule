@@ -1,4 +1,5 @@
 import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
+import { ImageBrokenIcon } from "@phosphor-icons/react/dist/ssr";
 
 import Image from "next/image";
 
@@ -25,7 +26,7 @@ export default function EditableOrganizationVisual({
 
   if (!image)
     return (
-      <div className="h-full">
+      <div className="flex h-full flex-col justify-center">
         {organization.isOwner && (
           <UpdateOrganizationVisualTrigger
             organizationId={organization.id}
@@ -45,8 +46,9 @@ export default function EditableOrganizationVisual({
             </span>
           </UpdateOrganizationVisualTrigger>
         )}
-        <p className="font-courier text-sm font-light text-neutral-300">
-          {dictionary.organization_visual_empty}
+        <p className="font-courier flex flex-col items-center text-sm text-neutral-300">
+          <ImageBrokenIcon size={16} aria-hidden />
+          <span>{dictionary.organization_visual_empty}</span>
         </p>
       </div>
     );

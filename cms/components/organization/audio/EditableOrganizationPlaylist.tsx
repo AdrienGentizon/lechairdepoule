@@ -57,8 +57,8 @@ export default function EditableOrganizationPlaylist({
         </CreateOrganizationTrackTrigger>
       )}
       {tracks.length === 0 && (
-        <p className="min-h-18 font-courier flex flex-col items-center justify-center gap-1 text-sm font-medium text-neutral-100">
-          <SpeakerXIcon size={18} aria-hidden />
+        <p className="min-h-18 font-courier flex flex-col items-center justify-center text-sm text-neutral-300">
+          <SpeakerXIcon size={16} aria-hidden />
           playlist vide
         </p>
       )}

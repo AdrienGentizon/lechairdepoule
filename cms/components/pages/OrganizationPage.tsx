@@ -86,7 +86,7 @@ export default function OrganizationProfilePage({
       >
         <EditableOrganizationSocialLinks
           organizationId={organization.id}
-          className="mr-auto"
+          className="mr-auto h-full items-start"
         />
         {organization.isOwner && (
           <Link
