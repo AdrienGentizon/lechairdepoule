@@ -89,7 +89,7 @@ export default function OrganizationProfilePage({
       <PageHeader
         heading={
           <span className="inline-flex items-center gap-3">
-            <span>organization.name</span>
+            <span>{organization.name}</span>
             <FavouriteButton
               checked={isSubscribed(organization.id)}
               disabled={isPending}
