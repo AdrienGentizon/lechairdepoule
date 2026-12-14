@@ -57,8 +57,8 @@ export default function useCreateEvent(
       updateEventsCache(queryClient, organizationId, (events, month) =>
         toMonthParam(new Date(event.startDate)) === month
           ? [event, ...events].toSorted((a, b) =>
-              `${b.startDate}T${b.startTime ?? ""}`.localeCompare(
-                `${a.startDate}T${a.startTime ?? ""}`,
+              `${a.startDate}T${a.startTime ?? ""}`.localeCompare(
+                `${b.startDate}T${b.startTime ?? ""}`,
               ),
             )
           : events,

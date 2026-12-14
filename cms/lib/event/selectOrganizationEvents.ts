@@ -68,5 +68,5 @@ export default async function selectOrganizationEvents({
       )
       AND o.deleted_at IS NULL
       AND to_char(e.start_date, 'YYYY-MM') = ${month}
-    ORDER BY e.start_date DESC, e.start_time DESC NULLS LAST;`;
+    ORDER BY e.start_date ASC, e.start_time ASC NULLS FIRST;`;
 }

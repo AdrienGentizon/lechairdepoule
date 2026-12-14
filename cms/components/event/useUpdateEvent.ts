@@ -64,8 +64,8 @@ export default function useUpdateEvent(
           return withoutEvent;
         }
         return [...withoutEvent, event].toSorted((a, b) =>
-          `${b.startDate}T${b.startTime ?? ""}`.localeCompare(
-            `${a.startDate}T${a.startTime ?? ""}`,
+          `${a.startDate}T${a.startTime ?? ""}`.localeCompare(
+            `${b.startDate}T${b.startTime ?? ""}`,
           ),
         );
       });
