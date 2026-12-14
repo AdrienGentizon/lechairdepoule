@@ -7,7 +7,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import FloatingButtons from "@cdp/ui/FloatingButtons";
 
-import AcceptTosDialog from "@/components/auth/AcceptTosDialog";
+import OnboardingDialog from "@/components/auth/OnboardingDialog";
 import ReactQueryProvider from "@/components/contexts/ReactQueryProvider";
 import LocaleProvider from "@/components/i18n/LocaleProvider";
 import Header from "@/components/layout/Header/Header";
@@ -58,7 +58,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                 <Header />
                 {children}
                 <FloatingButtons secondary={<UserReportButton />} />
-                <AcceptTosDialog />
+                <OnboardingDialog />
               </ReactQueryProvider>
             </LocaleProvider>
           </NuqsAdapter>
