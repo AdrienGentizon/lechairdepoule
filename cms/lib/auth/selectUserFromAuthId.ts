@@ -13,6 +13,7 @@ export default async function selectUserFromAuthId({
         id: string;
         email: string;
         pseudo: string | null;
+        slug: string | null;
         role: string | null;
         createdAt: string;
         bannedAt: string | null;
@@ -24,6 +25,7 @@ export default async function selectUserFromAuthId({
         id::text,
         email,
         pseudo,
+        slug,
         role,
         created_at::text,
         banned_at::text,

@@ -4,12 +4,15 @@ import { revalidatePath } from "next/cache";
 import z from "zod";
 
 import getLoggableUser from "@cdp/lib/getLoggableUser";
+import { slugify } from "@cdp/lib/slugify";
 import Trace from "@cdp/lib/trace";
 import { Result } from "@cdp/lib/types";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
+import selectAvailableUserSlug from "@/lib/auth/selectAvailableUserSlug";
 import selectUserFromPseudo from "@/lib/auth/selectUserFromPseudo";
 import updateUserPseudoInDb from "@/lib/auth/updateUserPseudo";
+import updateUserSlugInDb from "@/lib/auth/updateUserSlug";
 
 export default async function updateUserPseudo(inputs: {
   pseudo: string;
@@ -53,7 +56,15 @@ export default async function updateUserPseudo(inputs: {
       return { success: false, error: "server_error" };
     }
 
-    revalidatePath("/profile");
+    if (!user.slug) {
+      const slug = await selectAvailableUserSlug({
+        baseSlug: slugify(parsedInputs.data.pseudo) || "user",
+      });
+      const slugResult = await updateUserSlugInDb({ userId: user.id, slug });
+      if (!slugResult.success) trace.pushError(slugResult.error);
+    }
+
+    revalidatePath("/profile/settings");
     trace.log();
     return { success: true, data: null };
   } catch (error) {

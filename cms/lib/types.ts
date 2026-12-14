@@ -38,6 +38,7 @@ export type OrganizationTrack = {
 };
 
 export type Me = User & {
+  slug: string | null;
   cmsTosAcceptedAt: string | null;
   organizations: Organization[];
 };

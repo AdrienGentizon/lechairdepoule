@@ -74,6 +74,7 @@ async function anonymizeUser(user: {
         email = ${`deleted-${user.id}@deleted.invalid`},
         auth_id = ${`deleted-${user.id}`},
         pseudo = NULL,
+        slug = NULL,
         deleted_at = NOW()
       WHERE id = ${user.id};`;
 

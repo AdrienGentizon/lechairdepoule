@@ -12,6 +12,10 @@ const en = {
   signing_in: "Signing in…",
   sign_out: "Sign out",
   pseudo_label: "Pseudo",
+  slug_label: "Page address",
+  slug_hint: "This is what will appear in the URL of your page",
+  slug_confirm:
+    "Changing the page address (slug) will break all previous links to your page. Continue?",
   update: "Update",
   updating: "Updating…",
   my_profile: "My profile",
@@ -34,6 +38,10 @@ const fr = {
   signing_in: "Connexion en cours…",
   sign_out: "Se déconnecter",
   pseudo_label: "Pseudo",
+  slug_label: "Adresse de la page",
+  slug_hint: "C'est ce qui s'affichera dans l'url de votre page",
+  slug_confirm:
+    "Changer l'adresse de la page (slug) cassera tous les anciens liens vers votre page. Continuer ?",
   update: "Modifier",
   updating: "Modification en cours…",
   my_profile: "Mon profil",

@@ -1,21 +1,23 @@
-import Link from "next/link";
-import { redirect } from "next/navigation";
+import { Link } from "react-email";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
+import { User } from "@cdp/lib/types";
 import SignOutButton from "@cdp/ui/auth/SignOutButton";
 import UpdatePseudoForm from "@cdp/ui/auth/UpdatePseudoForm";
 
 import signOut from "@/actions/auth/signOut";
 import updateUserPseudo from "@/actions/auth/updateUserPseudo";
+import updateUserSlug from "@/actions/auth/updateUserSlug";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
-import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
+import UpdateSlugForm from "@/components/user/UpdateSlugForm";
 import { getLocale, t } from "@/lib/i18n";
 
-export default async function ProfilePage() {
-  const user = await getAuthenticatedUser();
-  if (!user) redirect("/log-in");
-
+export default async function SettingsPage({
+  user,
+}: {
+  user: User & { slug: string | null };
+}) {
   const locale = await getLocale();
   const dictionary = await t(dictionaries);
 
@@ -27,6 +29,12 @@ export default async function ProfilePage() {
         locale={locale}
         defaultPseudo={user.pseudo}
         updatePseudo={updateUserPseudo}
+      />
+
+      <UpdateSlugForm
+        locale={locale}
+        defaultSlug={user.slug}
+        updateSlug={updateUserSlug}
       />
 
       <section aria-labelledby="cgu" className="flex flex-col gap-1">

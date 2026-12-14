@@ -62,6 +62,7 @@ CREATE TABLE users (
     role TEXT,
     auth_id TEXT UNIQUE NOT NULL,
     auth_provider TEXT NOT NULL,
+    slug TEXT UNIQUE,
     CONSTRAINT banned_by_fk FOREIGN KEY (banned_by) REFERENCES users(id) ON DELETE SET NULL
 );
 
@@ -256,6 +257,15 @@ CREATE TABLE upload_requests (
 
 CREATE INDEX upload_requests_user_media_created_idx
   ON upload_requests (user_id, media_type, created_at);
+
+CREATE TABLE user_subscriptions (
+  id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id INTEGER NOT NULL,
+  organization_id INTEGER NOT NULL,
+  CONSTRAINT user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT organization_fk FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE,
+  CONSTRAINT subscription_uq UNIQUE (user_id, organization_id)
+);
 
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 -- CREATE INDEX trgm_idx_gist ON users USING GIST (pseudo gist_trgm_ops);

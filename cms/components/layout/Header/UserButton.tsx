@@ -1,6 +1,10 @@
 "use client";
 
-import { BuildingsIcon, GearSixIcon } from "@phosphor-icons/react";
+import {
+  BuildingsIcon,
+  GearSixIcon,
+  UserCircleIcon,
+} from "@phosphor-icons/react";
 
 import { useState } from "react";
 
@@ -62,6 +66,20 @@ export default function UserButton({
               }}
             >
               <ul role="list" className="flex flex-col gap-6">
+                {me?.slug && (
+                  <li>
+                    <Link
+                      className={buttonClassName({
+                        className: "w-full no-underline",
+                      })}
+                      href={`/users/${me.slug}`}
+                      aria-current={currentPage(`/users/${me.slug}`)}
+                    >
+                      <UserCircleIcon size={18} aria-hidden />
+                      Ma page
+                    </Link>
+                  </li>
+                )}
                 <li className="flex flex-col gap-1">
                   <Link
                     href="/organizations"
@@ -106,8 +124,8 @@ export default function UserButton({
                 </li>
                 <li>
                   <Link
-                    href="/profile"
-                    aria-current={currentPage("/profile")}
+                    href="/profile/settings"
+                    aria-current={currentPage("/profile/settings")}
                     className={buttonClassName({
                       variant: "secondary",
                       className: "w-full no-underline",
