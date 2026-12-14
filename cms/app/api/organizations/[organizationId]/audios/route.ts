@@ -15,7 +15,6 @@ import Trace from "@cdp/lib/trace";
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
 import insertOrganizationAudio from "@/lib/organization/insertOrganizationAudio";
 import selectOrganizationAudios from "@/lib/organization/selectOrganizationAudios";
-import selectUserOrganization from "@/lib/organization/selectUserOrganization";
 import selectUserOrganizationWithProfile from "@/lib/organization/selectUserOrganizationWithProfile";
 import { OrganizationTrack } from "@/lib/types";
 import updateUploadRequestValidated from "@/lib/upload/updateUploadRequestValidated";
@@ -32,18 +31,7 @@ export async function GET(
     if (!user || user.bannedAt) throw new CustomError("unauthorized", {}, 401);
     trace.push(getLoggableUser(user));
 
-    const organization = await selectUserOrganization({
-      organizationId,
-      userId: user.id,
-    });
-    if (!organization) {
-      trace.push({ organizationId });
-      throw new CustomError("not_found", {}, 404);
-    }
-
-    const audios = await selectOrganizationAudios({
-      organizationId: organization.id,
-    });
+    const audios = await selectOrganizationAudios({ organizationId });
 
     trace.log();
     return NextResponse.json<OrganizationTrack[]>(

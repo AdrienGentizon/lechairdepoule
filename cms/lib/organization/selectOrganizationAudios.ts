@@ -13,14 +13,19 @@ export default async function selectOrganizationAudios({
       objectStorageKey: string;
     }[]
   >`
+    WITH organization AS (
+      SELECT id FROM organizations
+      WHERE
+        id = ${organizationId}
+        AND deleted_at IS NULL
+    )
     SELECT
-      id::text,
-      title,
-      credits,
-      object_storage_key
-    FROM organization_audio
-    WHERE
-      organization_id = ${organizationId}
-      AND deleted_at IS NULL
-    ORDER BY position, id;`;
+      a.id::text,
+      a.title,
+      a.credits,
+      a.object_storage_key
+    FROM organization_audio a
+    JOIN organization o ON o.id = a.organization_id
+    WHERE a.deleted_at IS NULL
+    ORDER BY a.position, a.id;`;
 }

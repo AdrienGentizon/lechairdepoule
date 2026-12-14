@@ -3,16 +3,18 @@
 import { PencilSimpleIcon } from "@phosphor-icons/react";
 
 import Link from "next/link";
-import { notFound } from "next/navigation";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import { buttonClassName } from "@cdp/ui/Button";
 import Loader from "@cdp/ui/Loader";
 
 import useMe from "@/components/auth/useMe";
-import { useSearchParamsMonth } from "@/components/event/EventsList";
+import EventsList, {
+  useSearchParamsMonth,
+} from "@/components/event/EventsList";
 import OrganizationEventsList from "@/components/event/OrganizationEventsList";
 import useOrganizationEvents from "@/components/event/useOrganizationEvents";
+import usePublicOrganizationEvents from "@/components/event/usePublicOrganizationEvents";
 import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
@@ -23,7 +25,7 @@ import EditableSocialLinks from "@/components/profile/EditableSocialLinks";
 import EditableVisual from "@/components/profile/EditableVisual";
 import useSubscriptions from "@/components/subscription/useSubscriptions";
 import FavouriteButton from "@/components/ui/FavouriteButton";
-import { Organization } from "@/lib/types";
+import { Organization, OrganizationWithProfile } from "@/lib/types";
 
 function Agenda({
   organization,
@@ -50,20 +52,42 @@ function Agenda({
   );
 }
 
-export default function OrganizationProfilePage({
-  organizationSlug,
+function PublicAgenda({
+  organizationId,
+  className,
 }: {
-  organizationSlug: string;
+  organizationId: string;
+  className?: string;
+}) {
+  const [selectedMonth, setSelectedMonth] = useSearchParamsMonth();
+  const { events, isLoading } = usePublicOrganizationEvents(
+    organizationId,
+    selectedMonth,
+  );
+
+  return (
+    <EventsList
+      events={events}
+      className={className}
+      isLoading={isLoading}
+      selectedMonth={selectedMonth}
+      updateSelectedMonth={setSelectedMonth}
+    />
+  );
+}
+
+export default function OrganizationProfilePage({
+  organization,
+}: {
+  organization: Omit<OrganizationWithProfile, "isOwner">;
 }) {
   const { me, isFetching } = useMe();
   const dictionary = useT(dictionaries);
   const { isSubscribed, toggleOrganization, isPending } = useSubscriptions();
 
-  const organization = me?.organizations.find(
-    ({ slug }) => slug === organizationSlug,
-  );
+  const membership = me?.organizations.find(({ id }) => id === organization.id);
   const { organization: organizationWithProfile, isLoading } = useOrganization(
-    organization?.id,
+    membership?.id,
   );
 
   if (isFetching)
@@ -73,11 +97,11 @@ export default function OrganizationProfilePage({
       </Main>
     );
 
-  if (!organization) return notFound();
+  const isOwner = membership?.isOwner ?? false;
 
   const profileProps = {
-    profile: organizationWithProfile?.profile,
-    canEdit: organization.isOwner,
+    profile: organizationWithProfile?.profile ?? organization.profile,
+    canEdit: isOwner,
     owner: {
       type: "organization" as const,
       organizationId: organization.id,
@@ -90,11 +114,13 @@ export default function OrganizationProfilePage({
         heading={
           <span className="inline-flex items-center gap-3">
             <span>{organization.name}</span>
-            <FavouriteButton
-              checked={isSubscribed(organization.id)}
-              disabled={isPending}
-              onChange={() => toggleOrganization(organization.id)}
-            />
+            {me && (
+              <FavouriteButton
+                checked={isSubscribed(organization.id)}
+                disabled={isPending}
+                onChange={() => toggleOrganization(organization.id)}
+              />
+            )}
           </span>
         }
         subHeading={
@@ -112,7 +138,7 @@ export default function OrganizationProfilePage({
           {...profileProps}
           className="mr-auto h-full items-start"
         />
-        {organization.isOwner && (
+        {isOwner && (
           <Link
             href={`/organizations/${organization.slug}/edit`}
             className={buttonClassName({ variant: "secondary" })}
@@ -135,10 +161,17 @@ export default function OrganizationProfilePage({
           <h2 id="agenda-heading" className="sr-only">
             {dictionary.organization_agenda}
           </h2>
-          <Agenda
-            organization={organization}
-            className="h-125 relative overflow-y-auto rounded border border-neutral-700 bg-neutral-900"
-          />
+          {membership ? (
+            <Agenda
+              organization={membership}
+              className="h-125 relative overflow-y-auto rounded border border-neutral-700 bg-neutral-900"
+            />
+          ) : (
+            <PublicAgenda
+              organizationId={organization.id}
+              className="h-125 relative overflow-y-auto rounded border border-neutral-700 bg-neutral-900"
+            />
+          )}
         </section>
         <div className="landscape:h-125 grid grid-rows-[auto_minmax(0,1fr)] gap-6 [grid-area:aside]">
           <section
@@ -148,7 +181,10 @@ export default function OrganizationProfilePage({
             <h2 id="playlist-heading" className="pb-4 font-medium uppercase">
               {dictionary.organization_playlist}
             </h2>
-            <EditableOrganizationPlaylist organizationId={organization.id} />
+            <EditableOrganizationPlaylist
+              organizationId={organization.id}
+              canEdit={isOwner}
+            />
           </section>
           <section
             aria-labelledby="visual-heading"

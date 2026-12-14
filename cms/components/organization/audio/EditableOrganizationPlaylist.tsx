@@ -11,26 +11,25 @@ import useT from "@/components/i18n/useT";
 import AudioTrack from "@/components/organization/audio/AudioTrack";
 import CreateOrganizationTrackTrigger from "@/components/organization/audio/CreateOrganizationTrackTrigger";
 import useDeleteOrganizationTrack from "@/components/organization/hooks/useDeleteOrganizationTrack";
-import useOrganization from "@/components/organization/hooks/useOrganization";
 import useOrganizationTracks from "@/components/organization/hooks/useOrganizationTracks";
 
 export default function EditableOrganizationPlaylist({
   organizationId,
+  canEdit,
 }: {
   organizationId: string;
+  canEdit: boolean;
 }) {
   const dictionary = useT(dictionaries);
-  const { organization, isLoading } = useOrganization(organizationId);
 
-  const { tracks, isLoading: isLoadingTracks } =
-    useOrganizationTracks(organizationId);
+  const { tracks, isLoading } = useOrganizationTracks(organizationId);
   const [playingTrack, setPlayingTrack] = useState<
     (typeof tracks)[number] | undefined
   >(undefined);
   const { deleteOrganizationTrack, error, isPending } =
     useDeleteOrganizationTrack(organizationId);
 
-  if (isLoading || isLoadingTracks)
+  if (isLoading)
     return (
       <div className="min-h-18 relative">
         <Loader />
@@ -39,9 +38,9 @@ export default function EditableOrganizationPlaylist({
 
   return (
     <>
-      {organization?.isOwner && (
+      {canEdit && (
         <CreateOrganizationTrackTrigger
-          organizationId={organization.id}
+          organizationId={organizationId}
           trackCount={tracks.length}
           render={
             <Button
@@ -77,7 +76,7 @@ export default function EditableOrganizationPlaylist({
                   }
                   onEnded={() => setPlayingTrack(undefined)}
                 />
-                {organization?.isOwner && (
+                {canEdit && (
                   <button
                     type="button"
                     className="cursor-pointer"
