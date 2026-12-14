@@ -80,7 +80,7 @@ export default function EventsList({
                 startTime={event.startTime}
                 price={event.price}
                 title={event.title}
-                description={event.venue}
+                description={event.shortDescription ?? event.venue}
               >
                 {renderActions?.(event)}
               </EventSummary>

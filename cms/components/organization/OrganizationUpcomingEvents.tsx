@@ -45,7 +45,7 @@ export default function OrganizationUpcomingEvents({
             startTime={event.startTime}
             price={null}
             title={event.title}
-            description={event.venue}
+            description={event.shortDescription ?? event.venue}
           />
         ))}
       </ul>
