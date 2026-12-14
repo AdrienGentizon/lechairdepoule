@@ -41,3 +41,7 @@ export type Me = User & {
   cmsTosAcceptedAt: string | null;
   organizations: Organization[];
 };
+
+export type Subscriptions = {
+  organizations: { id: string }[];
+};

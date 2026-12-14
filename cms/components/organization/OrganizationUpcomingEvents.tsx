@@ -1,3 +1,5 @@
+import { ArrowRightIcon } from "@phosphor-icons/react";
+
 import Link from "next/link";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
@@ -49,9 +51,14 @@ export default function OrganizationUpcomingEvents({
       </ul>
       <Link
         href={`/organizations/${organizationSlug}`}
-        className="ml-auto text-xs"
+        className="ml-auto inline-flex items-center gap-0.5 pr-1 text-xs"
       >
         {dictionary.home_organization_see_more}
+        <ArrowRightIcon
+          size={14}
+          className="animate-bounce-right"
+          aria-hidden
+        />
       </Link>
     </div>
   );

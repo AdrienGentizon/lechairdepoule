@@ -21,6 +21,8 @@ import EditableOrganizationBiography from "@/components/organization/EditableOrg
 import EditableOrganizationSocialLinks from "@/components/organization/EditableOrganizationSocialLinks";
 import EditableOrganizationVisual from "@/components/organization/EditableOrganizationVisual";
 import EditableOrganizationPlaylist from "@/components/organization/audio/EditableOrganizationPlaylist";
+import useSubscriptions from "@/components/subscription/useSubscriptions";
+import FavouriteButton from "@/components/ui/FavouriteButton";
 import { Organization } from "@/lib/types";
 
 function Agenda({
@@ -55,6 +57,7 @@ export default function OrganizationProfilePage({
 }) {
   const { me, isFetching } = useMe();
   const dictionary = useT(dictionaries);
+  const { isSubscribed, toggleOrganization, isPending } = useSubscriptions();
 
   const organization = me?.organizations.find(
     ({ slug }) => slug === organizationSlug,
@@ -72,7 +75,16 @@ export default function OrganizationProfilePage({
   return (
     <Main className="grid min-h-0 grid-cols-1 grid-rows-[auto_minmax(0,1fr)]">
       <PageHeader
-        heading={organization.name}
+        heading={
+          <span className="inline-flex items-center gap-3">
+            <span>organization.name</span>
+            <FavouriteButton
+              checked={isSubscribed(organization.id)}
+              disabled={isPending}
+              onChange={() => toggleOrganization(organization.id)}
+            />
+          </span>
+        }
         subHeading={
           <p className="text-sm text-neutral-400">
             {organization.city} - {organization.zipcode}

@@ -10,7 +10,10 @@ import { SimpleOrganization } from "@cdp/lib/types";
 import { FormField, Input, Label } from "@cdp/ui/Form";
 import cn from "@cdp/ui/cn";
 
+import useMe from "@/components/auth/useMe";
 import OrganizationUpcomingEvents from "@/components/organization/OrganizationUpcomingEvents";
+import useSubscriptions from "@/components/subscription/useSubscriptions";
+import FavouriteButton from "@/components/ui/FavouriteButton";
 
 const foldAccents = (value: string) =>
   value.normalize("NFD").replace(/\p{Diacritic}/gu, "");
@@ -45,6 +48,9 @@ export default function OrganizationsList({
   const [query, setQuery] = useState("");
   const [selectedOrganizationId, setSelectedOrganizationId] =
     useQueryState("organization");
+
+  const { me } = useMe();
+  const { isSubscribed, toggleOrganization, isPending } = useSubscriptions();
 
   const upcomingPeriod = getUpcomingPeriod();
 
@@ -89,19 +95,35 @@ export default function OrganizationsList({
                       key={id}
                       className="border-foreground border-b first:border-t"
                     >
-                      <button
-                        type="button"
+                      <div
                         className={cn(
-                          "w-full cursor-pointer py-2 pr-4 text-left font-light uppercase transition-colors duration-100 hover:text-purple-400",
-                          isSelected && "bg-foreground text-background px-2",
+                          "relative w-full cursor-pointer text-left font-light uppercase transition-colors duration-100 hover:text-purple-300",
+                          isSelected &&
+                            "bg-foreground text-background hover:text-purple-500",
                         )}
-                        aria-pressed={isSelected}
-                        onClick={() =>
-                          setSelectedOrganizationId(isSelected ? null : id)
-                        }
                       >
-                        {name}
-                      </button>
+                        <button
+                          type="button"
+                          className="inline-flex w-full p-2"
+                          aria-expanded={isSelected}
+                          onClick={() =>
+                            setSelectedOrganizationId(isSelected ? null : id)
+                          }
+                        >
+                          {name}
+                        </button>
+                        {me && (
+                          <FavouriteButton
+                            className={cn(
+                              "absolute right-2 top-1/2 -translate-y-1/2 opacity-0",
+                              isSelected && "opacity-100",
+                            )}
+                            checked={isSubscribed(id)}
+                            disabled={!isSelected || isPending}
+                            onChange={() => toggleOrganization(id)}
+                          />
+                        )}
+                      </div>
                       {isSelected && (
                         <OrganizationUpcomingEvents
                           organizationId={id}
