@@ -9,9 +9,12 @@ export default async function Organization({
 }: {
   params: Promise<{ organizationSlug: string }>;
 }) {
-  if (!(await getAuthenticatedUser())) redirect("/log-in");
-
   const { organizationSlug } = await params;
+
+  if (!(await getAuthenticatedUser())) {
+    const returnTo = `/organizations/${organizationSlug}`;
+    redirect(`/log-in?returnTo=${encodeURIComponent(returnTo)}`);
+  }
 
   const organization = await selectOrganizationBySlug({
     slug: organizationSlug,
