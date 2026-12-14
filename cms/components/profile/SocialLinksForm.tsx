@@ -23,7 +23,7 @@ import {
 } from "@/lib/links";
 import { frErrorMap } from "@/lib/validation";
 
-export default function OrganizationSocialLinksForm({
+export default function SocialLinksForm({
   defaultLinks,
   isPending,
   errors: errorsFromProps = [],

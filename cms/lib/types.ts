@@ -22,12 +22,14 @@ export type Organization = {
   isOwner: boolean;
 };
 
+export type Profile = {
+  biography: OrganizationBiography | null;
+  socialLinks: OrganizationSocialLinks | null;
+  image: { url: string; width: number; height: number } | null;
+};
+
 export type OrganizationWithProfile = Organization & {
-  profile: {
-    biography: OrganizationBiography | null;
-    socialLinks: OrganizationSocialLinks | null;
-    image: { url: string; width: number; height: number } | null;
-  };
+  profile: Profile;
 };
 
 export type OrganizationTrack = {

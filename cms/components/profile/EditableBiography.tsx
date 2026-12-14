@@ -10,24 +10,33 @@ import Loader from "@cdp/ui/Loader";
 import MarkdownRenderer from "@cdp/ui/MarkdownRenderer";
 
 import useT from "@/components/i18n/useT";
-import UpdateOrganizationBiographyTrigger from "@/components/organization/UpdateOrganizationBiographyTrigger";
-import useOrganization from "@/components/organization/hooks/useOrganization";
+import UpdateBiographyTrigger from "@/components/profile/UpdateBiographyTrigger";
+import { Profile } from "@/lib/types";
 
-function Biography({ organizationId }: { organizationId: string }) {
+function Biography({
+  profile,
+  isLoading,
+  canEdit,
+  owner,
+}: {
+  profile: Profile | undefined;
+  isLoading: boolean;
+  canEdit: boolean;
+  owner: { type: "user" } | { type: "organization"; organizationId: string };
+}) {
   const dictionary = useT(dictionaries);
-  const { organization, isLoading } = useOrganization(organizationId);
 
   if (isLoading) return <Loader />;
-  if (!organization) return null;
+  if (!profile) return null;
 
-  const body = organization.profile.biography?.body ?? null;
+  const body = profile.biography?.body ?? null;
 
   if (!body)
     return (
       <div className="flex h-full flex-col justify-center">
-        {organization.isOwner && (
-          <UpdateOrganizationBiographyTrigger
-            organizationId={organization.id}
+        {canEdit && (
+          <UpdateBiographyTrigger
+            owner={owner}
             defaultValue={body}
             render={
               <Button
@@ -42,7 +51,7 @@ function Biography({ organizationId }: { organizationId: string }) {
             <span className="sr-only">
               {dictionary.organization_biography_add}
             </span>
-          </UpdateOrganizationBiographyTrigger>
+          </UpdateBiographyTrigger>
         )}
         <p className="font-courier flex flex-col items-center text-sm text-neutral-300">
           <PencilSimpleSlashIcon size={16} aria-hidden />
@@ -57,9 +66,9 @@ function Biography({ organizationId }: { organizationId: string }) {
         content={body}
         className="font-courier text-neutral-100 [&_p]:whitespace-pre-wrap"
       />
-      {organization.isOwner && (
-        <UpdateOrganizationBiographyTrigger
-          organizationId={organization.id}
+      {canEdit && (
+        <UpdateBiographyTrigger
+          owner={owner}
           defaultValue={body}
           render={
             <Button
@@ -74,22 +83,19 @@ function Biography({ organizationId }: { organizationId: string }) {
           <span className="sr-only">
             {dictionary.organization_biography_edit}
           </span>
-        </UpdateOrganizationBiographyTrigger>
+        </UpdateBiographyTrigger>
       )}
     </>
   );
 }
 
-export default function EditableOrganizationBiography({
-  organizationId,
+export default function EditableBiography({
   className,
-}: {
-  organizationId: string;
-  className?: string;
-}) {
+  ...props
+}: Parameters<typeof Biography>[0] & { className?: string }) {
   return (
     <div className={className}>
-      <Biography organizationId={organizationId} />
+      <Biography {...props} />
     </div>
   );
 }

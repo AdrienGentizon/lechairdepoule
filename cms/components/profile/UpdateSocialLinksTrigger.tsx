@@ -4,21 +4,22 @@ import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Dialog from "@cdp/ui/Dialog";
 
 import useT from "@/components/i18n/useT";
-import OrganizationBiographyForm from "@/components/organization/OrganizationBiographyForm";
-import useUpdateOrganizationBiography from "@/components/organization/hooks/useUpdateOrganizationBiography";
+import SocialLinksForm from "@/components/profile/SocialLinksForm";
+import useUpdateSocialLinks from "@/components/profile/hooks/useUpdateSocialLinks";
 
-export default function UpdateOrganizationBiographyTrigger({
-  organizationId,
-  defaultValue,
+export default function UpdateSocialLinksTrigger({
+  owner,
+  defaultLinks,
   render,
   children,
 }: {
-  organizationId: string;
-  defaultValue: string | null;
+  owner: { type: "user" } | { type: "organization"; organizationId: string };
+  defaultLinks: ComponentProps<typeof SocialLinksForm>["defaultLinks"];
 } & Pick<ComponentProps<typeof Dialog.Trigger>, "render" | "children">) {
   const dictionary = useT(dictionaries);
-  const { updateOrganizationBiography, error, reset, isPending } =
-    useUpdateOrganizationBiography(organizationId);
+  const { updateSocialLinks, error, reset, isPending } = useUpdateSocialLinks({
+    owner,
+  });
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -31,16 +32,14 @@ export default function UpdateOrganizationBiographyTrigger({
     >
       <Dialog.Trigger render={render}>{children}</Dialog.Trigger>
       <Dialog.Content>
-        <Dialog.Title>{dictionary.organization_biography_edit}</Dialog.Title>
-        <OrganizationBiographyForm
-          defaultValue={defaultValue}
+        <Dialog.Title>{dictionary.organization_social_links_edit}</Dialog.Title>
+        <SocialLinksForm
+          defaultLinks={defaultLinks}
           isPending={isPending}
           errors={error ? [error.message] : undefined}
           onResetErrors={reset}
           onSubmit={(inputs) => {
-            updateOrganizationBiography(inputs, {
-              onSuccess: () => setIsOpen(false),
-            });
+            updateSocialLinks(inputs, { onSuccess: () => setIsOpen(false) });
           }}
         />
       </Dialog.Content>

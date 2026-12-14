@@ -16,7 +16,7 @@ import UploadFileButton from "@cdp/ui/UploadFileButton";
 
 import useT from "@/components/i18n/useT";
 
-export default function OrganizationVisualForm({
+export default function VisualForm({
   defaultValue,
   isPending,
   error,

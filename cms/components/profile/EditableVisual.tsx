@@ -8,28 +8,35 @@ import Button from "@cdp/ui/Button";
 import Loader from "@cdp/ui/Loader";
 
 import useT from "@/components/i18n/useT";
-import UpdateOrganizationVisualTrigger from "@/components/organization/UpdateOrganizationVisualTrigger";
-import useOrganization from "@/components/organization/hooks/useOrganization";
+import UpdateVisualTrigger from "@/components/profile/UpdateVisualTrigger";
+import { Profile } from "@/lib/types";
 
-export default function EditableOrganizationVisual({
-  organizationId,
+export default function EditableVisual({
+  profile,
+  isLoading,
+  canEdit,
+  alt,
+  owner,
 }: {
-  organizationId: string;
+  profile: Profile | undefined;
+  isLoading: boolean;
+  canEdit: boolean;
+  alt: string;
+  owner: { type: "user" } | { type: "organization"; organizationId: string };
 }) {
   const dictionary = useT(dictionaries);
-  const { organization, isLoading } = useOrganization(organizationId);
 
   if (isLoading) return <Loader />;
-  if (!organization) return null;
+  if (!profile) return null;
 
-  const { image } = organization.profile;
+  const { image } = profile;
 
   if (!image)
     return (
       <div className="flex h-full flex-col justify-center">
-        {organization.isOwner && (
-          <UpdateOrganizationVisualTrigger
-            organizationId={organization.id}
+        {canEdit && (
+          <UpdateVisualTrigger
+            owner={owner}
             defaultValue={null}
             render={
               <Button
@@ -44,7 +51,7 @@ export default function EditableOrganizationVisual({
             <span className="sr-only">
               {dictionary.organization_visual_add}
             </span>
-          </UpdateOrganizationVisualTrigger>
+          </UpdateVisualTrigger>
         )}
         <p className="font-courier flex flex-col items-center text-sm text-neutral-300">
           <ImageBrokenIcon size={16} aria-hidden />
@@ -57,16 +64,16 @@ export default function EditableOrganizationVisual({
     <>
       <div className="flex h-full items-center justify-center">
         <Image
-          alt={organization.name}
+          alt={alt}
           src={image.url}
           width={image.width}
           height={image.height}
           className="h-auto max-h-full w-auto max-w-full rounded-sm object-contain"
         />
       </div>
-      {organization.isOwner && (
-        <UpdateOrganizationVisualTrigger
-          organizationId={organization.id}
+      {canEdit && (
+        <UpdateVisualTrigger
+          owner={owner}
           defaultValue={image.url}
           render={
             <Button
@@ -79,7 +86,7 @@ export default function EditableOrganizationVisual({
         >
           <PencilSimpleIcon size={18} aria-hidden />
           <span className="sr-only">{dictionary.organization_visual_edit}</span>
-        </UpdateOrganizationVisualTrigger>
+        </UpdateVisualTrigger>
       )}
     </>
   );

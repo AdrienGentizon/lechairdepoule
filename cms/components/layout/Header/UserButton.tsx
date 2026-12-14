@@ -3,6 +3,7 @@
 import {
   BuildingsIcon,
   GearSixIcon,
+  PlusCircleIcon,
   UserCircleIcon,
 } from "@phosphor-icons/react";
 
@@ -11,7 +12,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import dictionaries from "@cdp/lib/i18n/dictionaries/auth";
+import authDictionaries from "@cdp/lib/i18n/dictionaries/auth";
+import pageDictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import { Locale } from "@cdp/lib/types";
 import { buttonClassName } from "@cdp/ui/Button";
 import Popover from "@cdp/ui/Popover";
@@ -31,7 +33,8 @@ export default function UserButton({
   className?: string;
 }) {
   const { me, isFetching, error } = useMe();
-  const dictionary = dictionaries[locale];
+  const authDictionary = authDictionaries[locale];
+  const pageDictionary = pageDictionaries[locale];
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const currentPage = (href: string) =>
@@ -65,11 +68,12 @@ export default function UserButton({
                   setOpen(false);
               }}
             >
-              <ul role="list" className="flex flex-col gap-6">
+              <ul role="list" className="flex flex-col gap-2">
                 {me?.slug && (
                   <li>
                     <Link
                       className={buttonClassName({
+                        variant: "secondary",
                         className: "w-full no-underline",
                       })}
                       href={`/users/${me.slug}`}
@@ -80,59 +84,72 @@ export default function UserButton({
                     </Link>
                   </li>
                 )}
-                <li className="flex flex-col gap-1">
+                {me?.organizations.length === 0 && (
                   <Link
-                    href="/organizations"
-                    aria-current={currentPage("/organizations")}
+                    href="/organizations?dialog=create"
+                    aria-current={currentPage("/organizations?dialog=create")}
                     className={buttonClassName({
-                      variant: "secondary",
                       className: "no-underline",
                     })}
                   >
-                    <BuildingsIcon size={18} aria-hidden />
-                    {dictionary.my_organizations}
+                    <PlusCircleIcon size={18} aria-hidden />
+                    {pageDictionary.home_organization_create}
                   </Link>
-                  <ul
-                    role="list"
-                    className="flex max-w-52 flex-col gap-1 py-1 text-sm font-medium"
-                  >
-                    {me?.organizations.map((organization) => {
-                      const href = `/organizations/${organization.slug}`;
-                      return (
-                        <li key={organization.id}>
-                          <Link
-                            href={href}
-                            aria-current={currentPage(href)}
-                            className={cn(
-                              "relative inline-flex w-full items-center gap-1 rounded border border-transparent bg-transparent px-2 py-0.5 no-underline hover:border-neutral-700 hover:bg-neutral-900",
-                            )}
-                          >
-                            <OrganizationIcon
-                              type={organization.type}
-                              size={14}
-                              className="text-neutral-200"
-                              aria-hidden
-                            />
-                            <span className="truncate">
-                              {organization.name}
-                            </span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </li>
-                <li>
+                )}
+                {(me?.organizations.length ?? 0) > 0 && (
+                  <li className="flex flex-col gap-1">
+                    <Link
+                      href="/organizations"
+                      aria-current={currentPage("/organizations")}
+                      className={buttonClassName({
+                        variant: "secondary",
+                        className: "no-underline",
+                      })}
+                    >
+                      <BuildingsIcon size={18} aria-hidden />
+                      {authDictionary.my_organizations}
+                    </Link>
+                    <ul
+                      role="list"
+                      className="flex max-w-52 flex-col gap-1 pt-6 text-sm font-medium"
+                    >
+                      {me?.organizations.map((organization) => {
+                        const href = `/organizations/${organization.slug}`;
+                        return (
+                          <li key={organization.id}>
+                            <Link
+                              href={href}
+                              aria-current={currentPage(href)}
+                              className={cn(
+                                "relative inline-flex w-full items-center gap-1 rounded border border-transparent bg-transparent px-2 py-0.5 no-underline hover:border-neutral-700 hover:bg-neutral-900",
+                              )}
+                            >
+                              <OrganizationIcon
+                                type={organization.type}
+                                size={14}
+                                className="text-neutral-200"
+                                aria-hidden
+                              />
+                              <span className="truncate">
+                                {organization.name}
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </li>
+                )}
+                <li className="pt-6">
                   <Link
                     href="/profile/settings"
                     aria-current={currentPage("/profile/settings")}
                     className={buttonClassName({
-                      variant: "secondary",
                       className: "w-full no-underline",
                     })}
                   >
                     <GearSixIcon size={18} aria-hidden />
-                    {dictionary.my_settings}
+                    {authDictionary.my_settings}
                   </Link>
                 </li>
               </ul>

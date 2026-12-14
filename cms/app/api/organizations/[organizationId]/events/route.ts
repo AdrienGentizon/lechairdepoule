@@ -1,5 +1,6 @@
 import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
+import z from "zod";
 
 import CustomError from "@cdp/lib/CustomError";
 import getLoggableUser from "@cdp/lib/getLoggableUser";
@@ -8,6 +9,7 @@ import moveImageToValidatedZone from "@cdp/lib/image/moveImageToValidatedZone";
 import { createObjectKey, toObjectKeyPrefix } from "@cdp/lib/s3";
 import Trace from "@cdp/lib/trace";
 import { Event } from "@cdp/lib/types";
+import { monthAsUrlParamPattern } from "@cdp/lib/validation";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
 import insertEvent from "@/lib/event/insertEvent";
@@ -28,16 +30,18 @@ export async function GET(
     if (!user || user.bannedAt) throw new CustomError("unauthorized", {}, 401);
     trace.push(getLoggableUser(user));
 
-    const month = req.nextUrl.searchParams.get("month");
-    if (!month || !/^\d{4}-\d{2}$/.test(month)) {
-      trace.push({ month });
+    const parsedParams = z
+      .object({ month: z.string().regex(monthAsUrlParamPattern) })
+      .safeParse(Object.fromEntries(req.nextUrl.searchParams));
+    if (!parsedParams.success) {
+      trace.push(parsedParams.error.message);
       throw new CustomError("bad_request", {}, 400);
     }
 
     const events = await selectOrganizationEvents({
       organizationId,
       userId: user.id,
-      month,
+      month: parsedParams.data.month,
     });
 
     trace.log();

@@ -1,3 +1,4 @@
+import imagesStorage from "@cdp/lib/image/imagesStorage";
 import { BANNED_USER_RETENTION_IN_YEARS } from "@cdp/lib/legal/www/cgu";
 
 import sql from "@/lib/db";
@@ -67,7 +68,14 @@ async function anonymizeUser(user: {
   email: string;
   authId: string;
 }) {
-  await sql.begin(async (tx) => {
+  const profile = await sql.begin(async (tx) => {
+    const deletedProfile = (
+      await tx<{ imageStorageKey: string | null }[]>`
+      DELETE FROM user_profiles
+      WHERE user_id = ${user.id}
+      RETURNING image_storage_key;`
+    ).at(0);
+
     await tx`
       UPDATE users
       SET
@@ -88,7 +96,13 @@ async function anonymizeUser(user: {
       UPDATE organization_members
       SET deleted_at = NOW(), updated_at = NOW()
       WHERE user_id = ${user.id} AND deleted_at IS NULL;`;
+
+    return deletedProfile;
   });
+
+  if (profile?.imageStorageKey) {
+    await imagesStorage.deleteObject({ key: profile.imageStorageKey });
+  }
 }
 
 async function main() {
@@ -129,6 +143,7 @@ async function main() {
   const counts = await selectCounts(user);
   console.log(`user #${userId} will be anonymized:`);
   console.log(`  - email, pseudo and auth id replaced`);
+  console.log(`  - profile page and its image deleted`);
   console.log(`  - ${counts?.sessions ?? 0} session(s) deleted`);
   console.log(`  - ${counts?.otps ?? 0} pending OTP(s) deleted`);
   console.log(`  - ${counts?.memberships ?? 0} membership(s) removed`);

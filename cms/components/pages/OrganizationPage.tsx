@@ -10,17 +10,17 @@ import { buttonClassName } from "@cdp/ui/Button";
 import Loader from "@cdp/ui/Loader";
 
 import useMe from "@/components/auth/useMe";
-import OrganizationEventsList, {
-  useSearchParamsMonth,
-} from "@/components/event/OrganizationEventsList";
+import { useSearchParamsMonth } from "@/components/event/EventsList";
+import OrganizationEventsList from "@/components/event/OrganizationEventsList";
 import useOrganizationEvents from "@/components/event/useOrganizationEvents";
 import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
-import EditableOrganizationBiography from "@/components/organization/EditableOrganizationBiography";
-import EditableOrganizationSocialLinks from "@/components/organization/EditableOrganizationSocialLinks";
-import EditableOrganizationVisual from "@/components/organization/EditableOrganizationVisual";
 import EditableOrganizationPlaylist from "@/components/organization/audio/EditableOrganizationPlaylist";
+import useOrganization from "@/components/organization/hooks/useOrganization";
+import EditableBiography from "@/components/profile/EditableBiography";
+import EditableSocialLinks from "@/components/profile/EditableSocialLinks";
+import EditableVisual from "@/components/profile/EditableVisual";
 import useSubscriptions from "@/components/subscription/useSubscriptions";
 import FavouriteButton from "@/components/ui/FavouriteButton";
 import { Organization } from "@/lib/types";
@@ -62,6 +62,9 @@ export default function OrganizationProfilePage({
   const organization = me?.organizations.find(
     ({ slug }) => slug === organizationSlug,
   );
+  const { organization: organizationWithProfile, isLoading } = useOrganization(
+    organization?.id,
+  );
 
   if (isFetching)
     return (
@@ -71,6 +74,15 @@ export default function OrganizationProfilePage({
     );
 
   if (!organization) return notFound();
+
+  const profileProps = {
+    profile: organizationWithProfile?.profile,
+    canEdit: organization.isOwner,
+    owner: {
+      type: "organization" as const,
+      organizationId: organization.id,
+    },
+  };
 
   return (
     <Main className="grid min-h-0 grid-cols-1 grid-rows-[auto_minmax(0,1fr)]">
@@ -96,8 +108,8 @@ export default function OrganizationProfilePage({
           href: `/`,
         }}
       >
-        <EditableOrganizationSocialLinks
-          organizationId={organization.id}
+        <EditableSocialLinks
+          {...profileProps}
           className="mr-auto h-full items-start"
         />
         {organization.isOwner && (
@@ -111,8 +123,9 @@ export default function OrganizationProfilePage({
         )}
       </PageHeader>
       <div className="relative grid grid-cols-1 gap-6 overflow-y-auto [grid-template-areas:'bio'_'agenda'_'aside'] landscape:grid-cols-[2fr_1fr] landscape:[grid-template-areas:'bio_bio'_'agenda_aside']">
-        <EditableOrganizationBiography
-          organizationId={organization.id}
+        <EditableBiography
+          {...profileProps}
+          isLoading={isLoading}
           className="relative min-h-24 rounded border border-neutral-700 bg-neutral-900 p-4 [grid-area:bio]"
         />
         <section
@@ -144,7 +157,11 @@ export default function OrganizationProfilePage({
             <h2 id="visual-heading" className="sr-only">
               {dictionary.organization_visual}
             </h2>
-            <EditableOrganizationVisual organizationId={organization.id} />
+            <EditableVisual
+              {...profileProps}
+              isLoading={isLoading}
+              alt={organization.name}
+            />
           </section>
         </div>
       </div>

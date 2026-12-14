@@ -17,7 +17,7 @@ import {
   frErrorMap,
 } from "@/lib/validation";
 
-export default function OrganizationBiographyForm({
+export default function BiographyForm({
   defaultValue,
   isPending,
   errors: errorsFromProps = [],

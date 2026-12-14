@@ -1,9 +1,6 @@
-import imagesStorage from "@cdp/lib/image/imagesStorage";
-
 import sql from "@/lib/db";
-import { dropInvalidSocialLinks } from "@/lib/links";
+import toProfile from "@/lib/profile/toProfile";
 import { Organization, OrganizationWithProfile } from "@/lib/types";
-import { OrganizationBiographySchema } from "@/lib/validation";
 
 export default async function selectUserOrganizationWithProfile({
   organizationId,
@@ -71,29 +68,17 @@ export default async function selectUserOrganizationWithProfile({
     visualHeight,
     ...selectedOrganization
   } = organization;
-  const parsedBiography = OrganizationBiographySchema.safeParse(biography);
-  const validSocialLinks =
-    socialLinks?.version === "1"
-      ? dropInvalidSocialLinks(socialLinks.links)
-      : null;
 
   return {
     organization: {
       ...selectedOrganization,
-      profile: {
-        biography: parsedBiography.success ? parsedBiography.data : null,
-        socialLinks: validSocialLinks
-          ? { version: "1", links: validSocialLinks }
-          : null,
-        image:
-          visualStorageKey && visualWidth && visualHeight
-            ? {
-                url: imagesStorage.toPublicUrl(visualStorageKey),
-                width: visualWidth,
-                height: visualHeight,
-              }
-            : null,
-      },
+      profile: toProfile({
+        biography,
+        socialLinks,
+        visualStorageKey,
+        visualWidth,
+        visualHeight,
+      }),
     } satisfies OrganizationWithProfile,
     visualStorageKey,
   };

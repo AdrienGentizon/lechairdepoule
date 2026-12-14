@@ -6,8 +6,6 @@ import {
   PlusCircleIcon,
 } from "@phosphor-icons/react";
 
-import { useState } from "react";
-
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
@@ -30,11 +28,10 @@ export default function OrganizationsPage() {
   const dictionary = useT(dictionaries);
   const { me, isLoading } = useMe();
 
-  const [dialogStateFromParams] = useQueryState(
+  const [open, setOpen] = useQueryState(
     "dialog",
     parseAsStringLiteral(["create"]),
   );
-  const [open, setOpen] = useState(dialogStateFromParams === "create");
 
   const { createOrganization, isPending } = useCreateOrganization();
 
@@ -54,7 +51,10 @@ export default function OrganizationsPage() {
         className="justify-between"
       >
         {me.organizations.length > 0 && (
-          <Dialog open={open} onOpenChange={setOpen}>
+          <Dialog
+            open={open === "create"}
+            onOpenChange={(open) => setOpen(open ? "create" : null)}
+          >
             <Dialog.Trigger render={<Button variant={"secondary"} />}>
               <PlusCircleIcon size={18} aria-hidden />
               {dictionary.organization_create}
@@ -67,7 +67,7 @@ export default function OrganizationsPage() {
                 onSubmit={(inputs) => {
                   createOrganization(inputs, {
                     onSuccess: () => {
-                      setOpen(false);
+                      setOpen(null);
                     },
                   });
                 }}
@@ -90,7 +90,13 @@ export default function OrganizationsPage() {
             <OrganizationForm
               submitLabel={dictionary.organization_activate}
               isPending={isPending}
-              onSubmit={(inputs) => createOrganization(inputs)}
+              onSubmit={(inputs) => {
+                createOrganization(inputs, {
+                  onSuccess: () => {
+                    setOpen(null);
+                  },
+                });
+              }}
             />
           </div>
         </div>

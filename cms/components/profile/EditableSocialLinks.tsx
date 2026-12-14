@@ -8,24 +8,27 @@ import useT from "@/components/i18n/useT";
 import SocialPlatformIcon, {
   socialPlatformLabels,
 } from "@/components/organization/SocialPlatformIcon";
-import UpdateOrganizationSocialLinksTrigger from "@/components/organization/UpdateOrganizationSocialLinksTrigger";
-import useOrganization from "@/components/organization/hooks/useOrganization";
+import UpdateSocialLinksTrigger from "@/components/profile/UpdateSocialLinksTrigger";
+import { Profile } from "@/lib/types";
 
-export default function EditableOrganizationSocialLinks({
-  organizationId,
+export default function EditableSocialLinks({
+  profile,
+  canEdit,
+  owner,
   className,
 }: {
-  organizationId: string;
+  profile: Profile | undefined;
+  canEdit: boolean;
+  owner: { type: "user" } | { type: "organization"; organizationId: string };
   className?: string;
 }) {
   const dictionary = useT(dictionaries);
-  const { organization } = useOrganization(organizationId);
 
-  if (!organization) return null;
+  if (!profile) return null;
 
-  const links = organization.profile.socialLinks?.links ?? [];
+  const links = profile.socialLinks?.links ?? [];
 
-  if (links.length === 0 && !organization.isOwner) return null;
+  if (links.length === 0 && !canEdit) return null;
 
   return (
     <div
@@ -55,9 +58,9 @@ export default function EditableOrganizationSocialLinks({
           ))}
         </ul>
       )}
-      {organization.isOwner && (
-        <UpdateOrganizationSocialLinksTrigger
-          organizationId={organization.id}
+      {canEdit && (
+        <UpdateSocialLinksTrigger
+          owner={owner}
           defaultLinks={links}
           render={
             <Button variant="text" className="gap-1 hover:text-purple-300" />
@@ -71,7 +74,7 @@ export default function EditableOrganizationSocialLinks({
           ) : (
             <>{dictionary.organization_social_links_edit}</>
           )}
-        </UpdateOrganizationSocialLinksTrigger>
+        </UpdateSocialLinksTrigger>
       )}
     </div>
   );

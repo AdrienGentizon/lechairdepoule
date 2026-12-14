@@ -3,13 +3,25 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import CustomError from "@cdp/lib/CustomError";
 import uploadImage from "@cdp/lib/image/uploadImage";
 
-import { OrganizationWithProfile } from "@/lib/types";
+import { Profile } from "@/lib/types";
 
-export default function useUpdateOrganizationVisual(organizationId: string) {
+export default function useUpdateVisual({
+  owner,
+}: {
+  owner: { type: "user" } | { type: "organization"; organizationId: string };
+}) {
+  const endpoint =
+    owner.type === "user"
+      ? "/api/me/profile"
+      : `/api/organizations/${owner.organizationId}`;
+  const queryKey =
+    owner.type === "user"
+      ? ["me", "profile"]
+      : ["organizations", owner.organizationId];
   const queryClient = useQueryClient();
 
   const {
-    mutate: updateOrganizationVisual,
+    mutate: updateVisual,
     error,
     isPending,
     reset,
@@ -18,7 +30,7 @@ export default function useUpdateOrganizationVisual(organizationId: string) {
       visual: { action: "REMOVE" } | { action: "REPLACE"; file: File },
     ) => {
       const response = await fetch(
-        `/api/organizations/${organizationId}/visual`,
+        `${endpoint}/visual`,
         visual.action === "REMOVE"
           ? { method: "DELETE" }
           : {
@@ -26,7 +38,7 @@ export default function useUpdateOrganizationVisual(organizationId: string) {
               body: JSON.stringify(
                 await uploadImage({
                   file: visual.file,
-                  presignedUrlEndpoint: `/api/organizations/${organizationId}/images/presigned-url`,
+                  presignedUrlEndpoint: `${endpoint}/images/presigned-url`,
                 }),
               ),
             },
@@ -34,23 +46,14 @@ export default function useUpdateOrganizationVisual(organizationId: string) {
 
       if (!response.ok) throw await CustomError.fromResponse(response);
 
-      return response.json() as Promise<
-        OrganizationWithProfile["profile"]["image"]
-      >;
+      return response.json() as Promise<Profile["image"]>;
     },
     onSuccess: (image) => {
-      queryClient.setQueryData<OrganizationWithProfile>(
-        ["organizations", organizationId],
-        (prev) =>
-          prev ? { ...prev, profile: { ...prev.profile, image } } : prev,
+      queryClient.setQueryData<{ profile: Profile }>(queryKey, (prev) =>
+        prev ? { ...prev, profile: { ...prev.profile, image } } : prev,
       );
     },
   });
 
-  return {
-    updateOrganizationVisual,
-    error,
-    reset,
-    isPending,
-  };
+  return { updateVisual, error, reset, isPending };
 }

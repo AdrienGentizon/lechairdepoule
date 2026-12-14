@@ -12,6 +12,8 @@ const en = {
   signing_in: "Signing in…",
   sign_out: "Sign out",
   pseudo_label: "Pseudo",
+  pseudo_dialog_title: "Choose your pseudo",
+  pseudo_dialog_description: "Pick a display name to continue.",
   slug_label: "Page address",
   slug_hint: "This is what will appear in the URL of your page",
   slug_confirm:
@@ -38,6 +40,8 @@ const fr = {
   signing_in: "Connexion en cours…",
   sign_out: "Se déconnecter",
   pseudo_label: "Pseudo",
+  pseudo_dialog_title: "Choisissez votre pseudo",
+  pseudo_dialog_description: "Choisissez un nom d'affichage pour continuer.",
   slug_label: "Adresse de la page",
   slug_hint: "C'est ce qui s'affichera dans l'url de votre page",
   slug_confirm:
