@@ -5,7 +5,7 @@ import getLoggableUser from "@cdp/lib/getLoggableUser";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
-import replaceMessageBodyMentionWIthUserName from "@/lib/forum/replaceMessageBodyMentionWIthUserName";
+import { replaceMessageBodyMentionWIthUserName } from "@/lib/forum/mentions";
 import selectUnreadUsernotifications from "@/lib/forum/selectUnreadUsernotifications";
 import updateUserMentions from "@/lib/forum/updateUserMentions";
 import { UserNotifications } from "@/lib/types";

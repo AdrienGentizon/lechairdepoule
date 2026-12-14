@@ -3,18 +3,20 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
 import getLoggableUser from "@cdp/lib/getLoggableUser";
-import sanitizeMentions from "@cdp/lib/sanitizeMentions";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
 import { selectUsersFromId } from "@/lib/auth/selectUsersFromId";
 import selectUsersFromPseudo from "@/lib/auth/selectUsersFromPseudo";
 import deleteConversationFromId from "@/lib/forum/deleteConversationFromId";
-import getMentionedPseudos from "@/lib/forum/getMentionedPseudos";
 import insertMentions from "@/lib/forum/insertMentions";
 import insertMessageIntoConversation from "@/lib/forum/insertMessageIntoConversation";
-import replaceMessageBodyMentionWIthUserId from "@/lib/forum/replaceMessageBodyMentionWIthUserId";
-import replaceMessageBodyMentionWIthUserName from "@/lib/forum/replaceMessageBodyMentionWIthUserName";
+import {
+  getMaybeMentionedUserIds,
+  getMentionedPseudos,
+  replaceMessageBodyMentionWIthUserId,
+  replaceMessageBodyMentionWIthUserName,
+} from "@/lib/forum/mentions";
 import selectConversationFromId from "@/lib/forum/selectConversationFromId";
 import selectConversationMessages from "@/lib/forum/selectConversationMessages";
 import updateConversationFromId from "@/lib/forum/updateConversationFromId";
@@ -42,25 +44,8 @@ export async function GET(
     }
 
     const messages = await selectConversationMessages(params.conversationId);
-    const mentionedUserIds = messages.reduce((acc: string[], curr) => {
-      const mentionedUserIds = getMentionedPseudos(curr.body);
-      return [
-        ...acc.filter((id) => !mentionedUserIds.includes(id)),
-        ...mentionedUserIds,
-      ];
-    }, []);
-
-    const users = await selectUsersFromId(sanitizeMentions(mentionedUserIds));
-    const mentionedUsers = mentionedUserIds.reduce(
-      (acc: { id: string; pseudo: string }[], curr) => {
-        const user = users.find(({ id }) => `@${id}` === curr);
-        if (!user?.pseudo) return acc;
-        return [
-          ...acc.filter(({ id }) => id !== user.id),
-          { id: user.id, pseudo: user.pseudo },
-        ];
-      },
-      [],
+    const mentionedUsers = await selectUsersFromId(
+      getMaybeMentionedUserIds(messages.map((message) => message.body)),
     );
 
     trace.log();
