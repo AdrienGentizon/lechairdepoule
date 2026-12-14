@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
 import getLoggableUser from "@cdp/lib/getLoggableUser";
+import sanitizeMentions from "@cdp/lib/sanitizeMentions";
 import Trace from "@cdp/lib/trace";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
@@ -49,9 +50,7 @@ export async function GET(
       ];
     }, []);
 
-    const users = await selectUsersFromId(
-      mentionedUserIds.map((mention) => mention.replace("@", "")),
-    );
+    const users = await selectUsersFromId(sanitizeMentions(mentionedUserIds));
     const mentionedUsers = mentionedUserIds.reduce(
       (acc: { id: string; pseudo: string }[], curr) => {
         const user = users.find(({ id }) => `@${id}` === curr);
