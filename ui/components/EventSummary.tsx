@@ -1,3 +1,5 @@
+import { SealIcon } from "@phosphor-icons/react/ssr";
+
 import { ReactNode } from "react";
 
 import { LOCALE, getEventTime } from "@cdp/lib/date";
@@ -35,46 +37,67 @@ function Datestamp({ startDate }: { startDate: string }) {
 
 function SummaryTitle({ title }: { title: string }) {
   return (
-    <span className="text-balance text-xl font-semibold uppercase leading-none">
+    <span className="text-balance text-xl font-semibold uppercase leading-snug">
       {title}
     </span>
   );
 }
 
-function SummaryDescription({
-  description,
-  variant,
-}: {
-  description?: string | null;
-  variant: "CDP" | "PP" | "HORS_LES_MURS";
-}) {
+function SummaryDescription({ description }: { description: string | null }) {
   if (!description) return null;
+  return <span className="text-sm font-light leading-none">{description}</span>;
+}
+
+function VenueTimetableAndEntryFee({
+  venue,
+  startTime,
+  price,
+}: {
+  venue: string | null;
+  startTime: string | null;
+  price: string | null;
+}) {
+  const parts = [
+    venue && <span key="venue">{venue}</span>,
+    startTime && (
+      <time key="time" dateTime={startTime}>
+        {getEventTime(startTime)}
+      </time>
+    ),
+    price && <span key="price">{price}</span>,
+  ].filter(Boolean);
+  if (parts.length === 0) return null;
   return (
-    <span
-      className={cn(
-        "font-light leading-none",
-        ["CDP", "PP"].includes(variant) && "text-purple-300",
-      )}
-    >
-      {description}
+    <span className="flex items-center pt-2 leading-none text-purple-300">
+      {parts.map((part, index) => (
+        <span key={index} className="flex items-center leading-none">
+          {index > 0 && <>&nbsp;&middot;&nbsp;</>}
+          {part}
+        </span>
+      ))}
     </span>
   );
 }
 
-function TimetableAndEntryFee({
-  startTime,
-  price,
-}: {
-  startTime: string | null;
-  price: string | null;
-}) {
-  if (!startTime && !price) return null;
+function SoldOutSeal() {
   return (
-    <span className="flex items-center leading-none text-purple-300">
-      {startTime && <time dateTime={startTime}>{getEventTime(startTime)}</time>}
-
-      {startTime && price && <>&nbsp;&middot;&nbsp;</>}
-      {price && <span className="leading-none">{price}</span>}
+    <span
+      aria-hidden
+      className="absolute right-2 z-20 grid rotate-6 place-items-center items-center [grid-template-areas:'stack']"
+    >
+      <SealIcon
+        size={64}
+        strokeWidth={8}
+        weight="fill"
+        className="fill-purple-950 stroke-purple-500 [grid-area:stack]"
+        aria-hidden
+      />
+      <span
+        lang="en"
+        className="font-courier w-min text-center text-xs font-bold uppercase leading-none text-purple-300 [grid-area:stack]"
+      >
+        Sold out
+      </span>
     </span>
   );
 }
@@ -82,61 +105,58 @@ function TimetableAndEntryFee({
 export default function EventSummary({
   as: Tag = "summary",
   className,
-  children,
-  startDate,
-  startTime,
-  price,
-  title,
-  description,
-  aria,
-  variant = "HORS_LES_MURS",
+  event,
+  badge,
+  actions,
 }: {
   as?: "summary" | "li" | "div";
   className?: string;
-  children?: ReactNode;
-  startDate: string;
-  startTime: string | null;
-  price: string | null;
-  title: string;
-  description?: string | null;
-  aria?: { title: string };
-  variant?: "CDP" | "PP" | "HORS_LES_MURS";
+  event: {
+    title: string;
+    shortDescription: string | null;
+    venue: string | null;
+    startDate: string;
+    startTime: string | null;
+    price?: string | null;
+    soldOutAt?: string | null;
+  };
+  badge?: ReactNode;
+  actions?: ReactNode;
 }) {
-  const showTimetableAndEntryFee = !["CDP", "PP"].includes(variant);
-  const ariaTitle =
-    aria?.title ??
-    [
-      title,
-      description,
-      new Date(startDate).toLocaleDateString(LOCALE, {
-        timeZone: "UTC",
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-      }),
-      startTime && getEventTime(startTime),
-      price,
-    ]
-      .filter(Boolean)
-      .join(", ");
+  const { title, shortDescription, venue, startDate, startTime } = event;
+  const price = event.price ?? null;
+  const ariaTitle = [
+    title,
+    shortDescription,
+    venue,
+    new Date(startDate).toLocaleDateString(LOCALE, {
+      timeZone: "UTC",
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    }),
+    startTime && getEventTime(startTime),
+    price,
+    event.soldOutAt && "complet",
+  ]
+    .filter(Boolean)
+    .join(", ");
 
   return (
     <Tag className={cn("grid grid-cols-[5rem_1fr] gap-2", className)}>
       <span className="sr-only">{ariaTitle}</span>
       <Datestamp startDate={startDate} />
-      <div
-        aria-hidden
-        className="flex flex-col justify-center gap-1.5 leading-none"
-      >
+      <div aria-hidden className="flex flex-col justify-center">
         <SummaryTitle title={title} />
-        <div className="flex flex-col gap-0.5">
-          <SummaryDescription description={description} variant={variant} />
-          {showTimetableAndEntryFee && (
-            <TimetableAndEntryFee startTime={startTime} price={price} />
-          )}
-        </div>
+        <SummaryDescription description={shortDescription} />
+        <VenueTimetableAndEntryFee
+          venue={venue}
+          startTime={startTime}
+          price={price}
+        />
       </div>
-      {children}
+      {event.soldOutAt ? <SoldOutSeal /> : badge}
+      {actions}
     </Tag>
   );
 }

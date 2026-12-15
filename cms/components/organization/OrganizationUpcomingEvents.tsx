@@ -38,15 +38,7 @@ export default function OrganizationUpcomingEvents({
       )}
       <ul role="list" className="flex flex-col gap-2">
         {events.map((event) => (
-          <EventSummary
-            key={event.id}
-            as="li"
-            startDate={event.startDate}
-            startTime={event.startTime}
-            price={null}
-            title={event.title}
-            description={event.shortDescription ?? event.venue}
-          />
+          <EventSummary key={event.id} as="li" event={event} />
         ))}
       </ul>
       <Link

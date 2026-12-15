@@ -4,11 +4,8 @@ import Markdown from "react-markdown";
 import type { Metadata } from "next";
 import Image from "next/image";
 
-import { LOCALE } from "@cdp/lib/date";
-
 import EventItem from "@/components/EventsList/EventItem";
 import EventsList from "@/components/EventsList/EventsList";
-import { PP_ORGANIZATION_ID } from "@/lib/const";
 import getCachedHomeEvents from "@/lib/events/getCachedHomeEvents";
 
 export const revalidate = 86400; // 24 * 60 * 60;
@@ -34,13 +31,6 @@ export default async function Home() {
           return (
             <EventItem
               key={event.id}
-              variant={
-                event.organizationId === PP_ORGANIZATION_ID ? "PP" : "CDP"
-              }
-              summary={{
-                title: event.title,
-                description: event.shortDescription,
-              }}
               event={event}
               image={
                 event.coverUrl &&
@@ -59,20 +49,6 @@ export default async function Home() {
               details={
                 event.description && <Markdown>{event.description}</Markdown>
               }
-              aria={{
-                title: [
-                  event.title,
-                  new Date(event.startDate).toLocaleDateString(LOCALE, {
-                    timeZone: "UTC",
-                    weekday: "long",
-                    day: "numeric",
-                    month: "long",
-                  }),
-                  event.soldOutAt && "complet",
-                ]
-                  .filter(Boolean)
-                  .join(", "),
-              }}
             />
           );
         })}

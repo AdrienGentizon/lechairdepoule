@@ -105,14 +105,9 @@ export default function EventsList({
       <Details id={event.id} name="events">
         <EventSummary
           className="grid-cols-[5rem_1fr_auto] items-center pr-4"
-          startDate={event.startDate}
-          startTime={event.startTime}
-          price={event.price}
-          title={event.title}
-          description={event.shortDescription ?? event.venue}
-        >
-          {renderActions?.(event)}
-        </EventSummary>
+          event={event}
+          actions={renderActions?.(event)}
+        />
         <Details.Content>
           {event.imageUrl && event.imageWidth && event.imageHeight && (
             <Image

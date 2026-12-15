@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
-import { LOCALE, getEventTime } from "@cdp/lib/date";
-
 import CreateEventButton from "@/components/CreateEventButton/CreateEventButton";
 import EventItem from "@/components/EventsList/EventItem";
 import EventsList from "@/components/EventsList/EventsList";
@@ -32,11 +30,6 @@ export default async function AgendaPage() {
           return (
             <EventItem
               key={event.id}
-              variant="HORS_LES_MURS"
-              summary={{
-                title: event.title,
-                description: event.venue ?? event.shortDescription,
-              }}
               event={event}
               image={
                 event.coverUrl &&
@@ -56,23 +49,6 @@ export default async function AgendaPage() {
               details={
                 event.description && <TextParser text={event.description} />
               }
-              aria={{
-                title: [
-                  event.title,
-                  event.venue,
-                  new Date(event.startDate).toLocaleDateString(LOCALE, {
-                    timeZone: "UTC",
-                    weekday: "long",
-                    day: "numeric",
-                    month: "long",
-                  }),
-                  event.startTime && getEventTime(event.startTime),
-                  event.price,
-                  event.soldOutAt && "complet",
-                ]
-                  .filter(Boolean)
-                  .join(", "),
-              }}
             />
           );
         })}
