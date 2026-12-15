@@ -11,6 +11,7 @@ import { useState } from "react";
 
 import z from "zod";
 
+import dictionaries from "@cdp/lib/i18n/dictionaries/forms";
 import { Event } from "@cdp/lib/types";
 import Button, { buttonClassName } from "@cdp/ui/Button";
 import {
@@ -23,6 +24,7 @@ import {
 import UploadFileButton from "@cdp/ui/UploadFileButton";
 import cn from "@cdp/ui/cn";
 
+import useT from "@/components/i18n/useT";
 import { EventInput, EventInputSchema, frErrorMap } from "@/lib/validation";
 
 const EVENT_TYPE_LABELS = {
@@ -65,6 +67,7 @@ export default function EventForm({
       | { action: "REPLACE"; file: File },
   ) => void;
 }) {
+  const dictionary = useT(dictionaries);
   const isUpdate = defaultValue !== undefined;
 
   const [cover, setCover] = useState<
@@ -139,8 +142,8 @@ export default function EventForm({
     >
       <div className="relative flex flex-col overflow-y-auto pr-1">
         <InputField
-          label="Titre"
-          hint="100 caractères max."
+          label={dictionary.event_title_label}
+          hint={dictionary.event_title_hint}
           id="title"
           name="title"
           required
@@ -151,8 +154,8 @@ export default function EventForm({
         />
 
         <InputField
-          label="Description courte"
-          hint="150 caractères max."
+          label={dictionary.event_short_description_label}
+          hint={dictionary.event_short_description_hint}
           id="shortDescription"
           name="shortDescription"
           defaultValue={defaultValue?.shortDescription ?? ""}
@@ -162,7 +165,8 @@ export default function EventForm({
 
         <div className="flex flex-col">
           <Label htmlFor="description">
-            Description<span aria-hidden>*</span>
+            {dictionary.event_description_label}
+            <span aria-hidden>*</span>
           </Label>
           <textarea
             id="description"
@@ -176,7 +180,7 @@ export default function EventForm({
           />
           <HintOrErrorMessage
             id="description"
-            hint="5000 caractères max."
+            hint={dictionary.event_description_hint}
             errors={errors.description ?? []}
           />
         </div>

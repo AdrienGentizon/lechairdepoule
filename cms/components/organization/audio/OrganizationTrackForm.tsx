@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import z from "zod";
 
+import formsDictionaries from "@cdp/lib/i18n/dictionaries/forms";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Button from "@cdp/ui/Button";
 import { ErrorMessage, InputField } from "@cdp/ui/Form";
@@ -27,6 +28,7 @@ export default function OrganizationTrackForm({
   onSubmit: (inputs: OrganizationTrackInput) => void;
 }) {
   const dictionary = useT(dictionaries);
+  const formDictionary = useT(formsDictionaries);
   const [errors, setErrors] = useState<
     Partial<Record<keyof OrganizationTrackInput, string[]>>
   >({});
@@ -56,7 +58,7 @@ export default function OrganizationTrackForm({
       }}
     >
       <InputField
-        label={dictionary.organization_track_title}
+        label={formDictionary.audio_title_label}
         id="title"
         name="title"
         required
@@ -64,15 +66,15 @@ export default function OrganizationTrackForm({
         onResetError={() => resetError("title")}
       />
       <InputField
-        label={dictionary.organization_track_credits}
+        label={formDictionary.audio_credits_label}
         id="credits"
         name="credits"
         errors={errors.credits}
         onResetError={() => resetError("credits")}
       />
       <InputField
-        label={dictionary.organization_track_file}
-        hint={dictionary.organization_track_file_hint}
+        label={formDictionary.audio_file_label}
+        hint={formDictionary.audio_file_hint}
         id="file"
         name="file"
         type="file"

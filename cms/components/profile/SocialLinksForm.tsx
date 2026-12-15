@@ -8,6 +8,7 @@ import {
 
 import { useState } from "react";
 
+import formsDictionaries from "@cdp/lib/i18n/dictionaries/forms";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Button from "@cdp/ui/Button";
 import { ErrorMessage, Input } from "@cdp/ui/Form";
@@ -37,6 +38,7 @@ export default function SocialLinksForm({
   onSubmit: (inputs: OrganizationSocialLinksInput) => void;
 }) {
   const dictionary = useT(dictionaries);
+  const formDictionary = useT(formsDictionaries);
   const [urls, setUrls] = useState(() =>
     Object.fromEntries(
       SocialPlatformSchema.options.map((platform) => [
@@ -118,7 +120,7 @@ export default function SocialLinksForm({
                 >
                   <TrashIcon size={18} aria-hidden />
                   <span className="sr-only">
-                    {dictionary.organization_social_link_clear(label)}
+                    {formDictionary.org_social_link_clear(label)}
                   </span>
                 </button>
               </div>

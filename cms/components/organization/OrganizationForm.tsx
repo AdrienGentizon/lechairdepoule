@@ -12,7 +12,7 @@ import { useState } from "react";
 
 import z from "zod";
 
-import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
+import formsDictionaries from "@cdp/lib/i18n/dictionaries/forms";
 import { Location } from "@cdp/lib/types";
 import Button, { buttonClassName } from "@cdp/ui/Button";
 import { HintOrErrorMessage, InputField, Label } from "@cdp/ui/Form";
@@ -41,7 +41,7 @@ export default function OrganizationForm({
   onResetErrors?: () => void;
   onSubmit: (inputs: OrganizationInput) => void;
 }) {
-  const dictionary = useT(dictionaries);
+  const formDictionary = useT(formsDictionaries);
   const [showStreetField, setShowStreetField] = useState(
     Boolean(defaultValue?.street),
   );
@@ -109,7 +109,7 @@ export default function OrganizationForm({
         if (
           defaultValue &&
           parsedInputs.data.slug !== defaultValue.slug &&
-          !window.confirm(dictionary.organization_slug_confirm)
+          !window.confirm(formDictionary.org_slug_confirm)
         ) {
           return;
         }

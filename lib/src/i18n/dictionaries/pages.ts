@@ -42,12 +42,7 @@ const en = {
   organization_social_link_new_tab: "(opens in a new tab)",
   organization_social_links_add: "Add your networks",
   organization_social_links_edit: "Edit the links",
-  organization_social_link_clear: (platform: string) => `Clear ${platform}`,
   organization_track_add: "Add a track",
-  organization_track_title: "Title",
-  organization_track_credits: "Credits",
-  organization_track_file: "Audio file",
-  organization_track_file_hint: "MP3, 10 MB max.",
   organization_track_limit_reached: (max: number) =>
     `A playlist holds ${max} tracks at most. Delete one to add another.`,
   organization_track_delete: (title: string) => `Delete ${title}`,
@@ -58,8 +53,6 @@ const en = {
   organization_visual_empty: "No visual",
   organization_visual_select: "Select an image",
   organization_visual_remove: "Remove the visual",
-  organization_slug_confirm:
-    "Changing the page address (slug) will break all previous links to this organization. Continue?",
   organizations_empty_heading: "Welcome",
   organizations_empty: "Create your org to share your events",
   organization_types: {
@@ -142,12 +135,7 @@ const fr = {
   organization_social_link_new_tab: "(s'ouvre dans un nouvel onglet)",
   organization_social_links_add: "Ajouter vos réseaux",
   organization_social_links_edit: "Modifier les liens",
-  organization_social_link_clear: (platform: string) => `Effacer ${platform}`,
   organization_track_add: "Ajouter un morceau",
-  organization_track_title: "Titre",
-  organization_track_credits: "Crédits",
-  organization_track_file: "Fichier audio",
-  organization_track_file_hint: "MP3, 10 Mo max.",
   organization_track_limit_reached: (max: number) =>
     `Une playlist contient ${max} morceaux au maximum. Supprimez-en un pour en ajouter.`,
   organization_track_delete: (title: string) => `Supprimer ${title}`,
@@ -158,8 +146,6 @@ const fr = {
   organization_visual_empty: "Pas de visuel",
   organization_visual_select: "Sélectionner une image",
   organization_visual_remove: "Retirer le visuel",
-  organization_slug_confirm:
-    "Changer l'adresse de la page (slug) cassera tous les anciens liens vers cette organisation. Continuer ?",
   organizations_empty_heading: "Bienvenue",
   organizations_empty: "Créez votre orga pour partager vos événements",
   organization_types: {
