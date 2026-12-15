@@ -30,6 +30,7 @@ export default async function insertEvent(
         venue: string | null;
         url: string | null;
         visibility: string;
+        soldOutAt: string | null;
         createdAt: string;
         updatedAt: string;
         deletedAt: string | null;
@@ -90,6 +91,7 @@ export default async function insertEvent(
       venue,
       url,
       visibility,
+      sold_out_at::text,
       created_at::text,
       updated_at::text,
       deleted_at::text;`

@@ -26,6 +26,7 @@ export default async function selectPublicOrganizationEvents({
       venue: string | null;
       url: string | null;
       visibility: string;
+      soldOutAt: string | null;
       createdAt: string;
       updatedAt: string;
       deletedAt: string | null;
@@ -49,6 +50,7 @@ export default async function selectPublicOrganizationEvents({
       e.venue,
       e.url,
       e.visibility,
+      e.sold_out_at::text,
       e.created_at::text,
       e.updated_at::text,
       e.deleted_at::text

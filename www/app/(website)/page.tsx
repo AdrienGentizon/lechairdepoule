@@ -68,6 +68,7 @@ export default async function Home() {
                     day: "numeric",
                     month: "long",
                   }),
+                  event.soldOutAt && "complet",
                 ]
                   .filter(Boolean)
                   .join(", "),

@@ -33,6 +33,7 @@ export default async function selectEvents({
         price: string | null;
         venue: string | null;
         url: string | null;
+        soldOutAt: string | null;
         createdAt: string;
         updatedAt: string;
         organizationId: string;
@@ -58,6 +59,7 @@ export default async function selectEvents({
       e.price,
       e.venue,
       e.url,
+      e.sold_out_at::text as "soldOutAt",
       e.created_at::text as "createdAt",
       e.updated_at::text as "updatedAt",
       e.organization_id::text as "organizationId",

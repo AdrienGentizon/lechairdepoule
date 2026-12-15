@@ -68,6 +68,7 @@ export default async function AgendaPage() {
                   }),
                   event.startTime && getEventTime(event.startTime),
                   event.price,
+                  event.soldOutAt && "complet",
                 ]
                   .filter(Boolean)
                   .join(", "),
