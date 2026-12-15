@@ -1,5 +1,6 @@
 import {
   CircleNotchIcon,
+  CopyIcon,
   EyeClosedIcon,
   EyeIcon,
   PencilSimpleIcon,
@@ -15,6 +16,7 @@ import Badge from "@cdp/ui/Badge";
 import Button from "@cdp/ui/Button";
 
 import CreateEventTrigger from "@/components/event/CreateEventTrigger";
+import DuplicateEventTrigger from "@/components/event/DuplicateEventTrigger";
 import EventsList from "@/components/event/EventsList";
 import useUpdateEventStatus from "@/components/event/useUpdateEventStatus";
 import useT from "@/components/i18n/useT";
@@ -117,6 +119,15 @@ export default function OrganizationEventsList({
                 {dictionary.event_published_aria(event.title)}
               </span>
             </button>
+            <DuplicateEventTrigger
+              organization={organization}
+              event={event}
+              className="cursor-pointer text-neutral-300 transition-colors hover:text-purple-400"
+              title="Dupliquer l'événement"
+            >
+              <CopyIcon size={20} aria-hidden />
+              <span className="sr-only">Dupliquer {event.title}</span>
+            </DuplicateEventTrigger>
             <Link
               href={`/organizations/${organization.slug}/events/${event.id}`}
               className="text-neutral-300 hover:text-purple-400"

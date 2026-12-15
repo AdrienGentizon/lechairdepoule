@@ -126,6 +126,16 @@ export const EventUpdateInputSchema = EventInputSchema.omit({
 
 export type EventUpdateInput = z.infer<typeof EventUpdateInputSchema>;
 
+export const EventDuplicateInputSchema = EventInputSchema.pick({
+  title: true,
+  startDate: true,
+  startTime: true,
+  endDate: true,
+  endTime: true,
+});
+
+export type EventDuplicateInput = z.infer<typeof EventDuplicateInputSchema>;
+
 export const EventStatusInputSchema = z.object({
   status: z.enum(["PUBLISHED", "UNPUBLISHED"]),
 });

@@ -10,6 +10,7 @@ import Trace from "@cdp/lib/trace";
 import { Event } from "@cdp/lib/types";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
+import countEventsByImageKey from "@/lib/event/countEventsByImageKey";
 import selectOrganizationEvent from "@/lib/event/selectOrganizationEvent";
 import updateEvent from "@/lib/event/updateEvent";
 import revalidateWww from "@/lib/revalidateWww";
@@ -158,7 +159,12 @@ export async function PATCH(
     }
 
     if (currentEvent.imageKey && currentEvent.imageKey !== image.imageKey) {
-      await imagesStorage.deleteObject({ key: currentEvent.imageKey });
+      const remainingReferences = await countEventsByImageKey({
+        imageKey: currentEvent.imageKey,
+      });
+      if (remainingReferences === 0) {
+        await imagesStorage.deleteObject({ key: currentEvent.imageKey });
+      }
     }
 
     revalidateTag("eventsByPeriod", { expire: 0 });
