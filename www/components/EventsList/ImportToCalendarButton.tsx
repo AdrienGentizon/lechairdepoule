@@ -28,10 +28,11 @@ export default function ImportToCalendarButton({ ics }: { ics: ICS }) {
   return (
     <a
       href={buildHref(ics)}
-      className="absolute right-4 top-4 -translate-y-1/2"
+      className="font-courier flex items-center gap-1.5 self-end text-sm text-neutral-100 underline"
     >
-      <CalendarIcon className="size-5" />
-      <span className="sr-only">Ajouter {ics.title} à mon calendrier</span>
+      <CalendarIcon size={16} aria-hidden />
+      Ajouter au calendrier
+      <span className="sr-only">: {ics.title}</span>
     </a>
   );
 }

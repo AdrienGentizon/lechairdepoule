@@ -68,17 +68,17 @@ export default function EventItem({
             </span>
           )}
         </EventSummary>
-        <ImportToCalendarButton
-          ics={{
-            title: summary.title,
-            startDate: event.startDate,
-            startTime: event.startTime,
-            endDate: event.endDate,
-            endTime: event.endTime,
-            timezone: event.timezone,
-          }}
-        />
         <Details.Content>
+          <ImportToCalendarButton
+            ics={{
+              title: summary.title,
+              startDate: event.startDate,
+              startTime: event.startTime,
+              endDate: event.endDate,
+              endTime: event.endTime,
+              timezone: event.timezone,
+            }}
+          />
           {image}
           {details && (
             <div className="font-courier whitespace-pre-wrap font-light leading-tight">
