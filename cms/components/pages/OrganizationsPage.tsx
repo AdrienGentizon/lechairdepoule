@@ -6,8 +6,10 @@ import {
   PlusCircleIcon,
 } from "@phosphor-icons/react";
 
+import { ReactNode } from "react";
+
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect, useRouter } from "next/navigation";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
 
 import { LOCALE } from "@cdp/lib/date";
@@ -22,18 +24,89 @@ import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
 import OrganizationForm from "@/components/organization/OrganizationForm";
 import OrganizationIcon from "@/components/organization/OrganizationIcon";
+import SelectOrganizationDialog from "@/components/organization/SelectOrganizationDialog";
 import useCreateOrganization from "@/components/organization/hooks/useCreateOrganization";
+
+const actionParser = parseAsStringLiteral([
+  "create-event",
+  "edit-event",
+  "create-organization",
+]);
+
+const nextParser = parseAsStringLiteral(["create-event"]);
+
+function CreateOrganizationButton() {
+  const dictionary = useT(dictionaries);
+  const router = useRouter();
+  const [action, setAction] = useQueryState("action", actionParser);
+  const [next, setNext] = useQueryState("next", nextParser);
+  const { createOrganization, isPending } = useCreateOrganization();
+
+  return (
+    <Dialog
+      open={action === "create-organization"}
+      onOpenChange={(open) => {
+        setAction(open ? "create-organization" : null);
+        setNext(null);
+      }}
+    >
+      <Dialog.Trigger render={<Button variant={"secondary"} />}>
+        <PlusCircleIcon size={18} aria-hidden />
+        {dictionary.organization_create}
+      </Dialog.Trigger>
+      <Dialog.Content className="landscape:max-w-2xl">
+        <Dialog.Title>{dictionary.organization_create}</Dialog.Title>
+        <OrganizationForm
+          submitLabel={dictionary.organization_activate}
+          isPending={isPending}
+          onSubmit={(inputs) => {
+            createOrganization(inputs, {
+              onSuccess: (organization) => {
+                if (next === "create-event") {
+                  return router.push(
+                    `/organizations/${organization.slug}?action=create-event`,
+                  );
+                }
+                setAction(null);
+              },
+            });
+          }}
+        />
+      </Dialog.Content>
+    </Dialog>
+  );
+}
+
+function PageContainer({
+  headerAction,
+  children,
+}: {
+  headerAction?: ReactNode;
+  children: ReactNode;
+}) {
+  const dictionary = useT(dictionaries);
+
+  return (
+    <Main className="grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-y-auto">
+      <PageHeader
+        heading={dictionary.organizations_h1}
+        className="justify-between"
+      >
+        {headerAction}
+      </PageHeader>
+      {children}
+    </Main>
+  );
+}
 
 export default function OrganizationsPage() {
   const dictionary = useT(dictionaries);
   const { me, isLoading } = useMe();
 
-  const [open, setOpen] = useQueryState(
-    "dialog",
-    parseAsStringLiteral(["create"]),
-  );
+  const router = useRouter();
 
-  const { createOrganization, isPending } = useCreateOrganization();
+  const [action, setAction] = useQueryState("action", actionParser);
+  const [, setNext] = useQueryState("next", nextParser);
 
   if (isLoading)
     return (
@@ -44,68 +117,70 @@ export default function OrganizationsPage() {
 
   if (!me) return notFound();
 
-  return (
-    <Main className="grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-y-auto">
-      <PageHeader
-        heading={dictionary.organizations_h1}
-        className="justify-between"
-      >
-        {me.organizations.length > 0 && (
-          <Dialog
-            open={open === "create"}
-            onOpenChange={(open) => setOpen(open ? "create" : null)}
-          >
-            <Dialog.Trigger render={<Button variant={"secondary"} />}>
-              <PlusCircleIcon size={18} aria-hidden />
-              {dictionary.organization_create}
-            </Dialog.Trigger>
-            <Dialog.Content className="landscape:max-w-3xl">
-              <Dialog.Title>{dictionary.organization_create}</Dialog.Title>
-              <OrganizationForm
-                submitLabel={dictionary.organization_activate}
-                isPending={isPending}
-                onSubmit={(inputs) => {
-                  createOrganization(inputs, {
-                    onSuccess: () => {
-                      setOpen(null);
-                    },
-                  });
-                }}
-              />
-            </Dialog.Content>
-          </Dialog>
+  const organizations =
+    action === "create-event"
+      ? me.organizations.filter(({ isOwner }) => isOwner)
+      : me.organizations;
+
+  const toOrganizationHref = (slug: string) =>
+    action === "create-event"
+      ? `/organizations/${slug}?action=create-event`
+      : `/organizations/${slug}`;
+
+  const isEventAction = action === "create-event" || action === "edit-event";
+
+  if (isEventAction && organizations.length === 1) {
+    redirect(toOrganizationHref(organizations[0].slug));
+  }
+
+  if (action === "create-event")
+    return (
+      <PageContainer>
+        {me.pseudo && me.cmsTosAcceptedAt && (
+          <SelectOrganizationDialog
+            className="landscape:max-w-3xl"
+            title={dictionary.event_create_welcome_title(me.pseudo)}
+            description={
+              organizations.length > 0
+                ? dictionary.event_create_welcome_description
+                : dictionary.event_create_welcome_description_empty
+            }
+            organizations={organizations}
+            onSelect={(slug) => router.push(toOrganizationHref(slug))}
+            onCreateNew={() => {
+              setAction("create-organization");
+              setNext("create-event");
+            }}
+            onClose={() => setAction(null)}
+          />
         )}
-      </PageHeader>
-      {me.organizations.length === 0 && (
-        <div className="flex h-full flex-col items-center justify-center gap-4">
+      </PageContainer>
+    );
+
+  if (organizations.length === 0)
+    return (
+      <PageContainer>
+        <div className="flex h-full flex-col items-center justify-center gap-6">
           <div className="text-center">
-            <h2 className="text-xl font-semibold">
+            <h2 className="animate-rainbow text-xl font-semibold motion-reduce:animate-none">
               {dictionary.organizations_empty_heading}
             </h2>
             <p className="max-w-sm text-balance text-center text-neutral-100">
               {dictionary.organizations_empty}
             </p>
           </div>
-          <div className="w-full max-w-sm">
-            <OrganizationForm
-              submitLabel={dictionary.organization_activate}
-              isPending={isPending}
-              onSubmit={(inputs) => {
-                createOrganization(inputs, {
-                  onSuccess: () => {
-                    setOpen(null);
-                  },
-                });
-              }}
-            />
-          </div>
+          <CreateOrganizationButton />
         </div>
-      )}
+      </PageContainer>
+    );
+
+  return (
+    <PageContainer headerAction={<CreateOrganizationButton />}>
       <ul
         role="list"
         className="auto-rows-40 grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4 overflow-y-auto"
       >
-        {me.organizations.map((organization) => {
+        {organizations.map((organization) => {
           const type = organization.type ?? "OTHER";
           return (
             <li
@@ -114,7 +189,7 @@ export default function OrganizationsPage() {
             >
               <h2 className="inline-flex items-center gap-2 font-medium">
                 <Link
-                  href={`/organizations/${organization.slug}`}
+                  href={toOrganizationHref(organization.slug)}
                   className="outline-none after:absolute after:inset-0"
                 >
                   {organization.name}
@@ -154,6 +229,6 @@ export default function OrganizationsPage() {
           );
         })}
       </ul>
-    </Main>
+    </PageContainer>
   );
 }

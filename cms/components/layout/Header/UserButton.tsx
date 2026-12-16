@@ -86,8 +86,10 @@ export default function UserButton({
                 )}
                 {me?.organizations.length === 0 && (
                   <Link
-                    href="/organizations?dialog=create"
-                    aria-current={currentPage("/organizations?dialog=create")}
+                    href="/organizations?action=create-organization"
+                    aria-current={currentPage(
+                      "/organizations?action=create-organization",
+                    )}
                     className={buttonClassName({
                       className: "no-underline",
                     })}

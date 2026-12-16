@@ -74,7 +74,10 @@ export default function OrganizationsList({
             onChange={(e) => setQuery(e.target.value)}
           />
         </FormField>
-        <Link href="/organizations?dialog=create" className="ml-auto text-xs">
+        <Link
+          href="/organizations?action=create-organization"
+          className="ml-auto text-xs"
+        >
           {createLabel}
         </Link>
       </div>

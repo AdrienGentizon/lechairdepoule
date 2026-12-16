@@ -15,11 +15,15 @@ const TOS_HREF = "https://www.lechairdepoule.fr/legal";
 export default function CreateEventTrigger({
   organization,
   defaultMonth,
+  defaultOpen,
+  onClose,
   children,
   ...props
 }: ComponentProps<typeof Dialog.Trigger> & {
   organization: Organization;
   defaultMonth?: Date;
+  defaultOpen?: boolean;
+  onClose?: () => void;
 }) {
   const dictionary = useT(dictionaries);
 
@@ -31,14 +35,20 @@ export default function CreateEventTrigger({
     | { name: "HIDDEN" }
     | { name: "EVENT_TYPE" }
     | { name: "EVENT_INPUTS"; eventType: Event["type"] }
-  >({ name: "HIDDEN" });
+  >(defaultOpen ? { name: "EVENT_TYPE" } : { name: "HIDDEN" });
+
+  const close = () => {
+    setCreateEventStep({ name: "HIDDEN" });
+    onClose?.();
+  };
 
   return (
     <Dialog
       open={createEventStep.name !== "HIDDEN"}
       onOpenChange={(open) => {
         reset();
-        setCreateEventStep(open ? { name: "EVENT_TYPE" } : { name: "HIDDEN" });
+        if (!open) return close();
+        setCreateEventStep({ name: "EVENT_TYPE" });
       }}
     >
       <Dialog.Trigger {...props}>{children}</Dialog.Trigger>
@@ -75,10 +85,7 @@ export default function CreateEventTrigger({
             isPending={isPending}
             error={error}
             onSubmit={(inputs, cover) => {
-              createEvent(
-                { inputs, cover },
-                { onSuccess: () => setCreateEventStep({ name: "HIDDEN" }) },
-              );
+              createEvent({ inputs, cover }, { onSuccess: close });
             }}
           />
         )}

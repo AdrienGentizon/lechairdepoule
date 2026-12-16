@@ -80,6 +80,12 @@ const en = {
   event_add_to_calendar: "Add to calendar",
   event_read_more: "Read more",
   event_create: "Create an event",
+  event_create_welcome_title: (pseudo: string) => `Welcome back, ${pseudo}`,
+  event_create_welcome_description:
+    "To create an event, let's start by selecting the organization concerned",
+  event_create_welcome_description_empty:
+    "To create an event, let's start by creating an organization",
+  organization_select: "Select an organization…",
   event_create_type_titles: {
     EVENT: "New event",
     RELEASE: "New release",
@@ -132,9 +138,9 @@ const fr = {
   not_found_message: "Nous n'avons pas trouvé ce que vous cherchiez.",
   not_found_back_home: "Revenir à l'accueil",
   organization: "Organisation",
-  organization_create: "Créer une organisation",
+  organization_create: "Créer une orga",
   organization_activate: "Activer mon orga",
-  organization_edit: "Modifier l'organisation",
+  organization_edit: "Modifier l'orga",
   organization_save: "Enregistrer",
   organization_agenda: "Agenda",
   organization_playlist: "Playlist",
@@ -180,6 +186,12 @@ const fr = {
   event_add_to_calendar: "Ajouter au calendrier",
   event_read_more: "En savoir plus",
   event_create: "Créer un événement",
+  event_create_welcome_title: (pseudo: string) => `Bon retour, ${pseudo}`,
+  event_create_welcome_description:
+    "Pour créer un événement, commençons par sélectionner l'orga concernée",
+  event_create_welcome_description_empty:
+    "Pour créer un événement, commençons par créer une orga",
+  organization_select: "Sélectionner une orga…",
   event_create_type_titles: {
     EVENT: "Nouvel événement",
     RELEASE: "Nouvelle sortie",

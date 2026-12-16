@@ -9,6 +9,7 @@ import {
 } from "@phosphor-icons/react";
 
 import Link from "next/link";
+import { parseAsStringLiteral, useQueryState } from "nuqs";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import { Event } from "@cdp/lib/types";
@@ -41,6 +42,11 @@ export default function OrganizationEventsList({
 }) {
   const dictionary = useT(dictionaries);
 
+  const [action, setAction] = useQueryState(
+    "action",
+    parseAsStringLiteral(["create-event"]),
+  );
+
   const {
     updateEventStatus,
     isPending: isStatusPending,
@@ -59,6 +65,8 @@ export default function OrganizationEventsList({
           <CreateEventTrigger
             organization={organization}
             defaultMonth={selectedMonth}
+            defaultOpen={action === "create-event"}
+            onClose={() => setAction(null)}
             render={<Button variant="secondary" size="icon" />}
             title={dictionary.event_create}
           >

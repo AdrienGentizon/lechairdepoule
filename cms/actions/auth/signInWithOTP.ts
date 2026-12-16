@@ -41,7 +41,11 @@ async function upsertBetterAuthUser(inputs: {
   }
 }
 
-const allowedReturnTo = ["/organizations?dialog=create"];
+const allowedReturnTo = [
+  "/organizations?action=create-organization",
+  "/organizations?action=create-event",
+  "/organizations?action=edit-event",
+];
 
 const organizationPathPrefix = "/organizations/";
 

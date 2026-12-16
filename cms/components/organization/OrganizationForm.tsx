@@ -90,7 +90,7 @@ export default function OrganizationForm({
 
   return (
     <form
-      className="flex flex-col"
+      className="flex w-full flex-col"
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
