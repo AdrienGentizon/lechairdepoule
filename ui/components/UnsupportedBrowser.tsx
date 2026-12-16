@@ -3,6 +3,8 @@ import { SmileyXEyesIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import type { Locale } from "@cdp/lib/types";
 
+import InlineScript from "./InlineScript";
+
 const SHOW_IF_UNSUPPORTED_SCRIPT = `var warning = document.getElementById("unsupported-browser");
 document.getElementById("unsupported-browser-dismiss").onclick = function () {
   warning.hidden = true;
@@ -44,9 +46,7 @@ export default function UnsupportedBrowser({ locale }: { locale: Locale }) {
           {dictionary.unsupported_browser_message}
         </p>
       </div>
-      <script
-        dangerouslySetInnerHTML={{ __html: SHOW_IF_UNSUPPORTED_SCRIPT }}
-      />
+      <InlineScript html={SHOW_IF_UNSUPPORTED_SCRIPT} />
     </>
   );
 }
