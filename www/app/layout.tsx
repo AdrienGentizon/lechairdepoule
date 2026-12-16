@@ -3,6 +3,8 @@ import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
 import { Courier_Prime, Manrope } from "next/font/google";
 
+import UnsupportedBrowser from "@cdp/ui/UnsupportedBrowser";
+
 import Footer from "@/components/Footer/Footer";
 import Header from "@/components/Header/Header";
 import Main from "@/components/Main";
@@ -62,9 +64,7 @@ export default async function RootLayout({
           <RandomBackground assets={assets} />
           <Header />
           <Main>
-            <noscript className="flex items-center justify-center text-center align-middle text-sm font-medium text-purple-300">
-              Ce site nécessite JavaScript pour fonctionner correctement.
-            </noscript>
+            <UnsupportedBrowser locale="fr" />
             {children}
           </Main>
           <Footer />

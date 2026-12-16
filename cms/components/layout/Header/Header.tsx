@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+import UnsupportedBrowser from "@cdp/ui/UnsupportedBrowser";
+
 import UserButton from "@/components/layout/Header/UserButton";
 import AppSearch, { SearchTrigger } from "@/components/search/AppSearch";
 import { getLocale } from "@/lib/i18n";
@@ -31,6 +33,7 @@ export default async function Header() {
         </Suspense>
         <UserButton locale={locale} />
       </div>
+      <UnsupportedBrowser locale={locale} />
     </header>
   );
 }

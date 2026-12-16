@@ -1,5 +1,9 @@
 const en = {
   root_skip_content: "Skip to content",
+  noscript_message: "This site needs JavaScript to work properly.",
+  unsupported_browser_dismiss: "Close",
+  unsupported_browser_message:
+    "Sorry, it looks like your browser is not up to date enough. You will miss a good part of the site.",
   app_search_trigger: "Search the whole app",
   app_search_label: "Search",
   app_search_placeholder: "Looking for something?",
@@ -95,6 +99,11 @@ const en = {
 
 const fr = {
   root_skip_content: "Aller au contenu",
+  noscript_message:
+    "Ce site nécessite JavaScript pour fonctionner correctement.",
+  unsupported_browser_dismiss: "Fermer",
+  unsupported_browser_message:
+    "Désolé, il semble que votre navigateur ne soit pas suffisamment à jour. Vous allez manquer une bonne partie du site.",
   app_search_trigger: "Recherche dans toute l'app",
   app_search_label: "Rechercher",
   app_search_placeholder: "Quelque chose à chercher ?",
