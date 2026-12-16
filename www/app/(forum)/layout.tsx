@@ -1,4 +1,4 @@
-import { ReactNode, Suspense } from "react";
+import { ReactNode } from "react";
 
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 
@@ -18,26 +18,24 @@ export default async function ForumLayout({
   children: ReactNode;
 }) {
   return (
-    <Suspense>
-      <NuqsAdapter>
-        <PusherProvider>
-          <ReactQueryProvider>
-            <UIProvider>
-              {children}
-              <FloatingButtons
-                primary={
-                  <>
-                    <AdminButton />
-                    <UserButton />
-                  </>
-                }
-                secondary={<UserReportButton />}
-              />
-              <UpdateUserPseudoDialog />
-            </UIProvider>
-          </ReactQueryProvider>
-        </PusherProvider>
-      </NuqsAdapter>
-    </Suspense>
+    <NuqsAdapter>
+      <PusherProvider>
+        <ReactQueryProvider>
+          <UIProvider>
+            {children}
+            <FloatingButtons
+              primary={
+                <>
+                  <AdminButton />
+                  <UserButton />
+                </>
+              }
+              secondary={<UserReportButton />}
+            />
+            <UpdateUserPseudoDialog />
+          </UIProvider>
+        </ReactQueryProvider>
+      </PusherProvider>
+    </NuqsAdapter>
   );
 }

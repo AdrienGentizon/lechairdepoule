@@ -15,7 +15,7 @@ export default function NotFound({
     <>
       <SmileyXEyesIcon
         size={64}
-        className="animate-rainbow -mt-32"
+        className="animate-rainbow -mt-32 motion-reduce:animate-none"
         aria-hidden
       />
       <h1 className="text-2xl font-thin uppercase">

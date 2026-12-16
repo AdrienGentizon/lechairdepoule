@@ -1,5 +1,7 @@
 "use client";
 
+import { Suspense } from "react";
+
 import Loader from "@cdp/ui/Loader";
 
 import Button from "@/components/Button/Button";
@@ -10,7 +12,7 @@ import useConversations, {
 } from "@/lib/forum/useConversations";
 import { cn } from "@/lib/utils";
 
-export default function ForumPage() {
+function Forum() {
   const disableFilter = true;
 
   const { conversations, counts, isLoading, activeFilter, updateActiveFilter } =
@@ -64,5 +66,13 @@ export default function ForumPage() {
       </div>
       {isLoading && <Loader />}
     </div>
+  );
+}
+
+export default function ForumPage() {
+  return (
+    <Suspense>
+      <Forum />
+    </Suspense>
   );
 }

@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-
 import type { Metadata } from "next";
 
 import EventItem from "@/components/EventsList/EventItem";
@@ -17,7 +15,7 @@ export const metadata: Metadata = {
 export default async function Home() {
   const events = await getCachedHomeEvents();
   return (
-    <Suspense>
+    <>
       <h1 className="sr-only">Agenda des animations</h1>
       <EventsList
         emptyMessage={{
@@ -29,6 +27,6 @@ export default async function Home() {
           <EventItem key={event.id} event={event} />
         ))}
       </EventsList>
-    </Suspense>
+    </>
   );
 }

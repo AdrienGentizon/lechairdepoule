@@ -1,4 +1,4 @@
-import { Children, HTMLAttributes } from "react";
+import { Children, HTMLAttributes, Suspense } from "react";
 
 import Image from "next/image";
 
@@ -47,7 +47,9 @@ export default function EventsList({
   return (
     <SharedEventsList {...props}>
       {children}
-      <OpenEventFromSearchParam />
+      <Suspense>
+        <OpenEventFromSearchParam />
+      </Suspense>
       <RefreshOnFocus />
     </SharedEventsList>
   );

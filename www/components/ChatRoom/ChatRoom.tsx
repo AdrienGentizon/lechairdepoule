@@ -1,7 +1,5 @@
 "use client";
 
-import { Suspense } from "react";
-
 import Loader from "@cdp/ui/Loader";
 
 import useMe from "@/lib/auth/useMe";
@@ -34,14 +32,12 @@ function ChatRoom({ conversationId, messageIdFromSearchParams }: Props) {
   return (
     <div className="grid grid-cols-1 grid-rows-[auto_1fr_auto] px-1">
       <ChatRoomHeader me={me} conversation={conversation} />
-      <Suspense>
-        <MessagesList
-          conversation={conversation}
-          lastEmptyLiRef={lastEmptyLiRef}
-          scrollToBottom={scrollToBottom}
-          messageIdFromSearchParams={messageIdFromSearchParams}
-        />
-      </Suspense>
+      <MessagesList
+        conversation={conversation}
+        lastEmptyLiRef={lastEmptyLiRef}
+        scrollToBottom={scrollToBottom}
+        messageIdFromSearchParams={messageIdFromSearchParams}
+      />
 
       <SubmitMessageForm
         me={me}
