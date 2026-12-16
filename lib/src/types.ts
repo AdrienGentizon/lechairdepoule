@@ -93,7 +93,9 @@ export type SimpleOrganization = {
   id: string;
   slug: string;
   name: string;
-  coordinates: [number, number];
+  zipcode: string | null;
+  hasStreet: boolean;
+  coordinates: [number, number] | null;
 };
 
 export type Location = {

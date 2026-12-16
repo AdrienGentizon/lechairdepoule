@@ -25,7 +25,14 @@ export const OrganizationInputSchema = z.object({
     .enum(["VENUE", "BAND", "ARTIST", "BOOKER", "OTHER"])
     .nullable()
     .transform((type) => (type === "OTHER" ? null : type)),
-  name: z.string().trim().min(1).max(255),
+  name: z
+    .string()
+    .trim()
+    .min(1)
+    .max(255)
+    .refine((name) => name.toLowerCase() !== "mon orga", {
+      error: "choisissez un autre nom",
+    }),
   description: nullableString(5000),
   country: z.string().trim().min(1).max(255),
   zipcode: z.string().trim().min(1).max(32),

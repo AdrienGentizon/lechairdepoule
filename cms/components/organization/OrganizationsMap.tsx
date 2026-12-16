@@ -39,10 +39,15 @@ export default function OrganizationsMap({
         className={className}
         center={center}
         zoom={zoom}
-        features={organizations.map(({ id, coordinates }) => ({
-          id,
-          coordinates,
-        }))}
+        features={organizations
+          .filter(
+            (
+              organization,
+            ): organization is SimpleOrganization & {
+              coordinates: [number, number];
+            } => organization.hasStreet && organization.coordinates !== null,
+          )
+          .map(({ id, coordinates }) => ({ id, coordinates }))}
         selectedFeatureId={selectedOrganizationId}
         onHover={setHovered}
         onClick={(organizationId) =>

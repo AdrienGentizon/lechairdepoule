@@ -107,7 +107,7 @@ export default function OrganizationsList({
                       >
                         <button
                           type="button"
-                          className="inline-flex w-full p-2"
+                          className="inline-flex w-full text-balance p-2 pr-10 text-left"
                           aria-expanded={isSelected}
                           onClick={() =>
                             setSelectedOrganizationId(isSelected ? null : id)

@@ -11,11 +11,13 @@ export default async function selectSimpleOrganizations() {
       id::text,
       slug,
       name,
+      zipcode,
+      street IS NOT NULL AS "hasStreet",
       ST_AsGeoJSON(coordinates)::json -> 'coordinates' AS coordinates
     FROM organizations
     WHERE
       deleted_at IS NULL
-      AND coordinates IS NOT NULL;`;
+      AND name <> 'Mon orga';`;
 }
 
 export const getCachedSimpleOrganizations = unstable_cache(
