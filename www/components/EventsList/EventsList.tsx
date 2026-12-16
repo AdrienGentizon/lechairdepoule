@@ -2,9 +2,8 @@ import { Children, HTMLAttributes } from "react";
 
 import Image from "next/image";
 
-import DetailsScrollIntoViewOnOpen from "@cdp/ui/DetailsScrollIntoViewOnOpen";
+import SharedEventsList from "@cdp/ui/events/EventsList";
 
-import { cn } from "@/lib/utils";
 import Ampoule from "@/public/ampoule.png";
 
 import RefreshOnFocus from "../RefreshOnFocus/RefreshOnFocus";
@@ -30,7 +29,6 @@ function EmptyMessage({ heading, body }: { heading: string; body: string }) {
 }
 
 export default function EventsList({
-  className,
   children,
   emptyMessage,
   ...props
@@ -47,17 +45,10 @@ export default function EventsList({
   }
 
   return (
-    <ul
-      className={cn(
-        "mask-fade-y flex min-h-0 scroll-pb-16 flex-col overflow-y-auto rounded-sm pb-4 pt-6",
-        className,
-      )}
-      {...props}
-    >
+    <SharedEventsList {...props}>
       {children}
-      <DetailsScrollIntoViewOnOpen name="events" />
       <OpenEventFromSearchParam />
       <RefreshOnFocus />
-    </ul>
+    </SharedEventsList>
   );
 }

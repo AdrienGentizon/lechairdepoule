@@ -2,6 +2,7 @@ import z from "zod";
 
 import { ALLOWED_AUDIO_MIMES, MAX_AUDIO_SIZE_IN_BYTES } from "@cdp/lib/file";
 import { slugify } from "@cdp/lib/slugify";
+import { UrlSchema } from "@cdp/lib/validation";
 
 export function nullableString(max: number) {
   return z
@@ -96,7 +97,7 @@ export const EventInputSchema = z.object({
   timezone: z.string().trim().min(1).max(64),
   price: nullableString(255),
   venue: nullableString(255),
-  url: nullableString(2048).pipe(z.url().nullable()),
+  url: nullableString(2048).pipe(UrlSchema.nullable()),
   cover: z
     .object({
       objectKey: z.string().min(1),

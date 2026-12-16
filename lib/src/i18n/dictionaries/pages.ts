@@ -73,6 +73,8 @@ const en = {
   events_month_next: (month: string) => `Next month, ${month}`,
   events_month_clear: "Back to current month",
   events_past_toggle: (count: number) => `Past events (${count})`,
+  event_add_to_calendar: "Add to calendar",
+  event_read_more: "Read more",
   event_create: "Create an event",
   event_create_type_titles: {
     EVENT: "New event",
@@ -166,6 +168,8 @@ const fr = {
   events_month_next: (month: string) => `Mois suivant, ${month}`,
   events_month_clear: "Revenir au mois en cours",
   events_past_toggle: (count: number) => `Événements passés (${count})`,
+  event_add_to_calendar: "Ajouter au calendrier",
+  event_read_more: "En savoir plus",
   event_create: "Créer un événement",
   event_create_type_titles: {
     EVENT: "Nouvel événement",

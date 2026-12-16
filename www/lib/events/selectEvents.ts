@@ -22,9 +22,9 @@ export default async function selectEvents({
         title: string;
         shortDescription: string | null;
         description: string | null;
-        coverKey: string | null;
-        coverWidth: string | null;
-        coverHeight: string | null;
+        imageKey: string | null;
+        imageWidth: string | null;
+        imageHeight: string | null;
         startDate: string;
         startTime: string | null;
         endDate: string | null;
@@ -48,9 +48,9 @@ export default async function selectEvents({
       e.title,
       e.short_description as "shortDescription",
       e.description,
-      e.image_key as "coverKey",
-      e.image_width as "coverWidth",
-      e.image_height as "coverHeight",
+      e.image_key as "imageKey",
+      e.image_width as "imageWidth",
+      e.image_height as "imageHeight",
       e.start_date::text as "startDate",
       to_char(e.start_time, 'HH24:MI') as "startTime",
       e.end_date::text as "endDate",
@@ -84,16 +84,16 @@ export default async function selectEvents({
       userId,
       userPseudo,
       userBannedAt,
-      coverKey,
-      coverWidth,
-      coverHeight,
+      imageKey,
+      imageWidth,
+      imageHeight,
       ...event
     }) => ({
       ...event,
       type: isEventType(type) ? type : "EVENT",
-      coverUrl: coverKey ? imagesStorage.toPublicUrl(coverKey) : null,
-      coverWidth: coverWidth ? parseInt(coverWidth) : null,
-      coverHeight: coverHeight ? parseInt(coverHeight) : null,
+      imageUrl: imageKey ? imagesStorage.toPublicUrl(imageKey) : null,
+      imageWidth: imageWidth ? parseInt(imageWidth) : null,
+      imageHeight: imageHeight ? parseInt(imageHeight) : null,
       createdBy: {
         id: userId,
         pseudo: userPseudo ?? "",

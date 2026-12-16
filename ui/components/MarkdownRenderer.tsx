@@ -37,10 +37,17 @@ export default function MarkdownRenderer({
             <h3 className="pt-2 font-semibold leading-6">{children}</h3>
           ),
           p: ({ children }) => (
-            <p className="pb-4 pt-2 font-light leading-relaxed">{children}</p>
+            <p className="whitespace-pre-wrap pb-4 pt-2 font-light leading-relaxed">
+              {children}
+            </p>
           ),
           a: ({ href, children }) => (
-            <a href={href} target="_blank" rel="noopener noreferrer">
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="wrap-break-word"
+            >
               {children}
             </a>
           ),

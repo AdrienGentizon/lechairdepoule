@@ -7,7 +7,8 @@ import {
   useState,
 } from "react";
 
-import TextParser from "@/components/TextParser";
+import TextParser from "@cdp/ui/TextParser";
+
 import useMe, { Me } from "@/lib/auth/useMe";
 import { formatTimestampAsString } from "@/lib/forum/utils";
 import { Conversation, Message } from "@/lib/types";
@@ -172,15 +173,14 @@ function MessageItem({
     <li ref={scrollRef} data-message-id={message.id} className="relative">
       <Header me={me} message={message} />
       <div className="rounded-b-sm border border-white p-2">
-        <p
+        <TextParser
+          text={message.body}
           className={cn(
-            "font-courier whitespace-pre-wrap pl-2",
+            "font-courier pl-2",
             (message.reportedAt !== null || message.user.bannedAt !== null) &&
               "text-neutral-400 line-through",
           )}
-        >
-          <TextParser text={message.body} />
-        </p>
+        />
         {children}
       </div>
     </li>

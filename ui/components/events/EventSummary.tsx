@@ -4,7 +4,7 @@ import { ReactNode } from "react";
 
 import { LOCALE, getEventTime } from "@cdp/lib/date";
 
-import cn from "../lib/cn";
+import cn from "../../lib/cn";
 
 function Datestamp({ startDate }: { startDate: string }) {
   return (
@@ -45,7 +45,11 @@ function SummaryTitle({ title }: { title: string }) {
 
 function SummaryDescription({ description }: { description: string | null }) {
   if (!description) return null;
-  return <span className="text-sm font-light leading-none">{description}</span>;
+  return (
+    <span className="wrap-break-word line-clamp-2 text-sm font-light leading-none">
+      {description}
+    </span>
+  );
 }
 
 function VenueTimetableAndEntryFee({
@@ -143,20 +147,22 @@ export default function EventSummary({
     .join(", ");
 
   return (
-    <Tag className={cn("grid grid-cols-[5rem_1fr] gap-2", className)}>
+    <Tag className="list-none [&::-webkit-details-marker]:hidden">
       <span className="sr-only">{ariaTitle}</span>
-      <Datestamp startDate={startDate} />
-      <div aria-hidden className="flex flex-col justify-center">
-        <SummaryTitle title={title} />
-        <SummaryDescription description={shortDescription} />
-        <VenueTimetableAndEntryFee
-          venue={venue}
-          startTime={startTime}
-          price={price}
-        />
+      <div className={cn("grid grid-cols-[5rem_1fr] gap-2", className)}>
+        <Datestamp startDate={startDate} />
+        <div aria-hidden className="flex min-w-0 flex-col justify-center">
+          <SummaryTitle title={title} />
+          <SummaryDescription description={shortDescription} />
+          <VenueTimetableAndEntryFee
+            venue={venue}
+            startTime={startTime}
+            price={price}
+          />
+        </div>
+        {event.soldOutAt ? <SoldOutSeal /> : badge}
+        {actions}
       </div>
-      {event.soldOutAt ? <SoldOutSeal /> : badge}
-      {actions}
     </Tag>
   );
 }

@@ -2,7 +2,6 @@ import { CaretDownIcon } from "@phosphor-icons/react";
 
 import { ReactNode, useState } from "react";
 
-import Image from "next/image";
 import { createParser, useQueryState } from "nuqs";
 
 import {
@@ -13,13 +12,13 @@ import {
 } from "@cdp/lib/date";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import { Event } from "@cdp/lib/types";
-import Details from "@cdp/ui/Details";
-import DetailsScrollIntoViewOnOpen from "@cdp/ui/DetailsScrollIntoViewOnOpen";
-import EventSummary from "@cdp/ui/EventSummary";
 import Loader from "@cdp/ui/Loader";
 import cn from "@cdp/ui/cn";
+import EventItem from "@cdp/ui/events/EventItem";
+import SharedEventsList from "@cdp/ui/events/EventsList";
 
 import EventsCalendarNav from "@/components/event/EventsCalendarNav";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import useT from "@/components/i18n/useT";
 
 export function useSearchParamsMonth() {
@@ -88,6 +87,7 @@ export default function EventsList({
   renderActions?: (event: Event) => ReactNode;
 }) {
   const dictionary = useT(dictionaries);
+  const locale = useLocale();
 
   const today = getReferenceDates().today.toISOString().slice(0, 10);
   const isCurrentMonth =
@@ -98,35 +98,13 @@ export default function EventsList({
   const otherEvents = events.filter((event) => !isPast(event));
 
   const renderEvent = (event: Event) => (
-    <li
+    <EventItem
       key={event.id}
-      className="border-foreground relative isolate border-b py-2 first:border-t"
-    >
-      <Details id={event.id} name="events">
-        <EventSummary
-          className="grid-cols-[5rem_1fr_auto] items-center pr-4"
-          event={event}
-          actions={renderActions?.(event)}
-        />
-        <Details.Content>
-          {event.imageUrl && event.imageWidth && event.imageHeight && (
-            <Image
-              src={event.imageUrl}
-              width={event.imageWidth}
-              height={event.imageHeight}
-              alt=""
-              aria-hidden
-              className="mx-auto h-auto w-full object-cover"
-            />
-          )}
-          {event.description && (
-            <div className="font-courier whitespace-pre-wrap font-light leading-tight">
-              {event.description}
-            </div>
-          )}
-        </Details.Content>
-      </Details>
-    </li>
+      event={event}
+      baseUrl=""
+      locale={locale}
+      actions={renderActions?.(event)}
+    />
   );
 
   return (
@@ -148,7 +126,7 @@ export default function EventsList({
           {emptyAction}
         </div>
       )}
-      <ul role="list" className="flex flex-col overflow-y-auto pb-4">
+      <SharedEventsList>
         {pastEvents.length > 0 && (
           <PastEventsDetails
             label={dictionary.events_past_toggle(pastEvents.length)}
@@ -157,8 +135,7 @@ export default function EventsList({
           </PastEventsDetails>
         )}
         {otherEvents.map(renderEvent)}
-        <DetailsScrollIntoViewOnOpen name="events" />
-      </ul>
+      </SharedEventsList>
     </div>
   );
 }

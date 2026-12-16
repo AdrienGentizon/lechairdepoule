@@ -1,16 +1,31 @@
-import { z } from "zod";
+import { ComponentPropsWithoutRef } from "react";
+
+import { UrlSchema } from "@cdp/lib/validation";
+
+import cn from "../lib/cn";
 
 const WHITESPACE_AND_NEWLINE_REGEX = /(\s+)/;
 
 function isUrl(token: string): boolean {
-  return z.string().url().startsWith("https://").safeParse(token).success;
+  return UrlSchema.safeParse(token).success;
 }
 
-export default function TextParser({ text }: { text: string }) {
+export default function TextParser({
+  text,
+  as: Tag = "p",
+  className,
+  ...props
+}: Omit<ComponentPropsWithoutRef<"p">, "children"> & {
+  text: string;
+  as?: "p" | "div" | "span";
+}) {
   const parts = text.split(WHITESPACE_AND_NEWLINE_REGEX);
 
   return (
-    <>
+    <Tag
+      className={cn("wrap-break-word whitespace-pre-wrap", className)}
+      {...props}
+    >
       {parts.map((part, n) => {
         if (isUrl(part)) {
           return (
@@ -27,6 +42,6 @@ export default function TextParser({ text }: { text: string }) {
         }
         return part;
       })}
-    </>
+    </Tag>
   );
 }

@@ -7,7 +7,7 @@ import {
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import Button from "@cdp/ui/Button";
 import Loader from "@cdp/ui/Loader";
-import MarkdownRenderer from "@cdp/ui/MarkdownRenderer";
+import TextParser from "@cdp/ui/TextParser";
 
 import useT from "@/components/i18n/useT";
 import UpdateBiographyTrigger from "@/components/profile/UpdateBiographyTrigger";
@@ -62,9 +62,9 @@ function Biography({
 
   return (
     <>
-      <MarkdownRenderer
-        content={body}
-        className="font-courier text-neutral-100 [&_p]:whitespace-pre-wrap"
+      <TextParser
+        text={body}
+        className="font-courier font-light leading-relaxed text-neutral-100"
       />
       {canEdit && (
         <UpdateBiographyTrigger

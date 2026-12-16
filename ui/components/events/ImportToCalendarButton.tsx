@@ -1,6 +1,4 @@
-"use client";
-
-import { CalendarIcon } from "@phosphor-icons/react";
+import { CalendarIcon } from "@phosphor-icons/react/ssr";
 
 type ICS = {
   title: string;
@@ -11,7 +9,7 @@ type ICS = {
   timezone: string;
 };
 
-function buildHref(ics: ICS) {
+function buildHref(baseUrl: string, ics: ICS) {
   const params = new URLSearchParams({
     title: ics.title,
     startDate: ics.startDate,
@@ -21,17 +19,25 @@ function buildHref(ics: ICS) {
   if (ics.endDate) params.set("endDate", ics.endDate);
   if (ics.endTime) params.set("endTime", ics.endTime);
 
-  return `/api/ics?${params.toString()}`;
+  return `${baseUrl}/api/ics?${params.toString()}`;
 }
 
-export default function ImportToCalendarButton({ ics }: { ics: ICS }) {
+export default function ImportToCalendarButton({
+  baseUrl,
+  ics,
+  label,
+}: {
+  baseUrl: string;
+  ics: ICS;
+  label: string;
+}) {
   return (
     <a
-      href={buildHref(ics)}
+      href={buildHref(baseUrl, ics)}
       className="font-courier flex items-center gap-1.5 self-end text-sm text-neutral-100 underline"
     >
       <CalendarIcon size={16} aria-hidden />
-      Ajouter au calendrier
+      {label}
       <span className="sr-only">: {ics.title}</span>
     </a>
   );

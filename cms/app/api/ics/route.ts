@@ -1,8 +1,7 @@
 import { NextRequest } from "next/server";
 
+import { buildIcsCalendar } from "@cdp/lib/ics";
 import Trace from "@cdp/lib/trace";
-
-import { buildIcsCalendar } from "@/lib/calendar/ics";
 
 export async function GET(req: NextRequest) {
   const trace = new Trace(req);

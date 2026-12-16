@@ -2,7 +2,8 @@ import { RefObject, useEffect } from "react";
 
 import Image from "next/image";
 
-import TextParser from "@/components/TextParser";
+import TextParser from "@cdp/ui/TextParser";
+
 import useUserNotifications from "@/lib/forum/useUserNotifications";
 import { formatTimestampAsString } from "@/lib/forum/utils";
 import { Conversation } from "@/lib/types";
@@ -51,13 +52,10 @@ export default function MessagesList({
               </div>
             </div>
           </header>
-          <p
-            className={cn(
-              "font-courier whitespace-pre-wrap rounded-b-sm border border-white p-2 font-light",
-            )}
-          >
-            <TextParser text={conversation.description ?? ""} />
-          </p>
+          <TextParser
+            text={conversation.description ?? ""}
+            className="font-courier rounded-b-sm border border-white p-2 font-light"
+          />
         </li>
       )}
       {conversation.coverUrl &&

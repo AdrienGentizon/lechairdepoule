@@ -3,8 +3,8 @@ import { ArrowRightIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
-import EventSummary from "@cdp/ui/EventSummary";
 import Loader from "@cdp/ui/Loader";
+import EventSummary from "@cdp/ui/events/EventSummary";
 
 import useUpcomingEvents from "@/components/event/useUpcomingEvents";
 import useT from "@/components/i18n/useT";

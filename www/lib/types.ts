@@ -50,13 +50,7 @@ export type Message = {
   };
 };
 
-export type Event = Omit<
-  SharedEvent,
-  "imageUrl" | "imageWidth" | "imageHeight" | "visibility" | "deletedAt"
-> & {
-  coverUrl: string | null;
-  coverWidth: number | null;
-  coverHeight: number | null;
+export type Event = Omit<SharedEvent, "visibility" | "deletedAt"> & {
   organizationId: string;
   createdBy: {
     id: string;
