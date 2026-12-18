@@ -1,3 +1,5 @@
+import buildLocationFromEntity from "@cdp/lib/buildLocationFromEntity";
+
 import sql from "@/lib/db";
 
 export default async function selectPublicOrganizationEvents({
@@ -7,31 +9,39 @@ export default async function selectPublicOrganizationEvents({
   organizationId: string;
   month: string;
 }) {
-  return sql<
-    {
-      id: string;
-      type: "EVENT" | "RELEASE";
-      title: string;
-      shortDescription: string | null;
-      description: string | null;
-      imageKey: string | null;
-      imageWidth: number | null;
-      imageHeight: number | null;
-      startDate: string;
-      startTime: string | null;
-      endDate: string | null;
-      endTime: string | null;
-      timezone: string;
-      price: string | null;
-      venue: string | null;
-      url: string | null;
-      visibility: string;
-      soldOutAt: string | null;
-      createdAt: string;
-      updatedAt: string;
-      deletedAt: string | null;
-    }[]
-  >`
+  return (
+    await sql<
+      {
+        id: string;
+        type: "EVENT" | "RELEASE";
+        title: string;
+        shortDescription: string | null;
+        description: string | null;
+        imageKey: string | null;
+        imageWidth: number | null;
+        imageHeight: number | null;
+        startDate: string;
+        startTime: string | null;
+        endDate: string | null;
+        endTime: string | null;
+        timezone: string;
+        price: string | null;
+        venue: string | null;
+        url: string | null;
+        visibility: string;
+        soldOutAt: string | null;
+        createdAt: string;
+        updatedAt: string;
+        deletedAt: string | null;
+        locationId: string | null;
+        locationName: string | null;
+        locationStreet: string | null;
+        locationZipcode: string | null;
+        locationCity: string | null;
+        locationCountry: string | null;
+        locationCoordinates: [number, number] | null;
+      }[]
+    >`
     SELECT
       e.id::text,
       e.type,
@@ -53,13 +63,23 @@ export default async function selectPublicOrganizationEvents({
       e.sold_out_at::text,
       e.created_at::text,
       e.updated_at::text,
-      e.deleted_at::text
-    FROM events e JOIN organizations o ON e.organization_id = o.id
+      e.deleted_at::text,
+      l.id::text AS location_id,
+      l.name AS location_name,
+      l.street AS location_street,
+      l.zipcode AS location_zipcode,
+      l.city AS location_city,
+      l.country AS location_country,
+      ST_AsGeoJSON(l.coordinates)::json -> 'coordinates' AS location_coordinates
+    FROM events e
+    JOIN organizations o ON e.organization_id = o.id
+    LEFT JOIN locations l ON l.id = e.location_id
     WHERE
       o.id = ${organizationId}
       AND o.deleted_at IS NULL
       AND e.deleted_at IS NULL
       AND e.visibility = 'PUBLIC'
       AND to_char(e.start_date, 'YYYY-MM') = ${month}
-    ORDER BY e.start_date ASC, e.start_time ASC NULLS FIRST;`;
+    ORDER BY e.start_date ASC, e.start_time ASC NULLS FIRST;`
+  ).map(buildLocationFromEntity);
 }

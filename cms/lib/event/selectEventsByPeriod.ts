@@ -43,8 +43,11 @@ export default async function selectEventsByPeriod({
       e.venue,
       e.organization_id::text,
       o.name AS organization_name,
-      ST_AsGeoJSON(o.coordinates)::json -> 'coordinates' AS coordinates
-    FROM events e JOIN organizations o ON e.organization_id = o.id
+      ST_AsGeoJSON(COALESCE(el.coordinates, ol.coordinates))::json -> 'coordinates' AS coordinates
+    FROM events e
+    JOIN organizations o ON e.organization_id = o.id
+    LEFT JOIN locations el ON el.id = e.location_id
+    LEFT JOIN locations ol ON ol.id = o.location_id
     WHERE
       e.deleted_at IS NULL
       AND o.deleted_at IS NULL

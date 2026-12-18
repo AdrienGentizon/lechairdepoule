@@ -36,6 +36,10 @@ function EventPage({
   const { updateEvent, isPending, error } = useUpdateEvent(
     organization.id,
     eventId,
+    {
+      onSuccess: () => window.alert(dictionary.event_updated),
+      onError: (updateError) => window.alert(updateError.message),
+    },
   );
   const { updateEventStatus, isPending: isStatusPending } =
     useUpdateEventStatus(organization.id);

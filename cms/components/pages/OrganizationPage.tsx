@@ -125,7 +125,7 @@ export default function OrganizationProfilePage({
         }
         subHeading={
           <p className="text-sm text-neutral-400">
-            {organization.city} - {organization.zipcode}
+            {organization.location?.city} - {organization.location?.zipcode}
           </p>
         }
         navBack={{

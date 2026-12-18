@@ -64,7 +64,6 @@ export default function OrganizationEventsList({
         organization.isOwner && (
           <CreateEventTrigger
             organization={organization}
-            defaultMonth={selectedMonth}
             defaultOpen={action === "create-event"}
             onClose={() => setAction(null)}
             render={<Button variant="secondary" size="icon" />}
@@ -77,11 +76,7 @@ export default function OrganizationEventsList({
       }
       emptyAction={
         organization.isOwner && (
-          <CreateEventTrigger
-            organization={organization}
-            defaultMonth={selectedMonth}
-            render={<Button />}
-          >
+          <CreateEventTrigger organization={organization} render={<Button />}>
             <PlusCircleIcon size={18} aria-hidden />
             {dictionary.event_create}
           </CreateEventTrigger>

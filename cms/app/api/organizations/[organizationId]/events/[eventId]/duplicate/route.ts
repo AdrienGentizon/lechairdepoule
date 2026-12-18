@@ -43,6 +43,7 @@ export async function POST(
 
     const insertedEvent = await insertEvent({
       organizationId,
+      locationId: sourceEvent.location?.id ?? null,
       createdBy: user.id,
       type: sourceEvent.type,
       title: parsedInputs.data.title,
@@ -66,13 +67,20 @@ export async function POST(
     const revalidation = await revalidateWww();
     if (!revalidation.success) trace.pushError("www revalidation failed");
 
-    const { imageKey, ...event } = insertedEvent;
+    const event = await selectOrganizationEvent({
+      eventId: insertedEvent.id,
+      organizationId,
+      userId: user.id,
+    });
+    if (!event) throw new CustomError("unknown_error");
+
+    const { imageKey, ...eventWithoutImageKey } = event;
 
     trace.push({ sourceEventId: eventId, insertedEventId: insertedEvent.id });
     trace.log();
     return NextResponse.json<Event>(
       {
-        ...event,
+        ...eventWithoutImageKey,
         imageUrl: imageKey ? imagesStorage.toPublicUrl(imageKey) : null,
       },
       { status: 200 },

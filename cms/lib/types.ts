@@ -1,4 +1,4 @@
-import { User } from "@cdp/lib/types";
+import { Location, User } from "@cdp/lib/types";
 
 import { OrganizationSocialLinks } from "@/lib/links";
 import { OrganizationBiography } from "@/lib/validation";
@@ -12,11 +12,7 @@ export type Organization = {
   imageUrl: string | null;
   imageWidth: number | null;
   imageHeight: number | null;
-  country: string;
-  zipcode: string;
-  city: string;
-  street: string | null;
-  coordinates: [number, number] | null;
+  location: (Location & { id: string }) | null;
   createdAt: string;
   updatedAt: string;
   isOwner: boolean;

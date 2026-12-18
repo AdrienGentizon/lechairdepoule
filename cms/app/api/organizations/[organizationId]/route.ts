@@ -10,7 +10,7 @@ import deleteOrganization from "@/lib/organization/deleteOrganization";
 import selectUserOrganizationWithProfile from "@/lib/organization/selectUserOrganizationWithProfile";
 import updateOrganization from "@/lib/organization/updateOrganization";
 import { Organization, OrganizationWithProfile } from "@/lib/types";
-import { OrganizationInputSchema } from "@/lib/validation";
+import { OrganizationUpdateInputSchema } from "@/lib/validation";
 
 export async function GET(
   req: NextRequest,
@@ -52,7 +52,7 @@ export async function PATCH(
     trace.push(getLoggableUser(user));
 
     const payload = await req.json();
-    const parsedInputs = OrganizationInputSchema.safeParse(payload);
+    const parsedInputs = OrganizationUpdateInputSchema.safeParse(payload);
     if (!parsedInputs.success) {
       trace.push(parsedInputs.error.message);
       throw new CustomError("bad_request", {}, 400);
@@ -72,11 +72,17 @@ export async function PATCH(
       );
     }
 
+    const selected = await selectUserOrganizationWithProfile({
+      organizationId,
+      userId: user.id,
+    });
+    if (!selected) throw new CustomError("unknown_error");
+
     revalidateTag("simpleOrganizations", { expire: 0 });
 
     trace.push({ updatedOrganizationId: result.data.id });
     trace.log();
-    return NextResponse.json<Organization>(result.data, {
+    return NextResponse.json<Organization>(selected.organization, {
       status: 200,
     });
   } catch (error) {

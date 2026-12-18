@@ -14,14 +14,12 @@ const TOS_HREF = "https://www.lechairdepoule.fr/legal";
 
 export default function CreateEventTrigger({
   organization,
-  defaultMonth,
   defaultOpen,
   onClose,
   children,
   ...props
 }: ComponentProps<typeof Dialog.Trigger> & {
   organization: Organization;
-  defaultMonth?: Date;
   defaultOpen?: boolean;
   onClose?: () => void;
 }) {
@@ -77,10 +75,9 @@ export default function CreateEventTrigger({
         {createEventStep.name === "EVENT_INPUTS" && (
           <EventForm
             eventType={createEventStep.eventType}
-            defaultVenue={
-              organization.type === "VENUE" ? organization.name : null
+            defaultLocation={
+              organization.type === "VENUE" ? organization.location : null
             }
-            defaultMonth={defaultMonth}
             tosHref={TOS_HREF}
             isPending={isPending}
             error={error}

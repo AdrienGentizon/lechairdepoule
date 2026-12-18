@@ -119,6 +119,29 @@ CREATE TABLE notifications (
 CREATE INDEX idx_notifications_user_id ON notifications(user_id);
 CREATE INDEX idx_notifications_unread ON notifications(user_id, read_at) WHERE read_at IS NULL;
 
+CREATE EXTENSION IF NOT EXISTS postgis;
+
+CREATE TABLE locations (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name TEXT,
+    street TEXT,
+    zipcode TEXT,
+    city TEXT NOT NULL,
+    country TEXT NOT NULL,
+    coordinates GEOGRAPHY(Point, 4326),
+    provider TEXT,
+    name_normalized TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE UNIQUE INDEX locations_name_normalized_city_uq
+ON locations (name_normalized, city)
+WHERE name_normalized IS NOT NULL;
+
+CREATE UNIQUE INDEX locations_city_uq
+ON locations (country, city, (COALESCE(zipcode, '')))
+WHERE name IS NULL AND street IS NULL;
+
 CREATE TABLE organizations (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     managed_by INTEGER NOT NULL,
@@ -128,6 +151,7 @@ CREATE TABLE organizations (
     image_url TEXT,
     image_width INTEGER,
     image_height INTEGER,
+    location_id INTEGER,
     country TEXT NOT NULL,
     zipcode TEXT NOT NULL,
     city TEXT NOT NULL,
@@ -137,7 +161,8 @@ CREATE TABLE organizations (
     updated_at TIMESTAMPTZ NOT NULL,
     deleted_at TIMESTAMPTZ,
     slug TEXT UNIQUE,
-    CONSTRAINT user_fk FOREIGN KEY (managed_by) REFERENCES users(id) ON DELETE RESTRICT
+    CONSTRAINT user_fk FOREIGN KEY (managed_by) REFERENCES users(id) ON DELETE RESTRICT,
+    CONSTRAINT location_fk FOREIGN KEY (location_id) REFERENCES locations(id) ON DELETE RESTRICT
 );
 
 CREATE TABLE organization_members (
@@ -158,6 +183,7 @@ CREATE TABLE events (
     title TEXT NOT NULL,
     short_description TEXT,
     description TEXT,
+    location_id INTEGER,
     venue TEXT,
     venue_id INTEGER,
     price TEXT,
@@ -182,6 +208,7 @@ CREATE TABLE events (
     CONSTRAINT user_fk FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT,
     CONSTRAINT conversation_fk FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE RESTRICT,
     CONSTRAINT organization_fk FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE RESTRICT,
+    CONSTRAINT location_fk FOREIGN KEY (location_id) REFERENCES locations(id) ON DELETE RESTRICT,
     CONSTRAINT venue_fk FOREIGN KEY (venue_id) REFERENCES organizations(id) ON DELETE SET NULL,
     CONSTRAINT conversation_uq UNIQUE(conversation_id)
 );

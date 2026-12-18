@@ -13,6 +13,7 @@ export default function useUpdateEvent(
   eventId: string,
   options?: {
     onSuccess?: (event: Event) => void;
+    onError?: (error: Error) => void;
   },
 ) {
   const queryClient = useQueryClient();
@@ -75,6 +76,7 @@ export default function useUpdateEvent(
       );
       options?.onSuccess?.(event);
     },
+    onError: (error) => options?.onError?.(error),
   });
 
   return {

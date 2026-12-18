@@ -25,28 +25,18 @@ import UploadFileButton from "@cdp/ui/UploadFileButton";
 import cn from "@cdp/ui/cn";
 
 import useT from "@/components/i18n/useT";
+import AdvancedLocationInput from "@/components/location/AdvancedLocationInput";
+import toLocationErrors from "@/components/location/toLocationErrors";
 import { EventInput, EventInputSchema, frErrorMap } from "@/lib/validation";
-
-const EVENT_TYPE_LABELS = {
-  EVENT: { startDate: "Date de début", submit: "Créer l'événement" },
-  RELEASE: { startDate: "Date de sortie", submit: "Créer la sortie" },
-} satisfies Record<Event["type"], { startDate: string; submit: string }>;
 
 function toNullableString(value: FormDataEntryValue | null) {
   return typeof value === "string" ? value : null;
 }
 
-function firstOfMonth(month: Date) {
-  const year = month.getFullYear();
-  const monthIndex = String(month.getMonth() + 1).padStart(2, "0");
-  return `${year}-${monthIndex}-01`;
-}
-
 export default function EventForm({
   eventType,
   defaultValue,
-  defaultVenue,
-  defaultMonth,
+  defaultLocation,
   tosHref,
   isPending,
   error,
@@ -54,8 +44,7 @@ export default function EventForm({
 }: {
   eventType: Event["type"];
   defaultValue?: Event;
-  defaultVenue?: string | null;
-  defaultMonth?: Date;
+  defaultLocation?: Event["location"];
   tosHref: string;
   isPending: boolean;
   error?: Error | null;
@@ -81,6 +70,13 @@ export default function EventForm({
       : cover.action === "KEEP"
         ? defaultValue?.imageUrl
         : null;
+  const initialLocation = defaultValue?.location ?? defaultLocation ?? null;
+  const [location, setLocation] = useState<EventInput["location"]>(
+    initialLocation ? { source: "db", id: initialLocation.id } : null,
+  );
+  const [locationErrors, setLocationErrors] = useState<
+    Partial<ReturnType<typeof toLocationErrors>>
+  >({});
   const [errors, setErrors] = useState<
     Partial<Record<keyof EventInput | "tos", string[]>>
   >({});
@@ -118,18 +114,32 @@ export default function EventForm({
               Intl.DateTimeFormat().resolvedOptions().timeZone,
             price: toNullableString(formData.get("price")),
             venue: toNullableString(formData.get("venue")),
+            location,
             url: toNullableString(formData.get("url")),
           },
           { error: frErrorMap },
         );
 
         if (!parsedInputs.success || !tosAccepted) {
+          setLocationErrors(
+            parsedInputs.success
+              ? {}
+              : toLocationErrors(parsedInputs.error.issues),
+          );
           return setErrors({
             ...(parsedInputs.success
               ? {}
               : z.flattenError(parsedInputs.error).fieldErrors),
             tos: tosAccepted ? undefined : ["requis"],
           });
+        }
+
+        if (
+          eventType === "EVENT" &&
+          !parsedInputs.data.location &&
+          !window.confirm(dictionary.event_no_location_confirm)
+        ) {
+          return;
         }
 
         onSubmit(
@@ -140,7 +150,7 @@ export default function EventForm({
         );
       }}
     >
-      <div className="relative flex flex-col overflow-y-auto pr-1">
+      <div className="relative flex flex-col overflow-y-auto p-1">
         <InputField
           label={dictionary.event_title_label}
           hint={dictionary.event_title_hint}
@@ -193,7 +203,9 @@ export default function EventForm({
         >
           <div className="flex flex-col">
             <Label htmlFor="startDate">
-              {EVENT_TYPE_LABELS[eventType].startDate}
+              {eventType === "EVENT"
+                ? dictionary.event_start_date_label
+                : dictionary.event_release_date_label}
               <span aria-hidden>*</span>
             </Label>
             <div className="flex gap-2">
@@ -202,10 +214,7 @@ export default function EventForm({
                 name="startDate"
                 type="date"
                 required
-                defaultValue={
-                  defaultValue?.startDate ??
-                  (defaultMonth ? firstOfMonth(defaultMonth) : "")
-                }
+                defaultValue={defaultValue?.startDate ?? ""}
                 aria-describedby="hints--startDate errors--startDate"
                 aria-invalid={(errors.startDate ?? []).length > 0}
                 onChange={() => resetError("startDate")}
@@ -216,7 +225,7 @@ export default function EventForm({
                   name="startTime"
                   type="time"
                   defaultValue={defaultValue?.startTime ?? ""}
-                  aria-label="Heure de début"
+                  aria-label={dictionary.event_start_time_label}
                   className="w-28 shrink-0"
                   aria-invalid={(errors.startTime ?? []).length > 0}
                   onChange={() => resetError("startTime")}
@@ -234,7 +243,7 @@ export default function EventForm({
 
           {eventType === "EVENT" && (
             <div className="flex flex-col">
-              <Label htmlFor="endDate">Date de fin</Label>
+              <Label htmlFor="endDate">{dictionary.event_end_date_label}</Label>
               <div className="flex gap-2">
                 <Input
                   id="endDate"
@@ -250,7 +259,7 @@ export default function EventForm({
                   name="endTime"
                   type="time"
                   defaultValue={defaultValue?.endTime ?? ""}
-                  aria-label="Heure de fin"
+                  aria-label={dictionary.event_end_time_label}
                   className="w-28 shrink-0"
                   aria-invalid={(errors.endTime ?? []).length > 0}
                   onChange={() => resetError("endTime")}
@@ -265,29 +274,35 @@ export default function EventForm({
         </div>
 
         {eventType === "EVENT" && (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_2fr]">
+          <>
             <InputField
-              label="Tarif(s)"
+              label={dictionary.event_price_label}
               id="price"
               name="price"
               defaultValue={defaultValue?.price ?? ""}
               errors={errors.price}
               onResetError={() => resetError("price")}
             />
-            <InputField
-              label="Lieu"
-              id="venue"
-              name="venue"
-              defaultValue={defaultValue?.venue ?? defaultVenue ?? ""}
-              errors={errors.venue}
-              onResetError={() => resetError("venue")}
+            <AdvancedLocationInput
+              defaultLocation={initialLocation}
+              defaultValue={
+                defaultValue?.venue
+                  ? { location: { name: defaultValue.venue } }
+                  : undefined
+              }
+              errors={{ venue: errors.venue, ...locationErrors }}
+              onResetError={() => {
+                resetError("venue");
+                setLocationErrors({});
+              }}
+              onChange={setLocation}
             />
-          </div>
+          </>
         )}
 
         <InputField
-          label="Lien"
-          hint="billeterie, site internet..."
+          label={dictionary.event_url_label}
+          hint={dictionary.event_url_hint}
           id="url"
           name="url"
           type="url"
@@ -299,7 +314,7 @@ export default function EventForm({
 
         <div className="flex flex-col gap-2 pb-4">
           <span className="text-sm font-black leading-loose">
-            Photo de couverture
+            {dictionary.event_cover_label}
           </span>
           {coverPreviewUrl ? (
             <div className="grid grid-cols-[1fr_auto] items-start gap-4">
@@ -319,7 +334,7 @@ export default function EventForm({
                 }}
               >
                 <TrashIcon size={20} aria-hidden className="text-red-500" />
-                <span className="sr-only">Retirer la photo de couverture</span>
+                <span className="sr-only">{dictionary.event_cover_remove}</span>
               </button>
             </div>
           ) : (
@@ -335,7 +350,7 @@ export default function EventForm({
               }}
             >
               <ImageIcon size={18} aria-hidden />
-              Sélectionner une image
+              {dictionary.event_cover_select}
             </UploadFileButton>
           )}
         </div>
@@ -356,16 +371,16 @@ export default function EventForm({
               htmlFor="tos"
               className={cn("text-sm", errors.tos && "text-red-400")}
             >
-              Je m&apos;engage à respecter les{" "}
+              {dictionary.event_tos_before}
               <a
                 href={tosHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-purple-300 underline transition-colors hover:text-purple-400"
               >
-                règles
-              </a>{" "}
-              de publication
+                {dictionary.event_tos_link}
+              </a>
+              {dictionary.event_tos_after}
             </label>
           </div>
         )}
@@ -379,10 +394,14 @@ export default function EventForm({
           ) : (
             <FloppyDiskBackIcon size={18} aria-hidden />
           )}
-          {isUpdate ? "Enregistrer" : EVENT_TYPE_LABELS[eventType].submit}
+          {isUpdate
+            ? dictionary.event_save
+            : eventType === "EVENT"
+              ? dictionary.event_create_submit
+              : dictionary.event_create_release_submit}
         </Button>
         <p role="status" className="sr-only">
-          {isPending ? "Enregistrement en cours" : ""}
+          {isPending ? dictionary.event_saving : ""}
         </p>
         {error && <ErrorMessage role="alert">{error.message}</ErrorMessage>}
       </footer>

@@ -1,6 +1,33 @@
+import buildLocationFromEntity from "@cdp/lib/buildLocationFromEntity";
+
 import sql from "@/lib/db";
 import toProfile from "@/lib/profile/toProfile";
-import { Organization, OrganizationWithProfile } from "@/lib/types";
+import { OrganizationWithProfile } from "@/lib/types";
+
+type Row = {
+  id: string;
+  slug: string;
+  type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER" | null;
+  name: string;
+  description: string | null;
+  imageUrl: string | null;
+  imageWidth: number | null;
+  imageHeight: number | null;
+  locationId: string | null;
+  locationName: string | null;
+  locationStreet: string | null;
+  locationZipcode: string | null;
+  locationCity: string | null;
+  locationCountry: string | null;
+  locationCoordinates: [number, number] | null;
+  createdAt: string;
+  updatedAt: string;
+  biography: unknown;
+  socialLinks: { version: string; links: unknown[] } | null;
+  visualStorageKey: string | null;
+  visualWidth: number | null;
+  visualHeight: number | null;
+};
 
 export default async function selectOrganizationBySlug({
   slug,
@@ -8,15 +35,7 @@ export default async function selectOrganizationBySlug({
   slug: string;
 }) {
   const organization = (
-    await sql<
-      (Omit<Organization, "isOwner"> & {
-        biography: unknown;
-        socialLinks: { version: string; links: unknown[] } | null;
-        visualStorageKey: string | null;
-        visualWidth: number | null;
-        visualHeight: number | null;
-      })[]
-    >`
+    await sql<Row[]>`
     SELECT
       o.id::text,
       o.slug,
@@ -26,11 +45,13 @@ export default async function selectOrganizationBySlug({
       o.image_url,
       o.image_width,
       o.image_height,
-      o.country,
-      o.zipcode,
-      o.city,
-      o.street,
-      ST_AsGeoJSON(o.coordinates)::json -> 'coordinates' AS coordinates,
+      l.id::text AS location_id,
+      l.name AS location_name,
+      l.street AS location_street,
+      l.zipcode AS location_zipcode,
+      l.city AS location_city,
+      l.country AS location_country,
+      ST_AsGeoJSON(l.coordinates)::json -> 'coordinates' AS location_coordinates,
       o.created_at::text,
       o.updated_at::text,
       p.biography,
@@ -39,11 +60,14 @@ export default async function selectOrganizationBySlug({
       p.image_width AS visual_width,
       p.image_height AS visual_height
     FROM organizations o
+    LEFT JOIN locations l ON l.id = o.location_id
     LEFT JOIN organization_profiles p ON p.organization_id = o.id
     WHERE
       o.slug = ${slug}
       AND o.deleted_at IS NULL;`
-  ).at(0);
+  )
+    .map(buildLocationFromEntity)
+    .at(0);
 
   if (!organization) return;
 

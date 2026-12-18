@@ -3,7 +3,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import CustomError from "@cdp/lib/CustomError";
 
 import { Me, Organization } from "@/lib/types";
-import { OrganizationInput } from "@/lib/validation";
+import {
+  NonVenueOrganizationInput,
+  VenueOrganizationInput,
+} from "@/lib/validation";
 
 export default function useCreateOrganization(options?: {
   onSuccess?: (organization: Organization) => void;
@@ -15,7 +18,9 @@ export default function useCreateOrganization(options?: {
     error,
     isPending,
   } = useMutation({
-    mutationFn: async (inputs: OrganizationInput) => {
+    mutationFn: async (
+      inputs: NonVenueOrganizationInput | VenueOrganizationInput,
+    ) => {
       const response = await fetch(`/api/organizations`, {
         method: "POST",
         body: JSON.stringify(inputs),

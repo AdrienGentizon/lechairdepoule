@@ -37,12 +37,13 @@ function Content({
   align = "end",
   side,
   anchor,
+  variant = "dark",
   ...props
 }: ComponentProps<typeof BasePopover.Popup> &
   Pick<
     ComponentProps<typeof BasePopover.Positioner>,
     "sideOffset" | "align" | "side" | "anchor"
-  >) {
+  > & { variant?: "dark" | "light" }) {
   return (
     <BasePopover.Portal>
       <BasePopover.Positioner
@@ -53,7 +54,11 @@ function Content({
       >
         <BasePopover.Popup
           className={cn(
-            "data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 flex min-w-48 flex-col gap-2 rounded-sm border border-neutral-500 bg-neutral-900 p-4 text-white transition-[scale,opacity] duration-100 ease-out",
+            "data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 flex min-w-48 flex-col gap-2 rounded-sm border p-4 transition-[scale,opacity] duration-100 ease-out",
+            variant === "dark" &&
+              "border-neutral-500 bg-neutral-900 text-white",
+            variant === "light" &&
+              "border-neutral-300 bg-white text-neutral-950",
             className,
           )}
           {...props}

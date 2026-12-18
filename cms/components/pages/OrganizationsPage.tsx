@@ -6,7 +6,7 @@ import {
   PlusCircleIcon,
 } from "@phosphor-icons/react";
 
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 
 import Link from "next/link";
 import { notFound, redirect, useRouter } from "next/navigation";
@@ -22,10 +22,18 @@ import useMe from "@/components/auth/useMe";
 import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
-import OrganizationForm from "@/components/organization/OrganizationForm";
+import NonVenueOrganizationForm from "@/components/organization/NonVenueOrganizationForm";
 import OrganizationIcon from "@/components/organization/OrganizationIcon";
 import SelectOrganizationDialog from "@/components/organization/SelectOrganizationDialog";
+import SelectOrganizationType, {
+  OrganizationTypeChoice,
+} from "@/components/organization/SelectOrganizationType";
+import VenueOrganizationForm from "@/components/organization/VenueOrganizationForm";
 import useCreateOrganization from "@/components/organization/hooks/useCreateOrganization";
+import {
+  NonVenueOrganizationInput,
+  VenueOrganizationInput,
+} from "@/lib/validation";
 
 const actionParser = parseAsStringLiteral([
   "create-event",
@@ -41,6 +49,23 @@ function CreateOrganizationButton() {
   const [action, setAction] = useQueryState("action", actionParser);
   const [next, setNext] = useQueryState("next", nextParser);
   const { createOrganization, isPending } = useCreateOrganization();
+  const [organizationType, setOrganizationType] =
+    useState<OrganizationTypeChoice | null>(null);
+
+  function onSubmit(
+    inputs: NonVenueOrganizationInput | VenueOrganizationInput,
+  ) {
+    createOrganization(inputs, {
+      onSuccess: (organization) => {
+        if (next === "create-event") {
+          return router.push(
+            `/organizations/${organization.slug}?action=create-event`,
+          );
+        }
+        setAction(null);
+      },
+    });
+  }
 
   return (
     <Dialog
@@ -48,6 +73,7 @@ function CreateOrganizationButton() {
       onOpenChange={(open) => {
         setAction(open ? "create-organization" : null);
         setNext(null);
+        setOrganizationType(null);
       }}
     >
       <Dialog.Trigger render={<Button variant={"secondary"} />}>
@@ -56,22 +82,24 @@ function CreateOrganizationButton() {
       </Dialog.Trigger>
       <Dialog.Content className="landscape:max-w-2xl">
         <Dialog.Title>{dictionary.organization_create}</Dialog.Title>
-        <OrganizationForm
-          submitLabel={dictionary.organization_activate}
-          isPending={isPending}
-          onSubmit={(inputs) => {
-            createOrganization(inputs, {
-              onSuccess: (organization) => {
-                if (next === "create-event") {
-                  return router.push(
-                    `/organizations/${organization.slug}?action=create-event`,
-                  );
-                }
-                setAction(null);
-              },
-            });
-          }}
-        />
+        {organizationType === null && (
+          <SelectOrganizationType onSelect={setOrganizationType} />
+        )}
+        {organizationType === "VENUE" && (
+          <VenueOrganizationForm
+            submitLabel={dictionary.organization_activate}
+            isPending={isPending}
+            onSubmit={onSubmit}
+          />
+        )}
+        {organizationType !== null && organizationType !== "VENUE" && (
+          <NonVenueOrganizationForm
+            type={organizationType}
+            submitLabel={dictionary.organization_activate}
+            isPending={isPending}
+            onSubmit={onSubmit}
+          />
+        )}
       </Dialog.Content>
     </Dialog>
   );

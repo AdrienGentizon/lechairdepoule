@@ -52,6 +52,16 @@ export const OrganizationInputSchema = z.object({
 
 export type OrganizationInput = z.infer<typeof OrganizationInputSchema>;
 
+export const OrganizationUpdateInputSchema = OrganizationInputSchema.pick({
+  name: true,
+  description: true,
+  slug: true,
+});
+
+export type OrganizationUpdateInput = z.infer<
+  typeof OrganizationUpdateInputSchema
+>;
+
 export const OrganizationBiographySchema = z.discriminatedUnion("version", [
   z.object({ version: z.literal("1"), body: z.string().nullable() }),
 ]);
@@ -92,6 +102,61 @@ export const OrganizationAudioInputSchema = OrganizationTrackInputSchema.omit({
   objectKey: z.string().min(1),
 });
 
+const NewLocationFields = {
+  name: z.string().trim().min(1).max(255),
+  street: nullableString(255),
+  zipcode: nullableString(20),
+  city: z.string().trim().min(1).max(255),
+  country: z
+    .string()
+    .regex(/^[a-zA-Z]{2}$/)
+    .transform((country) => country.toLowerCase()),
+  coordinates: z.tuple([z.number(), z.number()]).nullable(),
+};
+
+export const LocationInputSchema = z.discriminatedUnion("source", [
+  z.object({ source: z.literal("db"), id: z.string().regex(/^\d+$/) }),
+  z.object({
+    source: z.literal("provider"),
+    ...NewLocationFields,
+    provider: z.literal("stadia.api-eu"),
+  }),
+  z.object({
+    source: z.literal("manual"),
+    ...NewLocationFields,
+    provider: z.null(),
+  }),
+]);
+
+export type LocationInput = z.infer<typeof LocationInputSchema>;
+
+export const VenueOrganizationInputSchema = OrganizationInputSchema.pick({
+  name: true,
+  description: true,
+  slug: true,
+}).extend({
+  type: z.literal("VENUE"),
+  location: LocationInputSchema,
+});
+
+export type VenueOrganizationInput = z.infer<
+  typeof VenueOrganizationInputSchema
+>;
+
+export const NonVenueOrganizationInputSchema = OrganizationInputSchema.omit({
+  type: true,
+  street: true,
+  coordinates: true,
+}).extend({
+  type: z
+    .enum(["BAND", "ARTIST", "BOOKER", "OTHER"])
+    .transform((type) => (type === "OTHER" ? null : type)),
+});
+
+export type NonVenueOrganizationInput = z.infer<
+  typeof NonVenueOrganizationInputSchema
+>;
+
 export const EventInputSchema = z.object({
   type: z.enum(["EVENT", "RELEASE"]),
   title: z.string().trim().min(1).max(100),
@@ -104,6 +169,7 @@ export const EventInputSchema = z.object({
   timezone: z.string().trim().min(1).max(64),
   price: nullableString(255),
   venue: nullableString(255),
+  location: LocationInputSchema.nullable(),
   url: nullableString(2048).pipe(UrlSchema.nullable()),
   cover: z
     .object({
@@ -149,13 +215,3 @@ export const EventStatusInputSchema = z.object({
 });
 
 export type EventStatusInput = z.infer<typeof EventStatusInputSchema>;
-
-export const LocationSearchParamsSchema = z.object({
-  q: z.string().trim().min(3),
-  zipcode: z.string().trim().optional(),
-  precision: z.enum(["city", "address"]).default("address"),
-  country: z
-    .string()
-    .regex(/^[a-zA-Z]{2}$/)
-    .transform((country) => country.toLowerCase()),
-});

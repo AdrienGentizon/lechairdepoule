@@ -2,7 +2,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useEffect, useState } from "react";
 
-import useDebounce from "../misc/useDebounce";
+import useDebounce from "@cdp/lib/useDebounce";
+
 import { User } from "../types";
 
 const fetchUsersByPseudo = async (search: string, exactMatch: boolean) => {

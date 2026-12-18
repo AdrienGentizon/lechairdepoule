@@ -2,7 +2,8 @@ import sql from "@/lib/db";
 import { EventInput } from "@/lib/validation";
 
 export default async function updateEvent(
-  inputs: Omit<EventInput, "type" | "cover"> & {
+  inputs: Omit<EventInput, "type" | "cover" | "location"> & {
+    locationId: string | null;
     eventId: string;
     organizationId: string;
     userId: string;
@@ -12,31 +13,7 @@ export default async function updateEvent(
   },
 ) {
   return (
-    await sql<
-      {
-        id: string;
-        type: "EVENT" | "RELEASE";
-        title: string;
-        shortDescription: string | null;
-        description: string | null;
-        imageKey: string | null;
-        imageWidth: number | null;
-        imageHeight: number | null;
-        startDate: string;
-        startTime: string | null;
-        endDate: string | null;
-        endTime: string | null;
-        timezone: string;
-        price: string | null;
-        venue: string | null;
-        url: string | null;
-        visibility: string;
-        soldOutAt: string | null;
-        createdAt: string;
-        updatedAt: string;
-        deletedAt: string | null;
-      }[]
-    >`
+    await sql<{ id: string }[]>`
     UPDATE events e
     SET
       title = ${inputs.title},
@@ -49,6 +26,7 @@ export default async function updateEvent(
       timezone = ${inputs.timezone},
       price = ${inputs.price},
       venue = ${inputs.venue},
+      location_id = ${inputs.locationId}::int,
       url = ${inputs.url},
       image_key = ${inputs.imageKey},
       image_width = ${inputs.imageWidth}::int,
@@ -70,26 +48,6 @@ export default async function updateEvent(
         )
       )
       AND o.deleted_at IS NULL
-    RETURNING
-      e.id::text,
-      e.type,
-      e.title,
-      e.short_description,
-      e.description,
-      e.image_key,
-      e.image_width,
-      e.image_height,
-      e.start_date::text,
-      to_char(e.start_time, 'HH24:MI') AS start_time,
-      e.end_date::text,
-      to_char(e.end_time, 'HH24:MI') AS end_time,      e.timezone,
-      e.price,
-      e.venue,
-      e.url,
-      e.visibility,
-      e.sold_out_at::text,
-      e.created_at::text,
-      e.updated_at::text,
-      e.deleted_at::text;`
+    RETURNING e.id::text;`
   ).at(0);
 }

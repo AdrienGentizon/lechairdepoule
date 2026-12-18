@@ -13,6 +13,7 @@ import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
 import countEventsByImageKey from "@/lib/event/countEventsByImageKey";
 import selectOrganizationEvent from "@/lib/event/selectOrganizationEvent";
 import updateEvent from "@/lib/event/updateEvent";
+import upsertLocation from "@/lib/location/upsertLocation";
 import revalidateWww from "@/lib/revalidateWww";
 import updateUploadRequestValidated from "@/lib/upload/updateUploadRequestValidated";
 import { EventUpdateInputSchema } from "@/lib/validation";
@@ -126,7 +127,17 @@ export async function PATCH(
               imageHeight: null,
             };
 
+    const insertedLocation =
+      inputs.location && inputs.location.source !== "db"
+        ? await upsertLocation(inputs.location)
+        : null;
+
+    const resolvedLocationId =
+      insertedLocation?.id ??
+      (inputs.location?.source === "db" ? inputs.location.id : null);
+
     const updatedEvent = await updateEvent({
+      locationId: resolvedLocationId,
       eventId,
       organizationId,
       userId: user.id,
@@ -171,13 +182,20 @@ export async function PATCH(
     const revalidation = await revalidateWww();
     if (!revalidation.success) trace.pushError("www revalidation failed");
 
-    const { imageKey, ...event } = updatedEvent;
+    const event = await selectOrganizationEvent({
+      eventId,
+      organizationId,
+      userId: user.id,
+    });
+    if (!event) throw new CustomError("unknown_error");
+
+    const { imageKey, ...eventWithoutImageKey } = event;
 
     trace.push({ updatedEventId: updatedEvent.id });
     trace.log();
     return NextResponse.json<Event>(
       {
-        ...event,
+        ...eventWithoutImageKey,
         imageUrl: imageKey ? imagesStorage.toPublicUrl(imageKey) : null,
       },
       { status: 200 },

@@ -8,16 +8,17 @@ import sql from "@/lib/db";
 export default async function selectSimpleOrganizations() {
   return await sql<SimpleOrganization[]>`
     SELECT
-      id::text,
-      slug,
-      name,
-      zipcode,
-      street IS NOT NULL AS "hasStreet",
-      ST_AsGeoJSON(coordinates)::json -> 'coordinates' AS coordinates
-    FROM organizations
+      o.id::text,
+      o.slug,
+      o.name,
+      l.zipcode,
+      l.street IS NOT NULL AS "hasStreet",
+      ST_AsGeoJSON(l.coordinates)::json -> 'coordinates' AS coordinates
+    FROM organizations o
+    LEFT JOIN locations l ON l.id = o.location_id
     WHERE
-      deleted_at IS NULL
-      AND name <> 'Mon orga';`;
+      o.deleted_at IS NULL
+      AND o.name <> 'Mon orga';`;
 }
 
 export const getCachedSimpleOrganizations = unstable_cache(

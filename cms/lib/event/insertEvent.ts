@@ -2,8 +2,9 @@ import sql from "@/lib/db";
 import { EventInput } from "@/lib/validation";
 
 export default async function insertEvent(
-  inputs: Omit<EventInput, "cover"> & {
+  inputs: Omit<EventInput, "cover" | "location"> & {
     organizationId: string;
+    locationId: string | null;
     createdBy: string;
     imageKey: string | null;
     imageWidth: number | null;
@@ -11,33 +12,9 @@ export default async function insertEvent(
   },
 ) {
   return (
-    await sql<
-      {
-        id: string;
-        type: "EVENT" | "RELEASE";
-        title: string;
-        shortDescription: string | null;
-        description: string | null;
-        imageKey: string | null;
-        imageWidth: number | null;
-        imageHeight: number | null;
-        startDate: string;
-        startTime: string | null;
-        endDate: string | null;
-        endTime: string | null;
-        timezone: string;
-        price: string | null;
-        venue: string | null;
-        url: string | null;
-        visibility: string;
-        soldOutAt: string | null;
-        createdAt: string;
-        updatedAt: string;
-        deletedAt: string | null;
-      }[]
-    >`
+    await sql<{ id: string }[]>`
     INSERT INTO
-      events (type, title, short_description, description, image_key, image_width, image_height, start_date, start_time, end_date, end_time, timezone, price, venue, url, organization_id, venue_id, created_by, visibility, created_at, updated_at)
+      events (type, title, short_description, description, image_key, image_width, image_height, start_date, start_time, end_date, end_time, timezone, price, venue, location_id, url, organization_id, venue_id, created_by, visibility, created_at, updated_at)
     SELECT
       ${inputs.type},
       ${inputs.title},
@@ -53,6 +30,7 @@ export default async function insertEvent(
       ${inputs.timezone},
       ${inputs.price},
       ${inputs.venue},
+      ${inputs.locationId}::int,
       ${inputs.url},
       o.id,
       CASE WHEN o.type = 'VENUE' THEN o.id END,
@@ -74,26 +52,6 @@ export default async function insertEvent(
         )
       )
       AND o.deleted_at IS NULL
-    RETURNING
-      id::text,
-      type,
-      title,
-      short_description,
-      description,
-      image_key,
-      image_width,
-      image_height,
-      start_date::text,
-      to_char(start_time, 'HH24:MI') AS start_time,
-      end_date::text,
-      to_char(end_time, 'HH24:MI') AS end_time,      timezone,
-      price,
-      venue,
-      url,
-      visibility,
-      sold_out_at::text,
-      created_at::text,
-      updated_at::text,
-      deleted_at::text;`
+    RETURNING id::text;`
   ).at(0);
 }

@@ -13,7 +13,9 @@ import { monthAsUrlParamPattern } from "@cdp/lib/validation";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
 import insertEvent from "@/lib/event/insertEvent";
+import selectOrganizationEvent from "@/lib/event/selectOrganizationEvent";
 import selectOrganizationEvents from "@/lib/event/selectOrganizationEvents";
+import upsertLocation from "@/lib/location/upsertLocation";
 import selectUserOrganization from "@/lib/organization/selectUserOrganization";
 import revalidateWww from "@/lib/revalidateWww";
 import updateUploadRequestValidated from "@/lib/upload/updateUploadRequestValidated";
@@ -106,8 +108,18 @@ export async function POST(
       validatedCover = { objectKey: validatedObjectKey, ...moved.data };
     }
 
+    const insertedLocation =
+      inputs.location && inputs.location.source !== "db"
+        ? await upsertLocation(inputs.location)
+        : null;
+
+    const resolvedLocationId =
+      insertedLocation?.id ??
+      (inputs.location?.source === "db" ? inputs.location.id : null);
+
     const insertedEvent = await insertEvent({
       organizationId: organization.id,
+      locationId: resolvedLocationId,
       createdBy: user.id,
       type: inputs.type,
       title: inputs.title,
@@ -144,13 +156,20 @@ export async function POST(
     const revalidation = await revalidateWww();
     if (!revalidation.success) trace.pushError("www revalidation failed");
 
-    const { imageKey, ...event } = insertedEvent;
+    const event = await selectOrganizationEvent({
+      eventId: insertedEvent.id,
+      organizationId: organization.id,
+      userId: user.id,
+    });
+    if (!event) throw new CustomError("unknown_error");
+
+    const { imageKey, ...eventWithoutImageKey } = event;
 
     trace.push({ insertedEventId: insertedEvent.id });
     trace.log();
     return NextResponse.json<Event>(
       {
-        ...event,
+        ...eventWithoutImageKey,
         imageUrl: imageKey ? imagesStorage.toPublicUrl(imageKey) : null,
       },
       { status: 200 },

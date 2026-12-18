@@ -2,22 +2,12 @@
 
 import { UseQueryOptions, useQuery } from "@tanstack/react-query";
 
-import { ComponentProps, ReactNode, useEffect, useState } from "react";
+import { ComponentProps, ReactNode } from "react";
 
 import { useQueryState } from "nuqs";
 
+import useDebouncedValue from "@cdp/lib/useDebouncedValue";
 import Form, { FormField, Input, Label } from "@cdp/ui/Form";
-
-function useDebouncedValue<T>(value: T, delayInMs: number = 300) {
-  const [debouncedValue, setDebouncedValue] = useState(value);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => setDebouncedValue(value), delayInMs);
-    return () => clearTimeout(timeout);
-  }, [value, delayInMs]);
-
-  return debouncedValue;
-}
 
 export function useSearch<T>(
   queryParamName: string,

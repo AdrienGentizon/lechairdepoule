@@ -1,3 +1,4 @@
+import buildLocationFromEntity from "@cdp/lib/buildLocationFromEntity";
 import imagesStorage from "@cdp/lib/image/imagesStorage";
 
 import sql from "../db";
@@ -32,6 +33,13 @@ export default async function selectEvents({
         timezone: string;
         price: string | null;
         venue: string | null;
+        locationId: string | null;
+        locationName: string | null;
+        locationStreet: string | null;
+        locationZipcode: string | null;
+        locationCity: string | null;
+        locationCountry: string | null;
+        locationCoordinates: [number, number] | null;
         url: string | null;
         soldOutAt: string | null;
         createdAt: string;
@@ -58,6 +66,13 @@ export default async function selectEvents({
       e.timezone,
       e.price,
       e.venue,
+      l.id::text as "locationId",
+      l.name as "locationName",
+      l.street as "locationStreet",
+      l.zipcode as "locationZipcode",
+      l.city as "locationCity",
+      l.country as "locationCountry",
+      ST_AsGeoJSON(l.coordinates)::json -> 'coordinates' as "locationCoordinates",
       e.url,
       e.sold_out_at::text as "soldOutAt",
       e.created_at::text as "createdAt",
@@ -69,6 +84,7 @@ export default async function selectEvents({
     FROM
       public.events e
       JOIN public.users u ON e.created_by = u.id
+      LEFT JOIN public.locations l ON l.id = e.location_id
     WHERE
       e.deleted_at IS NULL
       AND e.start_date <= (${to}::timestamptz AT TIME ZONE 'UTC')::date
@@ -78,27 +94,29 @@ export default async function selectEvents({
     ORDER BY
       e.start_date ASC,
       e.start_time ASC NULLS FIRST;`
-  ).map(
-    ({
-      type,
-      userId,
-      userPseudo,
-      userBannedAt,
-      imageKey,
-      imageWidth,
-      imageHeight,
-      ...event
-    }) => ({
-      ...event,
-      type: isEventType(type) ? type : "EVENT",
-      imageUrl: imageKey ? imagesStorage.toPublicUrl(imageKey) : null,
-      imageWidth: imageWidth ? parseInt(imageWidth) : null,
-      imageHeight: imageHeight ? parseInt(imageHeight) : null,
-      createdBy: {
-        id: userId,
-        pseudo: userPseudo ?? "",
-        bannedAt: userBannedAt,
-      },
-    }),
-  );
+  )
+    .map(buildLocationFromEntity)
+    .map(
+      ({
+        type,
+        userId,
+        userPseudo,
+        userBannedAt,
+        imageKey,
+        imageWidth,
+        imageHeight,
+        ...event
+      }) => ({
+        ...event,
+        type: isEventType(type) ? type : "EVENT",
+        imageUrl: imageKey ? imagesStorage.toPublicUrl(imageKey) : null,
+        imageWidth: imageWidth ? parseInt(imageWidth) : null,
+        imageHeight: imageHeight ? parseInt(imageHeight) : null,
+        createdBy: {
+          id: userId,
+          pseudo: userPseudo ?? "",
+          bannedAt: userBannedAt,
+        },
+      }),
+    );
 }

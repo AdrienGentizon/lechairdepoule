@@ -67,7 +67,13 @@ export default function UpdateOrganizationPage({
         onResetErrors={resetMutationError}
         onSubmit={(inputs) => {
           updateOrganization(inputs, {
-            onSuccess: ({ slug }) => router.push(`/organizations/${slug}`),
+            onSuccess: ({ slug }) => {
+              window.alert(dictionary.organization_updated);
+              if (slug !== organization.slug) {
+                router.replace(`/organizations/${slug}/edit`);
+              }
+            },
+            onError: (updateError) => window.alert(updateError.message),
           });
         }}
         isDeletePending={isDeletePending}

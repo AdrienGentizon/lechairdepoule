@@ -45,6 +45,15 @@ export type User = {
   wwwTosAcceptedAt: string | null;
 };
 
+export type Location = {
+  name: string | null;
+  street: string | null;
+  zipcode: string | null;
+  city: string;
+  country: string;
+  coordinates: [number, number] | null;
+};
+
 export type Event = {
   id: string;
   type: "EVENT" | "RELEASE";
@@ -61,6 +70,7 @@ export type Event = {
   timezone: string;
   price: string | null;
   venue: string | null;
+  location: (Location & { id: string }) | null;
   url: string | null;
   visibility: string;
   soldOutAt: string | null;
@@ -98,13 +108,9 @@ export type SimpleOrganization = {
   coordinates: [number, number] | null;
 };
 
-export type Location = {
-  name: string;
-  address: string;
-  city: string | null;
-  zipcode: string | null;
-  coordinates: [number, number];
-};
+export type LocationSearchResult =
+  | ({ source: "db"; id: string } & Location)
+  | { source: "provider"; gid: string; name: string; description: string };
 
 export type UserReport = {
   id: string;

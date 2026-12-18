@@ -143,7 +143,7 @@ export function InputField({
           <div className="bg-foreground text-background">{suffix}</div>
         )}
       </div>
-      {props.type !== "hidden" && (
+      {props.type !== "hidden" && !props.readOnly && (
         <HintOrErrorMessage id={id} hint={hint} errors={errors} />
       )}
     </FormField>

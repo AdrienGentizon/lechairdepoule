@@ -15,6 +15,9 @@ type Env = {
 
   // STORAGE - BUNNY
   IMAGE_S3_PUBLIC_URL: string;
+
+  // GEOCODING - STADIA
+  STADIA_API_KEY: string;
 };
 
 let envVars: undefined | Env = undefined;
@@ -35,6 +38,7 @@ export default function env() {
       WWW_URL: getEnvVar("WWW_URL"),
       CMS_WEBHOOK_SECRET: getEnvVar("CMS_WEBHOOK_SECRET"),
       IMAGE_S3_PUBLIC_URL: getEnvVar("IMAGE_S3_PUBLIC_URL"),
+      STADIA_API_KEY: getEnvVar("STADIA_API_KEY"),
     };
   }
 

@@ -1,3 +1,5 @@
+import buildLocationFromEntity from "@cdp/lib/buildLocationFromEntity";
+
 import sql from "@/lib/db";
 
 export default async function selectOrganizationEvent({
@@ -33,6 +35,13 @@ export default async function selectOrganizationEvent({
         createdAt: string;
         updatedAt: string;
         deletedAt: string | null;
+        locationId: string | null;
+        locationName: string | null;
+        locationStreet: string | null;
+        locationZipcode: string | null;
+        locationCity: string | null;
+        locationCountry: string | null;
+        locationCoordinates: [number, number] | null;
       }[]
     >`
     SELECT
@@ -55,8 +64,17 @@ export default async function selectOrganizationEvent({
       e.sold_out_at::text,
       e.created_at::text,
       e.updated_at::text,
-      e.deleted_at::text
-    FROM events e JOIN organizations o ON e.organization_id = o.id
+      e.deleted_at::text,
+      l.id::text AS location_id,
+      l.name AS location_name,
+      l.street AS location_street,
+      l.zipcode AS location_zipcode,
+      l.city AS location_city,
+      l.country AS location_country,
+      ST_AsGeoJSON(l.coordinates)::json -> 'coordinates' AS location_coordinates
+    FROM events e
+    JOIN organizations o ON e.organization_id = o.id
+    LEFT JOIN locations l ON l.id = e.location_id
     WHERE
       e.id = ${eventId}
       AND o.id = ${organizationId}
@@ -71,5 +89,7 @@ export default async function selectOrganizationEvent({
         )
       )
       AND o.deleted_at IS NULL;`
-  ).at(0);
+  )
+    .map(buildLocationFromEntity)
+    .at(0);
 }
