@@ -179,6 +179,7 @@ export async function PATCH(
     }
 
     revalidateTag("eventsByPeriod", { expire: 0 });
+    revalidateTag("venues", { expire: 0 });
     const revalidation = await revalidateWww();
     if (!revalidation.success) trace.pushError("www revalidation failed");
 

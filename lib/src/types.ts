@@ -104,8 +104,14 @@ export type SimpleOrganization = {
   slug: string;
   name: string;
   zipcode: string | null;
-  hasStreet: boolean;
-  coordinates: [number, number] | null;
+};
+
+export type Venue = {
+  id: string;
+  name: string | null;
+  coordinates: [number, number];
+  eventsCount: number;
+  organizations: { id: string; name: string }[];
 };
 
 export type LocationSearchResult =

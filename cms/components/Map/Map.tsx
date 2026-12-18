@@ -10,7 +10,7 @@ import "ol/ol.css";
 import { fromLonLat } from "ol/proj";
 import { XYZ } from "ol/source";
 import VectorSource from "ol/source/Vector";
-import { Circle as CircleStyle, Fill, Stroke, Style } from "ol/style";
+import { Circle as CircleStyle, Fill, Stroke, Style, Text } from "ol/style";
 
 import cn from "@cdp/ui/cn";
 
@@ -30,6 +30,30 @@ const selectedCoordinatesStyle = new Style({
   }),
 });
 
+const emptyCoordinatesStyle = new Style({
+  image: new CircleStyle({
+    radius: 8,
+    fill: new Fill({ color: "#d8b4fe48" }),
+    stroke: new Stroke({ color: "#d8b4fe", width: 2 }),
+  }),
+});
+
+const buildCountStyle = (base: Style, count: number) =>
+  new Style({
+    image: base.getImage() ?? undefined,
+    text: new Text({
+      text: String(count),
+      font: "bold 12px sans-serif",
+      fill: new Fill({ color: "#ffffff" }),
+    }),
+  });
+
+const pickStyle = (count: number | undefined, isSelected: boolean) => {
+  if (count === 0 && !isSelected) return emptyCoordinatesStyle;
+  const base = isSelected ? selectedCoordinatesStyle : coordinatesStyle;
+  return count ? buildCountStyle(base, count) : base;
+};
+
 const TILE_URLS = {
   toner: "https://tiles.stadiamaps.com/tiles/stamen_toner/{z}/{x}/{y}@2x.png",
   tonerLite:
@@ -48,6 +72,7 @@ export default function Map({
   center = [0, 0],
   zoom = 2,
   features,
+  shouldFitFeatures = true,
   disabled,
   selectedFeatureId = null,
   onHover,
@@ -56,7 +81,8 @@ export default function Map({
 }: Omit<ComponentProps<"div">, "children" | "onClick"> & {
   center?: [number, number];
   zoom?: number;
-  features: { id: string; coordinates: [number, number] }[];
+  features: { id: string; coordinates: [number, number]; count?: number }[];
+  shouldFitFeatures?: boolean;
   disabled?: { interactions?: boolean };
   selectedFeatureId?: string | null;
   onHover?: (hovered: { id: string; x: number; y: number } | null) => void;
@@ -85,6 +111,11 @@ export default function Map({
   const centerLat = center[1];
   const areInteractionsDisabled = disabled?.interactions ?? false;
   const hasFeatures = features.length > 0;
+  const shouldFitFeaturesRef = useRef(shouldFitFeatures);
+
+  useEffect(() => {
+    shouldFitFeaturesRef.current = shouldFitFeatures;
+  }, [shouldFitFeatures]);
 
   useEffect(() => {
     const source = new VectorSource();
@@ -107,9 +138,10 @@ export default function Map({
         new VectorLayer({
           source,
           style: (feature) =>
-            feature.getId() === selectedFeatureIdRef.current
-              ? selectedCoordinatesStyle
-              : coordinatesStyle,
+            pickStyle(
+              feature.get("count"),
+              feature.getId() === selectedFeatureIdRef.current,
+            ),
         }),
       ],
       view: new View({ center: fromLonLat([0, 0]), zoom: 2 }),
@@ -151,10 +183,10 @@ export default function Map({
 
   useEffect(() => {
     const view = mapRef.current?.getView();
-    if (!view || hasFeatures) return;
+    if (!view || (shouldFitFeatures && hasFeatures)) return;
     view.setCenter(fromLonLat([centerLng, centerLat]));
     view.setZoom(zoom);
-  }, [centerLng, centerLat, zoom, hasFeatures]);
+  }, [centerLng, centerLat, zoom, hasFeatures, shouldFitFeatures]);
 
   useEffect(() => {
     mapRef.current
@@ -168,13 +200,17 @@ export default function Map({
     const map = mapRef.current;
     const source = sourceRef.current;
     if (!map || !source) return;
-    const parsedFeatures: { id: string; coordinates: [number, number] }[] =
-      JSON.parse(featuresKey);
+    const parsedFeatures: {
+      id: string;
+      coordinates: [number, number];
+      count?: number;
+    }[] = JSON.parse(featuresKey);
     source.clear();
     source.addFeatures(
-      parsedFeatures.map(({ id, coordinates }) => {
+      parsedFeatures.map(({ id, coordinates, count }) => {
         const feature = new Feature({
           geometry: new Point(fromLonLat(coordinates)),
+          count,
         });
         feature.setId(id);
         return feature;
@@ -183,6 +219,7 @@ export default function Map({
     const extent = source.getExtent();
     if (!extent || source.isEmpty()) return;
     map.updateSize();
+    if (!shouldFitFeaturesRef.current) return;
     map.getView().fit(extent, { padding: FIT_PADDING, maxZoom: FIT_MAX_ZOOM });
   }, [featuresKey]);
 

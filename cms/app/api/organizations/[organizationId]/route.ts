@@ -79,6 +79,7 @@ export async function PATCH(
     if (!selected) throw new CustomError("unknown_error");
 
     revalidateTag("simpleOrganizations", { expire: 0 });
+    revalidateTag("venues", { expire: 0 });
 
     trace.push({ updatedOrganizationId: result.data.id });
     trace.log();
@@ -111,6 +112,7 @@ export async function DELETE(
     }
 
     revalidateTag("simpleOrganizations", { expire: 0 });
+    revalidateTag("venues", { expire: 0 });
 
     trace.push({ deletedOrganization });
     trace.log();

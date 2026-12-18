@@ -92,6 +92,7 @@ export async function POST(req: NextRequest) {
     if (!selected) throw new CustomError("unknown_error");
 
     revalidateTag("simpleOrganizations", { expire: 0 });
+    revalidateTag("venues", { expire: 0 });
 
     trace.push({ insertedOrganizationId: insertedOrganization.id });
     trace.log();

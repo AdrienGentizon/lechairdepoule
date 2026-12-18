@@ -4,18 +4,18 @@ import { useState } from "react";
 
 import { useQueryState } from "nuqs";
 
-import { SimpleOrganization } from "@cdp/lib/types";
+import { Venue } from "@cdp/lib/types";
 import Popover from "@cdp/ui/Popover";
 
 import Map from "@/components/Map/Map";
 
-export default function OrganizationsMap({
-  organizations,
+export default function VenuesMap({
+  venues,
   center,
   zoom,
   className,
 }: {
-  organizations: SimpleOrganization[];
+  venues: Venue[];
   center?: [number, number];
   zoom?: number;
   className?: string;
@@ -29,8 +29,14 @@ export default function OrganizationsMap({
   const [selectedOrganizationId, setSelectedOrganizationId] =
     useQueryState("organization");
 
-  const hoveredOrganization = organizations.find(
-    ({ id }) => id === hovered?.id,
+  const hoveredVenue = venues.find(({ id }) => id === hovered?.id);
+
+  const hoveredLabel =
+    hoveredVenue?.name ??
+    hoveredVenue?.organizations.map(({ name }) => name).join(", ");
+
+  const selectedVenue = venues.find(({ organizations }) =>
+    organizations.some(({ id }) => id === selectedOrganizationId),
   );
 
   return (
@@ -39,24 +45,24 @@ export default function OrganizationsMap({
         className={className}
         center={center}
         zoom={zoom}
-        features={organizations
-          .filter(
-            (
-              organization,
-            ): organization is SimpleOrganization & {
-              coordinates: [number, number];
-            } => organization.hasStreet && organization.coordinates !== null,
-          )
-          .map(({ id, coordinates }) => ({ id, coordinates }))}
-        selectedFeatureId={selectedOrganizationId}
+        shouldFitFeatures={false}
+        features={venues.map(({ id, coordinates, eventsCount }) => ({
+          id,
+          coordinates,
+          count: eventsCount,
+        }))}
+        selectedFeatureId={selectedVenue?.id ?? null}
         onHover={setHovered}
-        onClick={(organizationId) =>
+        onClick={(venueId) => {
+          const [organization] =
+            venues.find(({ id }) => id === venueId)?.organizations ?? [];
+          if (!organization) return;
           setSelectedOrganizationId(
-            organizationId === selectedOrganizationId ? null : organizationId,
-          )
-        }
+            organization.id === selectedOrganizationId ? null : organization.id,
+          );
+        }}
       />
-      <Popover open={hovered !== null && hoveredOrganization !== undefined}>
+      <Popover open={hovered !== null && hoveredLabel !== undefined}>
         {hovered && (
           <Popover.Content
             side="top"
@@ -68,7 +74,7 @@ export default function OrganizationsMap({
                 new DOMRect(hovered.x, hovered.y, 0, 0),
             }}
           >
-            {hoveredOrganization?.name}
+            {hoveredLabel}
           </Popover.Content>
         )}
       </Popover>

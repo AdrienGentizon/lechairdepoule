@@ -64,6 +64,7 @@ export async function POST(
     if (!insertedEvent) throw new CustomError("unknown_error");
 
     revalidateTag("eventsByPeriod", { expire: 0 });
+    revalidateTag("venues", { expire: 0 });
     const revalidation = await revalidateWww();
     if (!revalidation.success) trace.pushError("www revalidation failed");
 
