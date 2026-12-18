@@ -9,7 +9,7 @@ type Env = {
   LOGS_API_KEY: string;
   LOGS_API_URL: string;
 
-  // WWW - WEBHOOK
+  // WEBHOOKS - INTERNAL
   WWW_URL: string;
   CMS_WEBHOOK_SECRET: string;
 

@@ -9,7 +9,8 @@
     "validate": "pnpm format && pnpm lint && pnpm typecheck && pnpm test",
     "db:backup": "sh db/backup.sh",
     "db:restore": "sh db/restore.sh",
-    "revalidate:www": "sh scripts/revalidate-www.sh"
+    "revalidate:www": "sh scripts/revalidate-www.sh",
+    "revalidate:cms": "sh scripts/revalidate-cms.sh"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
