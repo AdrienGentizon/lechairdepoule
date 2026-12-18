@@ -1,7 +1,14 @@
-- event location/venue should always be zipcode/city or attached to a venue from db
+## cms:
 
-- exclude non venue from map I guess in fact map is:
-  - all venue or venue-like
-  - all events
+### i18n:
+
+- form validation errors are always French (`frErrorMap` in `cms/lib/validation.ts`, used by every form parse); pass the locale so English users get English errors
+- `EventForm.tsx` still has French labels (`EVENT_TYPE_LABELS`, "Heure de début") outside the dictionaries
+
+### further future:
 
 - organization of type venue have access to ticketing feature
+
+## www:
+
+- forum needs category tree: petites_annonces > musique > instruments, musiciens...
