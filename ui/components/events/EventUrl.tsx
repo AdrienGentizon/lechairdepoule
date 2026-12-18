@@ -41,7 +41,7 @@ export default function EventUrl({
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-purple-300 underline transition-colors hover:text-purple-400"
+          className="break-all text-purple-300 underline transition-colors hover:text-purple-400"
         >
           {url}
           <span className="sr-only">: {event.title}</span>
