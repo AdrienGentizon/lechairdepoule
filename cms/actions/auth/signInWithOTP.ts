@@ -43,15 +43,17 @@ async function upsertBetterAuthUser(inputs: {
 
 const allowedReturnTo = [
   "/organizations?action=create-organization",
-  "/organizations?action=create-event",
   "/organizations?action=edit-event",
+  "/events/create",
 ];
 
 const organizationPathPrefix = "/organizations/";
+const createEventPathPattern = /^\/events\/create\?orgId=\d+$/;
 
 const toSafeReturnTo = (returnTo?: string) => {
   if (!returnTo) return "/";
   if (allowedReturnTo.includes(returnTo)) return returnTo;
+  if (createEventPathPattern.test(returnTo)) return returnTo;
   if (
     returnTo.startsWith(organizationPathPrefix) &&
     isSlug(returnTo.slice(organizationPathPrefix.length))

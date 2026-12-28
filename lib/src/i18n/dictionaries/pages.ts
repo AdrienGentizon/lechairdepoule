@@ -81,11 +81,6 @@ const en = {
   event_add_to_calendar: "Add to calendar",
   event_read_more: "Read more",
   event_create: "Create an event",
-  event_create_welcome_title: (pseudo: string) => `Welcome back, ${pseudo}`,
-  event_create_welcome_description:
-    "To create an event, let's start by selecting the organization concerned",
-  event_create_welcome_description_empty:
-    "To create an event, let's start by creating an organization",
   organization_select: "Select an organization…",
   event_create_type_titles: {
     EVENT: "New event",
@@ -189,11 +184,6 @@ const fr = {
   event_add_to_calendar: "Ajouter au calendrier",
   event_read_more: "En savoir plus",
   event_create: "Créer un événement",
-  event_create_welcome_title: (pseudo: string) => `Bon retour, ${pseudo}`,
-  event_create_welcome_description:
-    "Pour créer un événement, commençons par sélectionner l'orga concernée",
-  event_create_welcome_description_empty:
-    "Pour créer un événement, commençons par créer une orga",
   organization_select: "Sélectionner une orga…",
   event_create_type_titles: {
     EVENT: "Nouvel événement",

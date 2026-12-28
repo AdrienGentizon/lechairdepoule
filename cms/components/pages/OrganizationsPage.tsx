@@ -24,7 +24,6 @@ import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
 import NonVenueOrganizationForm from "@/components/organization/NonVenueOrganizationForm";
 import OrganizationIcon from "@/components/organization/OrganizationIcon";
-import SelectOrganizationDialog from "@/components/organization/SelectOrganizationDialog";
 import SelectOrganizationType, {
   OrganizationTypeChoice,
 } from "@/components/organization/SelectOrganizationType";
@@ -36,7 +35,6 @@ import {
 } from "@/lib/validation";
 
 const actionParser = parseAsStringLiteral([
-  "create-event",
   "edit-event",
   "create-organization",
 ]);
@@ -58,9 +56,7 @@ function CreateOrganizationButton() {
     createOrganization(inputs, {
       onSuccess: (organization) => {
         if (next === "create-event") {
-          return router.push(
-            `/organizations/${organization.slug}?action=create-event`,
-          );
+          return router.push(`/events/create?orgId=${organization.id}`);
         }
         setAction(null);
       },
@@ -131,10 +127,7 @@ export default function OrganizationsPage() {
   const dictionary = useT(dictionaries);
   const { me, isLoading } = useMe();
 
-  const router = useRouter();
-
-  const [action, setAction] = useQueryState("action", actionParser);
-  const [, setNext] = useQueryState("next", nextParser);
+  const [action] = useQueryState("action", actionParser);
 
   if (isLoading)
     return (
@@ -145,45 +138,11 @@ export default function OrganizationsPage() {
 
   if (!me) return notFound();
 
-  const organizations =
-    action === "create-event"
-      ? me.organizations.filter(({ isOwner }) => isOwner)
-      : me.organizations;
+  const { organizations } = me;
 
-  const toOrganizationHref = (slug: string) =>
-    action === "create-event"
-      ? `/organizations/${slug}?action=create-event`
-      : `/organizations/${slug}`;
-
-  const isEventAction = action === "create-event" || action === "edit-event";
-
-  if (isEventAction && organizations.length === 1) {
-    redirect(toOrganizationHref(organizations[0].slug));
+  if (action === "edit-event" && organizations.length === 1) {
+    redirect(`/organizations/${organizations[0].slug}`);
   }
-
-  if (action === "create-event")
-    return (
-      <PageContainer>
-        {me.pseudo && me.cmsTosAcceptedAt && (
-          <SelectOrganizationDialog
-            className="landscape:max-w-3xl"
-            title={dictionary.event_create_welcome_title(me.pseudo)}
-            description={
-              organizations.length > 0
-                ? dictionary.event_create_welcome_description
-                : dictionary.event_create_welcome_description_empty
-            }
-            organizations={organizations}
-            onSelect={(slug) => router.push(toOrganizationHref(slug))}
-            onCreateNew={() => {
-              setAction("create-organization");
-              setNext("create-event");
-            }}
-            onClose={() => setAction(null)}
-          />
-        )}
-      </PageContainer>
-    );
 
   if (organizations.length === 0)
     return (
@@ -217,7 +176,7 @@ export default function OrganizationsPage() {
             >
               <h2 className="inline-flex items-center gap-2 font-medium">
                 <Link
-                  href={toOrganizationHref(organization.slug)}
+                  href={`/organizations/${organization.slug}`}
                   className="outline-none after:absolute after:inset-0"
                 >
                   {organization.name}

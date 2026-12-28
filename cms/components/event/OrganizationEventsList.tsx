@@ -9,14 +9,13 @@ import {
 } from "@phosphor-icons/react";
 
 import Link from "next/link";
-import { parseAsStringLiteral, useQueryState } from "nuqs";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import { Event } from "@cdp/lib/types";
 import Badge from "@cdp/ui/Badge";
-import Button from "@cdp/ui/Button";
+import { buttonClassName } from "@cdp/ui/Button";
+import cn from "@cdp/ui/cn";
 
-import CreateEventTrigger from "@/components/event/CreateEventTrigger";
 import DuplicateEventTrigger from "@/components/event/DuplicateEventTrigger";
 import EventsList from "@/components/event/EventsList";
 import useUpdateEventStatus from "@/components/event/useUpdateEventStatus";
@@ -42,11 +41,6 @@ export default function OrganizationEventsList({
 }) {
   const dictionary = useT(dictionaries);
 
-  const [action, setAction] = useQueryState(
-    "action",
-    parseAsStringLiteral(["create-event"]),
-  );
-
   const {
     updateEventStatus,
     isPending: isStatusPending,
@@ -62,24 +56,27 @@ export default function OrganizationEventsList({
       updateSelectedMonth={updateSelectedMonth}
       createAction={
         organization.isOwner && (
-          <CreateEventTrigger
-            organization={organization}
-            defaultOpen={action === "create-event"}
-            onClose={() => setAction(null)}
-            render={<Button variant="secondary" size="icon" />}
+          <Link
+            href={`/events/create?orgId=${organization.id}`}
+            className={cn(
+              buttonClassName({ variant: "secondary", size: "icon" }),
+            )}
             title={dictionary.event_create}
           >
             <PlusIcon size={18} weight="bold" aria-hidden />
             <span className="sr-only">{dictionary.event_create}</span>
-          </CreateEventTrigger>
+          </Link>
         )
       }
       emptyAction={
         organization.isOwner && (
-          <CreateEventTrigger organization={organization} render={<Button />}>
+          <Link
+            href={`/events/create?orgId=${organization.id}`}
+            className={buttonClassName()}
+          >
             <PlusCircleIcon size={18} aria-hidden />
             {dictionary.event_create}
-          </CreateEventTrigger>
+          </Link>
         )
       }
       renderActions={(event) => (

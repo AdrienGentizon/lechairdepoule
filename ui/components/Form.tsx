@@ -99,6 +99,23 @@ export function FormField({ className, ...props }: ComponentProps<"div">) {
   return <div className={cn("flex flex-col", className)} {...props} />;
 }
 
+export function SelectField({
+  id,
+  label,
+  className,
+  ...props
+}: ComponentProps<"select"> & { id: string; label: ReactNode }) {
+  return (
+    <FormField>
+      <Label htmlFor={id}>
+        {label}
+        {props.required && <span aria-hidden>*</span>}
+      </Label>
+      <select id={id} className={inputClassName(className)} {...props} />
+    </FormField>
+  );
+}
+
 export function InputField({
   id,
   label,

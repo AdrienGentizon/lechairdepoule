@@ -6,7 +6,7 @@ export default function CreateEventButton() {
   return (
     <div className="flex w-full flex-col items-center px-4 py-2">
       <a
-        href={`${organizationsUrl}?action=create-event`}
+        href={`${process.env.NEXT_PUBLIC_CMS_URL}/events/create`}
         className="flex items-center gap-2 py-1 font-semibold uppercase"
       >
         <PlusIcon size={24} weight="light" aria-hidden="true" />
