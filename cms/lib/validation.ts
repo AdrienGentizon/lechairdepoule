@@ -157,6 +157,14 @@ export type NonVenueOrganizationInput = z.infer<
   typeof NonVenueOrganizationInputSchema
 >;
 
+export const OrganizationCapacityInputSchema = z.object({
+  capacity: z.number().int().nonnegative().max(1_000_000),
+});
+
+export type OrganizationCapacityInput = z.infer<
+  typeof OrganizationCapacityInputSchema
+>;
+
 export const EventInputSchema = z.object({
   type: z.enum(["EVENT", "RELEASE"]),
   title: z.string().trim().min(1).max(100),
@@ -171,6 +179,7 @@ export const EventInputSchema = z.object({
   venue: nullableString(255),
   location: LocationInputSchema.nullable(),
   url: nullableString(2048).pipe(UrlSchema.nullable()),
+  capacity: z.number().int().nonnegative().nullable(),
   cover: z
     .object({
       objectKey: z.string().min(1),

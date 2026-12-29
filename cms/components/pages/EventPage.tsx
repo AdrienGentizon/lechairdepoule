@@ -10,8 +10,10 @@ import Toggle from "@cdp/ui/Toggle";
 
 import useMe from "@/components/auth/useMe";
 import EventForm from "@/components/event/EventForm";
+import EventTicketsSummary from "@/components/event/EventTicketsSummary";
 import useOrganizationEvent from "@/components/event/useOrganizationEvent";
 import useUpdateEvent from "@/components/event/useUpdateEvent";
+import useUpdateEventSoldOut from "@/components/event/useUpdateEventSoldOut";
 import useUpdateEventStatus from "@/components/event/useUpdateEventStatus";
 import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
@@ -43,6 +45,10 @@ function EventPage({
   );
   const { updateEventStatus, isPending: isStatusPending } =
     useUpdateEventStatus(organization.id);
+  const { updateEventSoldOut, isPending: isSoldOutPending } =
+    useUpdateEventSoldOut(organization.id, eventId, {
+      onError: (soldOutError) => window.alert(soldOutError.message),
+    });
 
   if (errorEvent) return notFound();
 
@@ -92,10 +98,26 @@ function EventPage({
         </Toggle>
       </PageHeader>
       <div className="relative mx-auto w-full max-w-3xl overflow-y-auto">
+        {event.availableTickets != null && (
+          <EventTicketsSummary
+            sold={event.soldTickets ?? 0}
+            total={event.availableTickets + (event.soldTickets ?? 0)}
+            isPending={isSoldOutPending}
+            onSoldOut={() => updateEventSoldOut()}
+          />
+        )}
         <EventForm
           key={event.updatedAt}
           eventType={event.type}
           defaultValue={event}
+          ticketing={
+            organization.type === "VENUE"
+              ? {
+                  organizationId: organization.id,
+                  capacity: organization.capacity,
+                }
+              : undefined
+          }
           tosHref={TOS_HREF}
           isPending={isPending}
           error={error}

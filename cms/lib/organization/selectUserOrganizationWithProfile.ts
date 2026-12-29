@@ -13,6 +13,7 @@ type Row = {
   imageUrl: string | null;
   imageWidth: number | null;
   imageHeight: number | null;
+  capacity: number | null;
   locationId: string | null;
   locationName: string | null;
   locationStreet: string | null;
@@ -48,6 +49,7 @@ export default async function selectUserOrganizationWithProfile({
       o.image_url,
       o.image_width,
       o.image_height,
+      o.capacity,
       l.id::text AS location_id,
       l.name AS location_name,
       l.street AS location_street,

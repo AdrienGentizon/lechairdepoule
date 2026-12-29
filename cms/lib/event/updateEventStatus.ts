@@ -1,4 +1,5 @@
 import sql from "@/lib/db";
+import isOrganizationMember from "@/lib/organization/isOrganizationMember";
 import { EventStatusInput } from "@/lib/validation";
 
 export default async function updateEventStatus({
@@ -22,16 +23,7 @@ export default async function updateEventStatus({
       e.id = ${eventId}
       AND e.organization_id = o.id
       AND o.id = ${organizationId}
-      AND (
-        o.managed_by = ${userId}
-        OR EXISTS (
-          SELECT 1 FROM organization_members m
-          WHERE
-            m.organization_id = o.id
-            AND m.user_id = ${userId}
-            AND m.deleted_at IS NULL
-        )
-      )
+      AND ${isOrganizationMember(userId)}
       AND o.deleted_at IS NULL
     RETURNING
       e.id::text,

@@ -1,8 +1,9 @@
 import sql from "@/lib/db";
+import isOrganizationMember from "@/lib/organization/isOrganizationMember";
 import { EventInput } from "@/lib/validation";
 
 export default async function updateEvent(
-  inputs: Omit<EventInput, "type" | "cover" | "location"> & {
+  inputs: Omit<EventInput, "type" | "cover" | "location" | "capacity"> & {
     locationId: string | null;
     eventId: string;
     organizationId: string;
@@ -37,16 +38,7 @@ export default async function updateEvent(
       e.id = ${inputs.eventId}
       AND e.organization_id = o.id
       AND o.id = ${inputs.organizationId}
-      AND (
-        o.managed_by = ${inputs.userId}
-        OR EXISTS (
-          SELECT 1 FROM organization_members m
-          WHERE
-            m.organization_id = o.id
-            AND m.user_id = ${inputs.userId}
-            AND m.deleted_at IS NULL
-        )
-      )
+      AND ${isOrganizationMember(inputs.userId)}
       AND o.deleted_at IS NULL
     RETURNING e.id::text;`
   ).at(0);

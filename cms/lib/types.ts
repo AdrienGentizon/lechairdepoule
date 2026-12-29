@@ -13,6 +13,7 @@ export type Organization = {
   imageWidth: number | null;
   imageHeight: number | null;
   location: (Location & { id: string }) | null;
+  capacity: number | null;
   createdAt: string;
   updatedAt: string;
   isOwner: boolean;

@@ -57,6 +57,7 @@ export async function POST(
       price: sourceEvent.price,
       venue: sourceEvent.venue,
       url: sourceEvent.url,
+      capacity: null,
       imageKey: sourceEvent.imageKey,
       imageWidth: sourceEvent.imageWidth,
       imageHeight: sourceEvent.imageHeight,

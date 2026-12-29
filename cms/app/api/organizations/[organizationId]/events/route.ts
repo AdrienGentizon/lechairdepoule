@@ -88,6 +88,25 @@ export async function POST(
 
     const { cover, ...inputs } = parsedInputs.data;
 
+    if (inputs.capacity !== null) {
+      trace.push({
+        organizationId,
+        capacities: {
+          event: inputs.capacity,
+          organization: organization.capacity,
+        },
+      });
+
+      if (inputs.type !== "EVENT" || organization.type !== "VENUE")
+        throw new CustomError("bad_request", {}, 400);
+
+      if (
+        organization.capacity === null ||
+        inputs.capacity > organization.capacity
+      )
+        throw new CustomError("bad_request", {}, 400);
+    }
+
     let validatedCover: NonNullable<typeof cover> | null = null;
     if (cover) {
       const { objectKey: quarantineObjectKey } = cover;
@@ -133,6 +152,7 @@ export async function POST(
       price: inputs.price,
       venue: inputs.venue,
       url: inputs.url,
+      capacity: inputs.capacity,
       imageKey: validatedCover?.objectKey ?? null,
       imageWidth: validatedCover?.width ?? null,
       imageHeight: validatedCover?.height ?? null,

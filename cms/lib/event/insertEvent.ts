@@ -1,4 +1,5 @@
 import sql from "@/lib/db";
+import isOrganizationMember from "@/lib/organization/isOrganizationMember";
 import { EventInput } from "@/lib/validation";
 
 export default async function insertEvent(
@@ -14,7 +15,7 @@ export default async function insertEvent(
   return (
     await sql<{ id: string }[]>`
     INSERT INTO
-      events (type, title, short_description, description, image_key, image_width, image_height, start_date, start_time, end_date, end_time, timezone, price, venue, location_id, url, organization_id, venue_id, created_by, visibility, created_at, updated_at)
+      events (type, title, short_description, description, image_key, image_width, image_height, start_date, start_time, end_date, end_time, timezone, price, venue, location_id, url, organization_id, venue_id, created_by, visibility, available_tickets, created_at, updated_at)
     SELECT
       ${inputs.type},
       ${inputs.title},
@@ -36,21 +37,13 @@ export default async function insertEvent(
       CASE WHEN o.type = 'VENUE' THEN o.id END,
       ${inputs.createdBy}::int,
       'PUBLIC',
+      ${inputs.capacity}::int,
       NOW(),
       NOW()
     FROM organizations o
     WHERE
       o.id = ${inputs.organizationId}
-      AND (
-        o.managed_by = ${inputs.createdBy}
-        OR EXISTS (
-          SELECT 1 FROM organization_members m
-          WHERE
-            m.organization_id = o.id
-            AND m.user_id = ${inputs.createdBy}
-            AND m.deleted_at IS NULL
-        )
-      )
+      AND ${isOrganizationMember(inputs.createdBy)}
       AND o.deleted_at IS NULL
     RETURNING id::text;`
   ).at(0);

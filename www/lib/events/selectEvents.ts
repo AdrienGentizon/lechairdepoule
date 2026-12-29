@@ -74,7 +74,7 @@ export default async function selectEvents({
       l.country as "locationCountry",
       ST_AsGeoJSON(l.coordinates)::json -> 'coordinates' as "locationCoordinates",
       e.url,
-      e.sold_out_at::text as "soldOutAt",
+      COALESCE(e.sold_out_at, CASE WHEN e.available_tickets = 0 THEN e.updated_at END)::text as "soldOutAt",
       e.created_at::text as "createdAt",
       e.updated_at::text as "updatedAt",
       e.organization_id::text as "organizationId",

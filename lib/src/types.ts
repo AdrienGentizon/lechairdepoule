@@ -74,6 +74,8 @@ export type Event = {
   url: string | null;
   visibility: string;
   soldOutAt: string | null;
+  availableTickets?: number | null;
+  soldTickets?: number;
   createdAt: string;
   updatedAt: string;
   deletedAt: string | null;

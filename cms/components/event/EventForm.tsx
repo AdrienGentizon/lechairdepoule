@@ -24,6 +24,7 @@ import {
 import UploadFileButton from "@cdp/ui/UploadFileButton";
 import cn from "@cdp/ui/cn";
 
+import EventTicketsInput from "@/components/event/EventTicketsInput";
 import useT from "@/components/i18n/useT";
 import AdvancedLocationInput from "@/components/location/AdvancedLocationInput";
 import toLocationErrors from "@/components/location/toLocationErrors";
@@ -37,6 +38,7 @@ export default function EventForm({
   eventType,
   defaultValue,
   defaultLocation,
+  ticketing,
   tosHref,
   isPending,
   error,
@@ -45,6 +47,7 @@ export default function EventForm({
   eventType: Event["type"];
   defaultValue?: Event;
   defaultLocation?: Event["location"];
+  ticketing?: { organizationId: string; capacity: number | null };
   tosHref: string;
   isPending: boolean;
   error?: Error | null;
@@ -58,6 +61,7 @@ export default function EventForm({
 }) {
   const dictionary = useT(dictionaries);
   const isUpdate = defaultValue !== undefined;
+  const soldTickets = defaultValue?.soldTickets ?? 0;
 
   const [cover, setCover] = useState<
     | { action: "KEEP" }
@@ -96,6 +100,7 @@ export default function EventForm({
         const formData = new FormData(e.currentTarget);
         const tosAccepted = isUpdate || formData.get("tos") === "on";
         const endDate = toNullableString(formData.get("endDate"));
+        const capacity = toNullableString(formData.get("capacity"));
 
         const parsedInputs = EventInputSchema.omit({ cover: true }).safeParse(
           {
@@ -116,11 +121,17 @@ export default function EventForm({
             venue: toNullableString(formData.get("venue")),
             location,
             url: toNullableString(formData.get("url")),
+            capacity: capacity === null ? null : Number.parseFloat(capacity),
           },
           { error: frErrorMap },
         );
+        const maxTickets = Math.max(ticketing?.capacity ?? 0, soldTickets);
+        const isBelowSold = capacity !== null && Number(capacity) < soldTickets;
+        const isOverCapacity =
+          capacity !== null && Number(capacity) > maxTickets;
+        const isOutOfRange = isBelowSold || isOverCapacity;
 
-        if (!parsedInputs.success || !tosAccepted) {
+        if (!parsedInputs.success || !tosAccepted || isOutOfRange) {
           setLocationErrors(
             parsedInputs.success
               ? {}
@@ -131,6 +142,15 @@ export default function EventForm({
               ? {}
               : z.flattenError(parsedInputs.error).fieldErrors),
             tos: tosAccepted ? undefined : ["requis"],
+            ...(isOutOfRange
+              ? {
+                  capacity: [
+                    isBelowSold
+                      ? dictionary.event_tickets_below_sold(soldTickets)
+                      : dictionary.event_tickets_hint(maxTickets),
+                  ],
+                }
+              : {}),
           });
         }
 
@@ -282,6 +302,17 @@ export default function EventForm({
               defaultValue={defaultValue?.price ?? ""}
               errors={errors.price}
               onResetError={() => resetError("price")}
+            />
+            <EventTicketsInput
+              ticketing={ticketing}
+              sold={soldTickets}
+              defaultCapacity={
+                typeof defaultValue?.availableTickets === "number"
+                  ? defaultValue.availableTickets + soldTickets
+                  : null
+              }
+              errors={errors.capacity}
+              onResetError={() => resetError("capacity")}
             />
             <AdvancedLocationInput
               defaultLocation={initialLocation}

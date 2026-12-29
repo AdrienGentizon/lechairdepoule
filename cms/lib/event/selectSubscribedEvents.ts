@@ -60,7 +60,7 @@ export default async function selectSubscribedEvents({
       e.venue,
       e.url,
       e.visibility,
-      e.sold_out_at::text,
+      COALESCE(e.sold_out_at, CASE WHEN e.available_tickets = 0 THEN e.updated_at END)::text AS sold_out_at,
       e.created_at::text,
       e.updated_at::text,
       e.deleted_at::text,

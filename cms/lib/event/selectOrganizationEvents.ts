@@ -1,6 +1,7 @@
 import buildLocationFromEntity from "@cdp/lib/buildLocationFromEntity";
 
 import sql from "@/lib/db";
+import isOrganizationMember from "@/lib/organization/isOrganizationMember";
 
 export default async function selectOrganizationEvents({
   organizationId,
@@ -61,7 +62,7 @@ export default async function selectOrganizationEvents({
       e.venue,
       e.url,
       e.visibility,
-      e.sold_out_at::text,
+      COALESCE(e.sold_out_at, CASE WHEN e.available_tickets = 0 THEN e.updated_at END)::text AS sold_out_at,
       e.created_at::text,
       e.updated_at::text,
       e.deleted_at::text,
@@ -77,16 +78,7 @@ export default async function selectOrganizationEvents({
     LEFT JOIN locations l ON l.id = e.location_id
     WHERE
       o.id = ${organizationId}
-      AND (
-        o.managed_by = ${userId}
-        OR EXISTS (
-          SELECT 1 FROM organization_members m
-          WHERE
-            m.organization_id = o.id
-            AND m.user_id = ${userId}
-            AND m.deleted_at IS NULL
-        )
-      )
+      AND ${isOrganizationMember(userId)}
       AND o.deleted_at IS NULL
       AND to_char(e.start_date, 'YYYY-MM') = ${month}
     ORDER BY e.start_date ASC, e.start_time ASC NULLS FIRST;`

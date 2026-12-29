@@ -161,6 +161,7 @@ CREATE TABLE organizations (
     updated_at TIMESTAMPTZ NOT NULL,
     deleted_at TIMESTAMPTZ,
     slug TEXT UNIQUE,
+    capacity INTEGER,
     CONSTRAINT user_fk FOREIGN KEY (managed_by) REFERENCES users(id) ON DELETE RESTRICT,
     CONSTRAINT location_fk FOREIGN KEY (location_id) REFERENCES locations(id) ON DELETE RESTRICT
 );
@@ -187,7 +188,7 @@ CREATE TABLE events (
     venue TEXT,
     venue_id INTEGER,
     price TEXT,
-    sold_out_at TIMESTAMPTZ,
+    sold_out_at TIMESTAMPTZ, -- ongoing deprecation
     url TEXT,
     metadata JSONB NOT NULL DEFAULT '{}',
     image_width INTEGER,
@@ -205,6 +206,7 @@ CREATE TABLE events (
     created_at TIMESTAMPTZ NOT NULL,
     updated_at TIMESTAMPTZ NOT NULL,
     deleted_at TIMESTAMPTZ,
+    available_tickets INTEGER DEFAULT NULL,
     CONSTRAINT user_fk FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT,
     CONSTRAINT conversation_fk FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE RESTRICT,
     CONSTRAINT organization_fk FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE RESTRICT,
@@ -309,6 +311,14 @@ CREATE TABLE user_profiles (
     image_storage_key IS NULL
     OR (image_width IS NOT NULL AND image_height IS NOT NULL)
   )
+);
+
+CREATE TABLE event_tickets (
+  id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  event_id INTEGER NOT NULL,
+  attributed_to TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT event_fk FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE RESTRICT
 );
 
 CREATE EXTENSION IF NOT EXISTS pg_trgm;

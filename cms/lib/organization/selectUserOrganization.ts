@@ -8,9 +8,17 @@ export default async function selectUserOrganization({
   userId: string;
 }) {
   return (
-    await sql<{ id: string }[]>`
+    await sql<
+      {
+        id: string;
+        type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER" | null;
+        capacity: number | null;
+      }[]
+    >`
     SELECT
-      o.id::text
+      o.id::text,
+      o.type,
+      o.capacity
     FROM organizations o
     WHERE
       o.id = ${organizationId}

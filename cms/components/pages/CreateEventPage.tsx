@@ -37,6 +37,14 @@ function CreateEventForm({
       defaultLocation={
         organization.type === "VENUE" ? organization.location : null
       }
+      ticketing={
+        organization.type === "VENUE"
+          ? {
+              organizationId: organization.id,
+              capacity: organization.capacity,
+            }
+          : undefined
+      }
       tosHref={TOS_HREF}
       isPending={isPending}
       error={error}

@@ -1,19 +1,22 @@
-import { ComponentProps, ReactNode } from "react";
+import { ComponentProps, ElementType, ReactNode } from "react";
 
 import cn from "../lib/cn";
 
 export function Label({
   className,
   children,
+  as = "label",
   ...props
-}: ComponentProps<"label">) {
+}: ComponentProps<"label"> & { as?: "label" | "span" | "legend" }) {
+  const Component = as as ElementType;
+
   return (
-    <label
+    <Component
       className={cn("text-sm font-bold leading-loose", className)}
       {...props}
     >
       {children}
-    </label>
+    </Component>
   );
 }
 

@@ -1,6 +1,7 @@
 import buildLocationFromEntity from "@cdp/lib/buildLocationFromEntity";
 
 import sql from "@/lib/db";
+import isOrganizationMember from "@/lib/organization/isOrganizationMember";
 
 export default async function selectOrganizationEvent({
   eventId,
@@ -32,6 +33,8 @@ export default async function selectOrganizationEvent({
         url: string | null;
         visibility: string;
         soldOutAt: string | null;
+        availableTickets: number | null;
+        soldTickets: number;
         createdAt: string;
         updatedAt: string;
         deletedAt: string | null;
@@ -61,7 +64,12 @@ export default async function selectOrganizationEvent({
       e.venue,
       e.url,
       e.visibility,
-      e.sold_out_at::text,
+      COALESCE(e.sold_out_at, CASE WHEN e.available_tickets = 0 THEN e.updated_at END)::text AS sold_out_at,
+      e.available_tickets,
+      (
+        SELECT COUNT(*)::int FROM event_tickets t
+        WHERE t.event_id = e.id
+      ) AS sold_tickets,
       e.created_at::text,
       e.updated_at::text,
       e.deleted_at::text,
@@ -78,16 +86,7 @@ export default async function selectOrganizationEvent({
     WHERE
       e.id = ${eventId}
       AND o.id = ${organizationId}
-      AND (
-        o.managed_by = ${userId}
-        OR EXISTS (
-          SELECT 1 FROM organization_members m
-          WHERE
-            m.organization_id = o.id
-            AND m.user_id = ${userId}
-            AND m.deleted_at IS NULL
-        )
-      )
+      AND ${isOrganizationMember(userId)}
       AND o.deleted_at IS NULL;`
   )
     .map(buildLocationFromEntity)
