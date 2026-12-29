@@ -136,7 +136,7 @@ export default function HomeCalendar({ className }: { className?: string }) {
               counts[type] > 0 && (
                 <span
                   key={type}
-                  className="inline-flex items-center gap-1 font-mono leading-none"
+                  className="inline-flex scale-75 items-center gap-1 font-mono leading-none landscape:scale-100"
                 >
                   <Icon size={18} aria-hidden />
                   {counts[type]}
@@ -149,7 +149,7 @@ export default function HomeCalendar({ className }: { className?: string }) {
   };
 
   return (
-    <div className={cn("flex min-h-0 flex-col gap-3 p-2", className)}>
+    <div className={cn("flex min-h-0 flex-col gap-3 landscape:p-2", className)}>
       <EventsCalendarNav
         selectedMonth={selectedMonth}
         updateSelectedMonth={(month) => {

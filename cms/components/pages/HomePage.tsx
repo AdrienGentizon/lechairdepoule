@@ -16,7 +16,7 @@ export default async function HomePage({
   const dictionary = await t(dictionaries);
 
   return (
-    <Main className="relative grid grid-cols-1 grid-rows-[60dvh_max-content] gap-4 overflow-y-auto landscape:grid-cols-[2fr_1fr] landscape:grid-rows-1">
+    <Main className="relative grid grid-cols-1 grid-rows-[50dvh_max-content] gap-4 overflow-y-auto landscape:grid-cols-[2fr_1fr] landscape:grid-rows-1">
       <h1 className="sr-only">{dictionary.home_h1}</h1>
       <HomeCalendar className="h-full w-full landscape:min-h-96" />
       <section
