@@ -84,6 +84,52 @@
   }
 }
 
+@utility border-snug-xl {
+  position: relative;
+  border: 2px solid currentColor;
+  border-radius: 12px;
+  background-clip: padding-box;
+
+  @supports (clip-path: shape(from 0px 0px, line to 1px 1px)) {
+    border-color: transparent;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background-color: currentColor;
+      pointer-events: none;
+      clip-path: shape(
+        evenodd from 12px 1.4px,
+        curve to calc(100% - 10px) 1px with 30% 0px / 65% 2.6px,
+        curve to calc(100% - 1.2px) 12px with calc(100% - 0.8px) 1px,
+        curve to calc(100% - 0.8px) calc(100% - 10px) with 100% 35% /
+          calc(100% - 2.4px) 70%,
+        curve to calc(100% - 12px) calc(100% - 1.2px) with calc(100% - 1.2px)
+          calc(100% - 0.8px),
+        curve to 10px calc(100% - 1px) with 68% 100% / 32% calc(100% - 2.6px),
+        curve to 1px calc(100% - 12px) with 1px calc(100% - 1px),
+        curve to 1.4px 10px with 0px 65% / 2.6px 30%,
+        curve to 12px 1.4px with 1px 1.2px,
+        close,
+        move to 12px 4.2px,
+        curve to calc(100% - 12px) 4px with 35% 3.4px / 70% 5.2px,
+        curve to calc(100% - 4px) 12px with calc(100% - 4.2px) 4.2px,
+        curve to calc(100% - 3.8px) calc(100% - 12px) with calc(100% - 3px)
+          30% / calc(100% - 5.2px) 65%,
+        curve to calc(100% - 12px) calc(100% - 4px) with calc(100% - 4.2px)
+          calc(100% - 3.8px),
+        curve to 12px calc(100% - 4.2px) with 64% calc(100% - 3px) / 30%
+          calc(100% - 5.4px),
+        curve to 3.8px calc(100% - 12px) with 4px calc(100% - 4px),
+        curve to 4.2px 12px with 3px 60% / 5.4px 35%,
+        curve to 12px 4.2px with 4px 4px,
+        close
+      );
+    }
+  }
+}
+
 @utility mask-fade-y {
   mask-image: linear-gradient(
     to bottom,

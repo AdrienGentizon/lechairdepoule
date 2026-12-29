@@ -72,7 +72,7 @@ function CreateOrganizationButton() {
         setOrganizationType(null);
       }}
     >
-      <Dialog.Trigger render={<Button className="border-snug font-snug" />}>
+      <Dialog.Trigger render={<Button />}>
         <PlusCircleIcon size={18} aria-hidden />
         {removeAccents(dictionary.organization_create)}
       </Dialog.Trigger>
@@ -172,46 +172,51 @@ export default function OrganizationsPage() {
           return (
             <li
               key={organization.id}
-              className="has-focus-visible:outline-2 has-focus-visible:outline-offset-2 relative flex flex-col gap-1 rounded bg-neutral-50 p-4 text-neutral-900"
+              className="has-focus-visible:outline-2 has-hover:text-purple-400 has-focus-visible:outline-offset-2 border-snug-xl nth-[3n]:before:-scale-y-100 group bg-neutral-50 p-5 transition-colors even:before:-scale-x-100"
             >
-              <h2 className="inline-flex items-center gap-2 font-medium">
-                <Link
-                  href={`/organizations/${organization.slug}`}
-                  className="outline-none after:absolute after:inset-0"
-                >
-                  {organization.name}
-                </Link>
-                {organization.isOwner && (
-                  <span title={dictionary.organization_owner}>
-                    <CrownSimpleIcon size={18} aria-hidden />
-                    <span className="sr-only">
-                      {dictionary.organization_owner}
+              <div className="flex h-full flex-col gap-1 text-neutral-900">
+                <h2 className="inline-flex items-center gap-2 font-medium">
+                  <Link
+                    href={`/organizations/${organization.slug}`}
+                    className="outline-none after:absolute after:inset-0 hover:text-purple-500"
+                  >
+                    {organization.name}
+                  </Link>
+                  {organization.isOwner && (
+                    <span title={dictionary.organization_owner}>
+                      <CrownSimpleIcon size={18} aria-hidden />
+                      <span className="sr-only">
+                        {dictionary.organization_owner}
+                      </span>
                     </span>
-                  </span>
-                )}
-              </h2>
-              <p className="inline-flex items-center gap-1 text-sm text-neutral-500">
-                <OrganizationIcon
-                  type={organization.type}
-                  size={16}
+                  )}
+                </h2>
+                <p className="inline-flex items-center gap-1 text-sm text-neutral-500">
+                  <OrganizationIcon
+                    type={organization.type}
+                    size={16}
+                    aria-hidden
+                  />
+                  {dictionary.organization_types[type]}
+                </p>
+                <p className="mt-auto text-xs text-neutral-500">
+                  {dictionary.organization_created_at(
+                    new Date(organization.createdAt).toLocaleDateString(
+                      LOCALE,
+                      {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      },
+                    ),
+                  )}
+                </p>
+                <ArrowRightIcon
+                  size={24}
+                  className="group-has-hover:text-purple-500 absolute bottom-5 right-5 transition-colors"
                   aria-hidden
                 />
-                {dictionary.organization_types[type]}
-              </p>
-              <p className="mt-auto text-xs text-neutral-500">
-                {dictionary.organization_created_at(
-                  new Date(organization.createdAt).toLocaleDateString(LOCALE, {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  }),
-                )}
-              </p>
-              <ArrowRightIcon
-                size={24}
-                className="absolute bottom-4 right-4"
-                aria-hidden
-              />
+              </div>
             </li>
           );
         })}

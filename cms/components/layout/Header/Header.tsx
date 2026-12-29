@@ -35,7 +35,7 @@ export default async function Header({ user }: { user: Me | undefined }) {
       </Link>
       {user && (
         <nav aria-label={dictionary.main_navigation} className="px-8">
-          <ul className="flex items-center gap-6">
+          <ul className="flex items-center gap-6 uppercase">
             {user.slug && (
               <li>
                 <NavLink
