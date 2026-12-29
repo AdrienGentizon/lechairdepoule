@@ -5,6 +5,7 @@ import { CircleNotchIcon, EyeClosedIcon, EyeIcon } from "@phosphor-icons/react";
 import { notFound } from "next/navigation";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
+import { Organization } from "@cdp/lib/types";
 import Loader from "@cdp/ui/Loader";
 import Toggle from "@cdp/ui/Toggle";
 
@@ -18,7 +19,6 @@ import useUpdateEventStatus from "@/components/event/useUpdateEventStatus";
 import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
-import { Organization } from "@/lib/types";
 
 const TOS_HREF = "https://www.lechairdepoule.fr/legal";
 

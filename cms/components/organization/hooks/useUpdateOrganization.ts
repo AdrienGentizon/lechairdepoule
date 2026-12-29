@@ -1,8 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import CustomError from "@cdp/lib/CustomError";
+import { Organization } from "@cdp/lib/types";
 
-import { Me, Organization } from "@/lib/types";
+import { Me } from "@/lib/types";
 import { OrganizationUpdateInput } from "@/lib/validation";
 
 export default function useUpdateOrganization(organizationId: string) {

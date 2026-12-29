@@ -3,17 +3,15 @@
 import { ArrowRightIcon } from "@phosphor-icons/react";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/forms";
+import { OrganizationType } from "@cdp/lib/types";
 import Button from "@cdp/ui/Button";
 
 import useT from "@/components/i18n/useT";
 
-export type OrganizationTypeChoice =
-  "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER";
-
 export default function SelectOrganizationType({
   onSelect,
 }: {
-  onSelect: (type: OrganizationTypeChoice) => void;
+  onSelect: (type: OrganizationType) => void;
 }) {
   const dictionary = useT(dictionaries);
 
@@ -44,7 +42,7 @@ export default function SelectOrganizationType({
       description: dictionary.org_type_other_description,
     },
   ] satisfies {
-    value: OrganizationTypeChoice;
+    value: OrganizationType;
     label: string;
     description: string;
   }[];

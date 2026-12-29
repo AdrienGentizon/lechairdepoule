@@ -1,3 +1,5 @@
+import { OrganizationType } from "@cdp/lib/types";
+
 import sql from "@/lib/db";
 
 export default async function selectUserOrganization({
@@ -11,7 +13,7 @@ export default async function selectUserOrganization({
     await sql<
       {
         id: string;
-        type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER" | null;
+        type: OrganizationType | null;
         capacity: number | null;
       }[]
     >`

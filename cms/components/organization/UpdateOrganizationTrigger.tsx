@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 
 import CustomError from "@cdp/lib/CustomError";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
+import { Organization } from "@cdp/lib/types";
 import Button from "@cdp/ui/Button";
 import Dialog from "@cdp/ui/Dialog";
 
@@ -17,7 +18,6 @@ import useT from "@/components/i18n/useT";
 import UpdateOrganizationForm from "@/components/organization/UpdateOrganizationForm";
 import useDeleteOrganization from "@/components/organization/hooks/useDeleteOrganization";
 import useUpdateOrganization from "@/components/organization/hooks/useUpdateOrganization";
-import { Organization } from "@/lib/types";
 
 export default function UpdateOrganizationTrigger({
   organization,

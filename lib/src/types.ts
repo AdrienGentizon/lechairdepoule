@@ -101,10 +101,28 @@ export type SimpleEvent = Pick<
   };
 };
 
-export type SimpleOrganization = {
+export type OrganizationType = "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER";
+
+export type Organization = {
   id: string;
   slug: string;
+  type: OrganizationType | null;
   name: string;
+  description: string | null;
+  imageUrl: string | null;
+  imageWidth: number | null;
+  imageHeight: number | null;
+  location: (Location & { id: string }) | null;
+  capacity: number | null;
+  createdAt: string;
+  updatedAt: string;
+  isOwner: boolean;
+};
+
+export type SimpleOrganization = Pick<
+  Organization,
+  "id" | "slug" | "name" | "type"
+> & {
   zipcode: string | null;
 };
 

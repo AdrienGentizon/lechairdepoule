@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import z from "zod";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/forms";
-import { Event } from "@cdp/lib/types";
+import { Event, Organization } from "@cdp/lib/types";
 import Button from "@cdp/ui/Button";
 import Dialog from "@cdp/ui/Dialog";
 import {
@@ -19,7 +19,6 @@ import {
 
 import useDuplicateEvent from "@/components/event/useDuplicateEvent";
 import useT from "@/components/i18n/useT";
-import { Organization } from "@/lib/types";
 import {
   EventDuplicateInput,
   EventDuplicateInputSchema,

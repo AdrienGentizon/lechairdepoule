@@ -1,23 +1,7 @@
-import { Location, User } from "@cdp/lib/types";
+import { Organization, User } from "@cdp/lib/types";
 
 import { OrganizationSocialLinks } from "@/lib/links";
 import { OrganizationBiography } from "@/lib/validation";
-
-export type Organization = {
-  id: string;
-  slug: string;
-  type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER" | null;
-  name: string;
-  description: string | null;
-  imageUrl: string | null;
-  imageWidth: number | null;
-  imageHeight: number | null;
-  location: (Location & { id: string }) | null;
-  capacity: number | null;
-  createdAt: string;
-  updatedAt: string;
-  isOwner: boolean;
-};
 
 export type Profile = {
   biography: OrganizationBiography | null;

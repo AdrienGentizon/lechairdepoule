@@ -4,12 +4,13 @@ import { NextRequest, NextResponse } from "next/server";
 import CustomError from "@cdp/lib/CustomError";
 import getLoggableUser from "@cdp/lib/getLoggableUser";
 import Trace from "@cdp/lib/trace";
+import { Organization } from "@cdp/lib/types";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
 import deleteOrganization from "@/lib/organization/deleteOrganization";
 import selectUserOrganizationWithProfile from "@/lib/organization/selectUserOrganizationWithProfile";
 import updateOrganization from "@/lib/organization/updateOrganization";
-import { Organization, OrganizationWithProfile } from "@/lib/types";
+import { OrganizationWithProfile } from "@/lib/types";
 import { OrganizationUpdateInputSchema } from "@/lib/validation";
 
 export async function GET(

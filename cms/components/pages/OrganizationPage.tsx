@@ -5,6 +5,7 @@ import { PencilSimpleIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
+import { Organization } from "@cdp/lib/types";
 import { buttonClassName } from "@cdp/ui/Button";
 import Loader from "@cdp/ui/Loader";
 
@@ -25,7 +26,7 @@ import EditableSocialLinks from "@/components/profile/EditableSocialLinks";
 import EditableVisual from "@/components/profile/EditableVisual";
 import useSubscriptions from "@/components/subscription/useSubscriptions";
 import FavouriteButton from "@/components/ui/FavouriteButton";
-import { Organization, OrganizationWithProfile } from "@/lib/types";
+import { OrganizationWithProfile } from "@/lib/types";
 
 function Agenda({
   organization,

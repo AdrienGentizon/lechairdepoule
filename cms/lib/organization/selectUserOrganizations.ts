@@ -1,11 +1,12 @@
 import buildLocationFromEntity from "@cdp/lib/buildLocationFromEntity";
+import { OrganizationType } from "@cdp/lib/types";
 
 import sql from "@/lib/db";
 
 type Row = {
   id: string;
   slug: string;
-  type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER" | null;
+  type: OrganizationType | null;
   name: string;
   description: string | null;
   imageUrl: string | null;

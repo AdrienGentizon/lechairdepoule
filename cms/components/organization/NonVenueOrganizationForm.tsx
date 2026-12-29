@@ -11,13 +11,12 @@ import { useState } from "react";
 import z from "zod";
 
 import formsDictionaries from "@cdp/lib/i18n/dictionaries/forms";
+import { Organization, OrganizationType } from "@cdp/lib/types";
 import Button from "@cdp/ui/Button";
 import { InputField } from "@cdp/ui/Form";
 
 import useT from "@/components/i18n/useT";
 import SelectCountry from "@/components/organization/SelectCountry";
-import { OrganizationTypeChoice } from "@/components/organization/SelectOrganizationType";
-import { Organization } from "@/lib/types";
 import {
   NonVenueOrganizationInput,
   NonVenueOrganizationInputSchema,
@@ -33,7 +32,7 @@ export default function NonVenueOrganizationForm({
   onResetErrors,
   onSubmit,
 }: {
-  type: Exclude<OrganizationTypeChoice, "VENUE">;
+  type: Exclude<OrganizationType, "VENUE">;
   defaultValue?: Organization;
   submitLabel: string;
   isPending: boolean;

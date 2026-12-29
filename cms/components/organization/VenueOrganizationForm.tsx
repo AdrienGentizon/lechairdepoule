@@ -7,13 +7,13 @@ import { useState } from "react";
 import z from "zod";
 
 import formsDictionaries from "@cdp/lib/i18n/dictionaries/forms";
+import { Organization } from "@cdp/lib/types";
 import Button from "@cdp/ui/Button";
 import { InputField } from "@cdp/ui/Form";
 
 import useT from "@/components/i18n/useT";
 import AdvancedLocationInput from "@/components/location/AdvancedLocationInput";
 import toLocationErrors from "@/components/location/toLocationErrors";
-import { Organization } from "@/lib/types";
 import {
   LocationInput,
   VenueOrganizationInput,

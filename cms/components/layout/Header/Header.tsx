@@ -9,7 +9,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 
 import headerDictionaries from "@cdp/lib/i18n/dictionaries/header";
-import { removeSpecialChars } from "@cdp/lib/i18n/utils";
+import { removeAccents } from "@cdp/lib/string";
 import UnsupportedBrowser from "@cdp/ui/UnsupportedBrowser";
 
 import NavLink from "@/components/layout/Header/NavLink";
@@ -54,7 +54,7 @@ export default async function Header({ user }: { user: Me | undefined }) {
                   className={navLinkClassName}
                 >
                   <PlusCircleIcon size={18} aria-hidden />
-                  {removeSpecialChars(dictionary.create_organization)}
+                  {removeAccents(dictionary.create_organization)}
                 </NavLink>
               )}
               {user.organizations.length === 1 && (

@@ -14,20 +14,19 @@ import { parseAsStringLiteral, useQueryState } from "nuqs";
 
 import { LOCALE } from "@cdp/lib/date";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
-import { removeSpecialChars } from "@cdp/lib/i18n/utils";
+import { removeAccents } from "@cdp/lib/string";
+import { OrganizationType } from "@cdp/lib/types";
 import Button from "@cdp/ui/Button";
 import Dialog from "@cdp/ui/Dialog";
 import Loader from "@cdp/ui/Loader";
+import OrganizationIcon from "@cdp/ui/OrganizationIcon";
 
 import useMe from "@/components/auth/useMe";
 import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
 import NonVenueOrganizationForm from "@/components/organization/NonVenueOrganizationForm";
-import OrganizationIcon from "@/components/organization/OrganizationIcon";
-import SelectOrganizationType, {
-  OrganizationTypeChoice,
-} from "@/components/organization/SelectOrganizationType";
+import SelectOrganizationType from "@/components/organization/SelectOrganizationType";
 import VenueOrganizationForm from "@/components/organization/VenueOrganizationForm";
 import useCreateOrganization from "@/components/organization/hooks/useCreateOrganization";
 import {
@@ -49,7 +48,7 @@ function CreateOrganizationButton() {
   const [next, setNext] = useQueryState("next", nextParser);
   const { createOrganization, isPending } = useCreateOrganization();
   const [organizationType, setOrganizationType] =
-    useState<OrganizationTypeChoice | null>(null);
+    useState<OrganizationType | null>(null);
 
   function onSubmit(
     inputs: NonVenueOrganizationInput | VenueOrganizationInput,
@@ -75,7 +74,7 @@ function CreateOrganizationButton() {
     >
       <Dialog.Trigger render={<Button className="border-snug font-snug" />}>
         <PlusCircleIcon size={18} aria-hidden />
-        {removeSpecialChars(dictionary.organization_create)}
+        {removeAccents(dictionary.organization_create)}
       </Dialog.Trigger>
       <Dialog.Content className="landscape:max-w-2xl">
         <Dialog.Title>{dictionary.organization_create}</Dialog.Title>

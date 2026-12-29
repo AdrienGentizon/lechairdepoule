@@ -5,6 +5,7 @@ import CustomError from "@cdp/lib/CustomError";
 import getLoggableUser from "@cdp/lib/getLoggableUser";
 import { slugify } from "@cdp/lib/slugify";
 import Trace from "@cdp/lib/trace";
+import { Organization } from "@cdp/lib/types";
 
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
 import upsertCityLocation from "@/lib/location/upsertCityLocation";
@@ -12,7 +13,6 @@ import upsertLocation from "@/lib/location/upsertLocation";
 import insertOrganization from "@/lib/organization/insertOrganization";
 import selectAvailableOrganizationSlug from "@/lib/organization/selectAvailableOrganizationSlug";
 import selectUserOrganizationWithProfile from "@/lib/organization/selectUserOrganizationWithProfile";
-import { Organization } from "@/lib/types";
 import {
   NonVenueOrganizationInputSchema,
   VenueOrganizationInputSchema,

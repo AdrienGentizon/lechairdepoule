@@ -11,7 +11,7 @@ import {
 import Link from "next/link";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
-import { Event } from "@cdp/lib/types";
+import { Event, Organization } from "@cdp/lib/types";
 import Badge from "@cdp/ui/Badge";
 import { buttonClassName } from "@cdp/ui/Button";
 import cn from "@cdp/ui/cn";
@@ -20,7 +20,6 @@ import DuplicateEventTrigger from "@/components/event/DuplicateEventTrigger";
 import EventsList from "@/components/event/EventsList";
 import useUpdateEventStatus from "@/components/event/useUpdateEventStatus";
 import useT from "@/components/i18n/useT";
-import { Organization } from "@/lib/types";
 
 export default function OrganizationEventsList({
   organization,

@@ -7,11 +7,7 @@ import { SimpleEvent } from "@cdp/lib/types";
 
 import { getCachedEventsByPeriod } from "@/lib/event/selectEventsByPeriod";
 
-export async function GET(
-  req: NextRequest,
-  { params }: { params: Promise<{ organizationId: string }> },
-) {
-  const { organizationId } = await params;
+export async function GET(req: NextRequest) {
   const trace = new Trace(req);
   try {
     const parsedInputs = z
@@ -25,9 +21,7 @@ export async function GET(
     const events = await getCachedEventsByPeriod(parsedInputs.data);
 
     trace.log();
-    return NextResponse.json<SimpleEvent[]>(
-      events.filter(({ organization }) => organization.id === organizationId),
-    );
+    return NextResponse.json<SimpleEvent[]>(events);
   } catch (error) {
     return CustomError.toResponse(error, trace);
   }

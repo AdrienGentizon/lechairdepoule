@@ -9,7 +9,7 @@ import {
 
 import { ComponentProps } from "react";
 
-import { Organization } from "@/lib/types";
+import { OrganizationType } from "@cdp/lib/types";
 
 const organizationTypeIcons = {
   VENUE: SpeakerHifiIcon,
@@ -23,7 +23,7 @@ export default function OrganizationIcon({
   type,
   ...props
 }: Omit<ComponentProps<Icon>, "type"> & {
-  type: Organization["type"];
+  type: OrganizationType | null;
 }) {
   const Icon = organizationTypeIcons[type ?? "OTHER"];
 

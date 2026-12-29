@@ -12,8 +12,6 @@ const en = {
   home_organizations_search: "Find an organization",
   home_organization_create: "Create an org",
   home_organization_create_log_in: "Log in to create an org",
-  home_organization_see_more: "Access the future",
-  home_organization_upcoming_empty: "Nothing planned in the next 3 days",
   log_in_h1: "Log in",
   profile_h1: "My profile",
   profile_cgu_heading: "Terms of use",
@@ -78,6 +76,9 @@ const en = {
   events_month_next: (month: string) => `Next month, ${month}`,
   events_month_clear: "Back to current month",
   events_past_toggle: (count: number) => `Past events (${count})`,
+  home_calendar_day_label: (day: string, events: number, releases: number) =>
+    `${day}, ${events} ${events === 1 ? "event" : "events"}, ${releases} ${releases === 1 ? "release" : "releases"}`,
+  home_calendar_day_match: (label: string) => `${label}, matches your search`,
   event_add_to_calendar: "Add to calendar",
   event_read_more: "Read more",
   event_create: "Create an event",
@@ -115,8 +116,6 @@ const fr = {
   home_organizations_search: "Trouver une orga",
   home_organization_create: "Créer une orga",
   home_organization_create_log_in: "Se connecter pour créer une orga",
-  home_organization_see_more: "Accéder au futur",
-  home_organization_upcoming_empty: "Rien de prévu ces 3 prochains jours",
   log_in_h1: "Connexion",
   profile_h1: "Mon profil",
   profile_cgu_heading: "Conditions générales d'utilisation",
@@ -181,6 +180,10 @@ const fr = {
   events_month_next: (month: string) => `Mois suivant, ${month}`,
   events_month_clear: "Revenir au mois en cours",
   events_past_toggle: (count: number) => `Événements passés (${count})`,
+  home_calendar_day_label: (day: string, events: number, releases: number) =>
+    `${day}, ${events} ${events > 1 ? "événements" : "événement"}, ${releases} ${releases > 1 ? "sorties" : "sortie"}`,
+  home_calendar_day_match: (label: string) =>
+    `${label}, correspond à la recherche`,
   event_add_to_calendar: "Ajouter au calendrier",
   event_read_more: "En savoir plus",
   event_create: "Créer un événement",

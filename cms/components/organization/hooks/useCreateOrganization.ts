@@ -3,8 +3,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
 import CustomError from "@cdp/lib/CustomError";
+import { Organization } from "@cdp/lib/types";
 
-import { Me, Organization } from "@/lib/types";
+import { Me } from "@/lib/types";
 import {
   NonVenueOrganizationInput,
   VenueOrganizationInput,

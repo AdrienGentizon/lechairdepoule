@@ -6,7 +6,7 @@ import { notFound, useRouter } from "next/navigation";
 import { useQueryState } from "nuqs";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
-import { Event } from "@cdp/lib/types";
+import { Event, Organization } from "@cdp/lib/types";
 import { SelectField } from "@cdp/ui/Form";
 import Loader from "@cdp/ui/Loader";
 
@@ -17,7 +17,6 @@ import useCreateEvent from "@/components/event/useCreateEvent";
 import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
-import { Organization } from "@/lib/types";
 
 const TOS_HREF = "https://www.lechairdepoule.fr/legal";
 

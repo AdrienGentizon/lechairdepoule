@@ -14,13 +14,13 @@ import z from "zod";
 
 import formsDictionaries from "@cdp/lib/i18n/dictionaries/forms";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
+import { Organization } from "@cdp/lib/types";
 import Button from "@cdp/ui/Button";
 import { InputField } from "@cdp/ui/Form";
 import cn from "@cdp/ui/cn";
 
 import Map from "@/components/Map/Map";
 import useT from "@/components/i18n/useT";
-import { Organization } from "@/lib/types";
 import {
   OrganizationUpdateInput,
   OrganizationUpdateInputSchema,

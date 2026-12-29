@@ -1,9 +1,11 @@
+import { OrganizationType } from "@cdp/lib/types";
+
 import sql from "@/lib/db";
 
 export default async function insertOrganization(inputs: {
   managedBy: string;
   slug: string;
-  type: "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER" | null;
+  type: OrganizationType | null;
   name: string;
   description: string | null;
   locationId: string;

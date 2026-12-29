@@ -36,7 +36,7 @@ export default function AppSearch({
   }) => void;
 }) {
   const dictionary = useT(dictionaries);
-  const { query, updateQuery, data } = useSearch("q", (params) => ({
+  const { query, updateQuery } = useSearch("q", (params) => ({
     queryKey: ["search", "home", params.toString()],
     queryFn: async () => {
       const response = await fetch(`/api/search/home?${params}`, {
@@ -51,8 +51,6 @@ export default function AppSearch({
       >;
     },
   }));
-
-  console.log(data);
 
   const inputRef = useRef<HTMLInputElement>(null);
 
