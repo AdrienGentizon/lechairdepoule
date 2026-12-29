@@ -125,6 +125,7 @@ export function InputField({
   hint,
   errors: errorsFromProps = [],
   suffix,
+  variant,
   onResetError,
   onChange,
   "aria-invalid": _,
@@ -136,6 +137,7 @@ export function InputField({
   hint?: ReactNode;
   errors?: (string | undefined)[];
   suffix?: ReactNode;
+  variant?: "secondary";
   onResetError?: () => void;
   "aria-invalid"?: never;
   "aria-describedby"?: never;
@@ -151,6 +153,10 @@ export function InputField({
       <div className={cn(suffix && "grid w-full grid-cols-[1fr_auto]")}>
         <Input
           id={id}
+          className={cn(
+            variant === "secondary" &&
+              "bg-neutral-950 text-neutral-50 read-only:text-neutral-400 read-only:opacity-75",
+          )}
           aria-describedby={`hints--${id} errors--${id}`}
           aria-invalid={errors.length > 0}
           onChange={(e) => {

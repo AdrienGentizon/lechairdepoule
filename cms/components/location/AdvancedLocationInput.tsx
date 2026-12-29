@@ -19,6 +19,7 @@ import {
   Label,
   inputClassName,
 } from "@cdp/ui/Form";
+import cn from "@cdp/ui/cn";
 
 import useT from "@/components/i18n/useT";
 import useLocationDetails from "@/components/location/hooks/useLocationDetails";
@@ -341,7 +342,12 @@ export default function AdvancedLocationInput({
       )}
       <HintOrErrorMessage id="venue" errors={searchErrors} />
       {picked && (
-        <div className="relative rounded border border-purple-800 bg-purple-950 px-3 pb-3 pt-1">
+        <div
+          className={cn(
+            "relative rounded bg-neutral-50 px-3 pb-4 pt-1 text-neutral-900",
+            picked && "mb-2",
+          )}
+        >
           <button
             type="button"
             className="absolute right-2 top-2 cursor-pointer opacity-70 transition-opacity hover:opacity-100"
@@ -354,6 +360,7 @@ export default function AdvancedLocationInput({
             label={dictionary.location_name_label}
             id="location_name"
             value={picked.name ?? ""}
+            variant="secondary"
             readOnly
           />
           <div className="grid grid-cols-[1fr_2fr] gap-x-2">
@@ -361,12 +368,14 @@ export default function AdvancedLocationInput({
               label={dictionary.location_zipcode_label}
               id="location_zipcode"
               value={picked.zipcode ?? ""}
+              variant="secondary"
               readOnly
             />
             <InputField
               label={dictionary.location_city_label}
               id="location_city"
               value={picked.city}
+              variant="secondary"
               readOnly
             />
           </div>
@@ -374,17 +383,20 @@ export default function AdvancedLocationInput({
             label={dictionary.location_street_label}
             id="location_street"
             value={picked.street ?? ""}
+            variant="secondary"
             readOnly
           />
         </div>
       )}
-      <button
-        type="button"
-        className="mt-2 self-end text-xs text-purple-300 underline"
-        onClick={startCreate}
-      >
-        {dictionary.location_create_link}
-      </button>
+      {!picked && (
+        <button
+          type="button"
+          className="mt-2 self-end text-xs text-purple-300 underline"
+          onClick={startCreate}
+        >
+          {dictionary.location_create_link}
+        </button>
+      )}
     </div>
   );
 }
