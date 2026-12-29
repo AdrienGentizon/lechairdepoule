@@ -19,6 +19,7 @@ import useUpdateEventStatus from "@/components/event/useUpdateEventStatus";
 import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
+import { featureFlags } from "@/lib/featureFlags";
 
 const TOS_HREF = "https://www.lechairdepoule.fr/legal";
 
@@ -98,7 +99,7 @@ function EventPage({
         </Toggle>
       </PageHeader>
       <div className="relative mx-auto w-full max-w-3xl overflow-y-auto">
-        {event.availableTickets != null && (
+        {featureFlags.ticketing && event.availableTickets != null && (
           <EventTicketsSummary
             sold={event.soldTickets ?? 0}
             total={event.availableTickets + (event.soldTickets ?? 0)}
@@ -111,7 +112,7 @@ function EventPage({
           eventType={event.type}
           defaultValue={event}
           ticketing={
-            organization.type === "VENUE"
+            featureFlags.ticketing && organization.type === "VENUE"
               ? {
                   organizationId: organization.id,
                   capacity: organization.capacity,

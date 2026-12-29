@@ -17,6 +17,7 @@ import useCreateEvent from "@/components/event/useCreateEvent";
 import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
+import { featureFlags } from "@/lib/featureFlags";
 
 const TOS_HREF = "https://www.lechairdepoule.fr/legal";
 
@@ -37,7 +38,7 @@ function CreateEventForm({
         organization.type === "VENUE" ? organization.location : null
       }
       ticketing={
-        organization.type === "VENUE"
+        featureFlags.ticketing && organization.type === "VENUE"
           ? {
               organizationId: organization.id,
               capacity: organization.capacity,

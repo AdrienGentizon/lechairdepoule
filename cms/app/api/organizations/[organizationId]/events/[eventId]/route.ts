@@ -14,6 +14,7 @@ import countEventsByImageKey from "@/lib/event/countEventsByImageKey";
 import selectOrganizationEvent from "@/lib/event/selectOrganizationEvent";
 import updateEvent from "@/lib/event/updateEvent";
 import updateEventCapacity from "@/lib/event/updateEventCapacity";
+import { featureFlags } from "@/lib/featureFlags";
 import upsertLocation from "@/lib/location/upsertLocation";
 import revalidateWww from "@/lib/revalidateWww";
 import updateUploadRequestValidated from "@/lib/upload/updateUploadRequestValidated";
@@ -179,7 +180,10 @@ export async function PATCH(
       }
     }
 
-    if (inputs.capacity !== null || currentEvent.availableTickets !== null) {
+    if (
+      featureFlags.ticketing &&
+      (inputs.capacity !== null || currentEvent.availableTickets !== null)
+    ) {
       await updateEventCapacity({
         eventId,
         organizationId,
