@@ -36,7 +36,7 @@ export default function PageHeader({
           </nav>
         )}
         <div>
-          <h1 className="text-2xl font-thin uppercase">{heading}</h1>
+          <h1 className="text-2xl uppercase">{heading}</h1>
           {subHeading}
         </div>
       </div>

@@ -81,7 +81,10 @@ export default function UpdateOrganizationTrigger({
               );
               if (!confirmed) return;
               deleteOrganization(undefined, {
-                onSuccess: () => router.push("/"),
+                onSuccess: () => {
+                  router.push("/");
+                  router.refresh();
+                },
               });
             }}
           >

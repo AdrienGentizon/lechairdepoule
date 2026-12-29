@@ -1,4 +1,4 @@
-import { Link } from "react-email";
+import Link from "next/link";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import { User } from "@cdp/lib/types";
@@ -41,7 +41,7 @@ export default async function SettingsPage({
         <h2 id="cgu" className="text-lg font-semibold">
           {dictionary.profile_cgu_heading}
         </h2>
-        <Link href="/cgu" className="text-sm underline hover:no-underline">
+        <Link href="/cgu" className="text-sm">
           {dictionary.profile_cgu_link}
         </Link>
       </section>

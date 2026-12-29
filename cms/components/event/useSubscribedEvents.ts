@@ -4,7 +4,7 @@ import CustomError from "@cdp/lib/CustomError";
 import { toMonthParam } from "@cdp/lib/date";
 import { Event } from "@cdp/lib/types";
 
-export default function useSubscribedEvents(month: Date) {
+export default function useSubscribedEvents(userSlug: string, month: Date) {
   const monthParam = toMonthParam(month);
 
   const {
@@ -12,11 +12,12 @@ export default function useSubscribedEvents(month: Date) {
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["me", "subscriptions", "events", monthParam],
+    queryKey: ["me", "subscriptions", "events", userSlug, monthParam],
     queryFn: async () => {
-      const response = await fetch(`/api/me/events?month=${monthParam}`, {
-        method: "GET",
-      });
+      const response = await fetch(
+        `/api/users/${userSlug}/events?month=${monthParam}`,
+        { method: "GET" },
+      );
 
       if (!response.ok) throw await CustomError.fromResponse(response);
 

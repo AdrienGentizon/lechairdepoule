@@ -11,6 +11,7 @@
   --color-foreground: var(--foreground);
   --font-body: var(--font-family-body);
   --font-courier: var(--font-family-courier);
+  --font-snug: var(--font-family-snug);
   --font-mono: monospace;
   --color-border: hsl(var(--border));
   --animate-swing: swing 2.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
@@ -35,6 +36,52 @@
   }
   button {
     @apply cursor-pointer;
+  }
+}
+
+@utility border-snug {
+  position: relative;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background-clip: padding-box;
+
+  @supports (clip-path: shape(from 0px 0px, line to 1px 1px)) {
+    border-color: transparent;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background-color: currentColor;
+      pointer-events: none;
+      clip-path: shape(
+        evenodd from 6px 0.7px,
+        curve to calc(100% - 5px) 0.5px with 30% 0px / 65% 1.3px,
+        curve to calc(100% - 0.6px) 6px with calc(100% - 0.4px) 0.5px,
+        curve to calc(100% - 0.4px) calc(100% - 5px) with 100% 35% /
+          calc(100% - 1.2px) 70%,
+        curve to calc(100% - 6px) calc(100% - 0.6px) with calc(100% - 0.6px)
+          calc(100% - 0.4px),
+        curve to 5px calc(100% - 0.5px) with 68% 100% / 32% calc(100% - 1.3px),
+        curve to 0.5px calc(100% - 6px) with 0.5px calc(100% - 0.5px),
+        curve to 0.7px 5px with 0px 65% / 1.3px 30%,
+        curve to 6px 0.7px with 0.5px 0.6px,
+        close,
+        move to 6px 2.1px,
+        curve to calc(100% - 6px) 2px with 35% 1.7px / 70% 2.6px,
+        curve to calc(100% - 2px) 6px with calc(100% - 2.1px) 2.1px,
+        curve to calc(100% - 1.9px) calc(100% - 6px) with calc(100% - 1.5px)
+          30% / calc(100% - 2.6px) 65%,
+        curve to calc(100% - 6px) calc(100% - 2px) with calc(100% - 2.1px)
+          calc(100% - 1.9px),
+        curve to 6px calc(100% - 2.1px) with 64% calc(100% - 1.5px) / 30%
+          calc(100% - 2.7px),
+        curve to 1.9px calc(100% - 6px) with 2px calc(100% - 2px),
+        curve to 2.1px 6px with 1.5px 60% / 2.7px 35%,
+        curve to 6px 2.1px with 2px 2px,
+        close
+      );
+    }
   }
 }
 

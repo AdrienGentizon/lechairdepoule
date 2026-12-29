@@ -5,7 +5,7 @@ import { type VariantProps, cva } from "class-variance-authority";
 import cn from "../lib/cn";
 
 export const buttonClassName = cva(
-  "inline-flex h-fit text-sm font-medium rounded-sm cursor-pointer items-center justify-center gap-1 border px-8 py-1 disabled:pointer-events-none disabled:opacity-75 aria-disabled:pointer-events-none aria-disabled:opacity-75 transition-colors",
+  "inline-flex h-fit text-sm font-medium rounded-sm cursor-pointer items-center justify-center gap-1 border px-4 py-1 disabled:pointer-events-none disabled:opacity-75 aria-disabled:pointer-events-none aria-disabled:opacity-75 transition-colors",
   {
     variants: {
       variant: {

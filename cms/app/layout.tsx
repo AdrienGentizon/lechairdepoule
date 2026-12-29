@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 import type { Metadata } from "next";
 import { Courier_Prime, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
@@ -15,6 +16,7 @@ import Main from "@/components/layout/Main";
 import UserReportButton from "@/components/userReport/UserReportButton";
 import getAuthenticatedUser from "@/lib/auth/getAuthenticatedUser";
 import { getLocale, t } from "@/lib/i18n";
+import selectUserOrganizations from "@/lib/organization/selectUserOrganizations";
 
 import "./globals.css";
 
@@ -29,6 +31,12 @@ const courier = Courier_Prime({
   variable: "--font-family-courier",
 });
 
+const snug = localFont({
+  src: "./fonts/snug.woff2",
+  weight: "400",
+  variable: "--font-family-snug",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://lechairdepoule.fr"),
   title: "Orgas - Le Chair de poule",
@@ -39,11 +47,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
   const dictionary = await t(dictionaries);
   const user = await getAuthenticatedUser();
+  const organizations = user
+    ? await selectUserOrganizations({ userId: user.id })
+    : [];
 
   return (
     <html lang={locale}>
       <body
-        className={`${body.variable} ${courier.variable} dark overflow-x-hidden antialiased`}
+        className={`${body.variable} ${courier.variable} ${snug.variable} dark overflow-x-hidden antialiased`}
       >
         <div className="relative isolate grid h-dvh grid-cols-1 grid-rows-[auto_1fr] justify-items-center portrait:w-dvw">
           <NuqsAdapter>
@@ -55,7 +66,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                 >
                   {dictionary.root_skip_content}
                 </a>
-                <Header />
+                <Header user={user ? { ...user, organizations } : undefined} />
                 {children}
                 <FloatingButtons secondary={<UserReportButton />} />
                 <OnboardingDialog />

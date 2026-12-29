@@ -1,5 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { useRouter } from "next/navigation";
+
 import CustomError from "@cdp/lib/CustomError";
 
 import { Me, Organization } from "@/lib/types";
@@ -12,6 +14,7 @@ export default function useCreateOrganization(options?: {
   onSuccess?: (organization: Organization) => void;
 }) {
   const queryClient = useQueryClient();
+  const router = useRouter();
 
   const {
     mutate: createOrganization,
@@ -40,6 +43,7 @@ export default function useCreateOrganization(options?: {
           : prev,
       );
       options?.onSuccess?.(organization);
+      router.refresh();
     },
   });
 

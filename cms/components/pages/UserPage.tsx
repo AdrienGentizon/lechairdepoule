@@ -1,20 +1,20 @@
 "use client";
 
-import { GearSixIcon } from "@phosphor-icons/react";
+import { GearSixIcon, SignOutIcon } from "@phosphor-icons/react";
 
 import Link from "next/link";
-import { notFound } from "next/navigation";
 
 import authDictionaries from "@cdp/lib/i18n/dictionaries/auth";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
 import { buttonClassName } from "@cdp/ui/Button";
-import Loader from "@cdp/ui/Loader";
+import SignOutButton from "@cdp/ui/auth/SignOutButton";
 
-import useMe from "@/components/auth/useMe";
+import signOut from "@/actions/auth/signOut";
 import EventsList, {
   useSearchParamsMonth,
 } from "@/components/event/EventsList";
 import useSubscribedEvents from "@/components/event/useSubscribedEvents";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import useT from "@/components/i18n/useT";
 import Main from "@/components/layout/Main";
 import PageHeader from "@/components/layout/PageHeader";
@@ -22,10 +22,17 @@ import EditableBiography from "@/components/profile/EditableBiography";
 import EditableSocialLinks from "@/components/profile/EditableSocialLinks";
 import EditableVisual from "@/components/profile/EditableVisual";
 import useUserProfile from "@/components/profile/hooks/useUserProfile";
+import { Profile } from "@/lib/types";
 
-function Agenda({ className }: { className?: string }) {
+function Agenda({
+  userSlug,
+  className,
+}: {
+  userSlug: string;
+  className?: string;
+}) {
   const [selectedMonth, setSelectedMonth] = useSearchParamsMonth();
-  const { events, isLoading } = useSubscribedEvents(selectedMonth);
+  const { events, isLoading } = useSubscribedEvents(userSlug, selectedMonth);
 
   return (
     <EventsList
@@ -38,26 +45,24 @@ function Agenda({ className }: { className?: string }) {
   );
 }
 
-export default function UserPage({ userSlug }: { userSlug: string }) {
-  const { me, isFetching } = useMe();
+export default function UserPage({
+  owner,
+  visitor,
+  profile,
+}: {
+  owner: { id: string; slug: string; pseudo: string | null };
+  visitor: { id: string } | undefined;
+  profile: Profile;
+}) {
+  const isOwner = visitor?.id === owner.id;
+  const name = owner.pseudo ?? owner.slug;
+  const locale = useLocale();
   const dictionary = useT(dictionaries);
   const authDictionary = useT(authDictionaries);
-  const isOwnPage = me?.slug === userSlug;
-  const { profile, isLoading } = useUserProfile({ enabled: isOwnPage });
-
-  if (isFetching)
-    return (
-      <Main>
-        <Loader />
-      </Main>
-    );
-
-  if (!me || !isOwnPage) return notFound();
-
-  const name = me.pseudo ?? userSlug;
+  const { profile: ownProfile } = useUserProfile({ enabled: isOwner });
   const profileProps = {
-    profile,
-    canEdit: true,
+    profile: isOwner ? (ownProfile ?? profile) : profile,
+    canEdit: isOwner,
     owner: { type: "user" as const },
   };
 
@@ -75,18 +80,31 @@ export default function UserPage({ userSlug }: { userSlug: string }) {
           {...profileProps}
           className="mr-auto h-full items-start"
         />
-        <Link
-          href="/profile/settings"
-          className={buttonClassName({ variant: "secondary" })}
-        >
-          <GearSixIcon size={18} aria-hidden />
-          {authDictionary.my_settings}
-        </Link>
+
+        {isOwner && (
+          <div className="flex items-center gap-2">
+            <SignOutButton
+              locale={locale}
+              signOut={signOut}
+              icon={<SignOutIcon size={18} aria-hidden />}
+            />
+            <Link
+              href="/profile/settings"
+              className={buttonClassName({
+                variant: "secondary",
+                className: "no-underline",
+              })}
+            >
+              <GearSixIcon size={18} aria-hidden />
+              {authDictionary.my_settings}
+            </Link>
+          </div>
+        )}
       </PageHeader>
       <div className="relative grid grid-cols-1 gap-6 overflow-y-auto [grid-template-areas:'bio'_'agenda'_'aside'] landscape:grid-cols-[2fr_1fr] landscape:[grid-template-areas:'bio_bio'_'agenda_aside']">
         <EditableBiography
           {...profileProps}
-          isLoading={isLoading}
+          isLoading={false}
           className="relative min-h-24 rounded border border-neutral-700 bg-neutral-900 p-4 [grid-area:bio]"
         />
         <section
@@ -96,7 +114,10 @@ export default function UserPage({ userSlug }: { userSlug: string }) {
           <h2 id="agenda-heading" className="sr-only">
             {dictionary.organization_agenda}
           </h2>
-          <Agenda className="h-125 relative overflow-y-auto rounded border border-neutral-700 bg-neutral-900" />
+          <Agenda
+            userSlug={owner.slug}
+            className="h-125 relative overflow-y-auto rounded border border-neutral-700 bg-neutral-900"
+          />
         </section>
         <div className="landscape:h-125 grid [grid-area:aside]">
           <section
@@ -106,11 +127,7 @@ export default function UserPage({ userSlug }: { userSlug: string }) {
             <h2 id="visual-heading" className="sr-only">
               {dictionary.organization_visual}
             </h2>
-            <EditableVisual
-              {...profileProps}
-              isLoading={isLoading}
-              alt={name}
-            />
+            <EditableVisual {...profileProps} isLoading={false} alt={name} />
           </section>
         </div>
       </div>

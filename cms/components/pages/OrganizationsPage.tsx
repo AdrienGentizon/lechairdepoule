@@ -14,6 +14,7 @@ import { parseAsStringLiteral, useQueryState } from "nuqs";
 
 import { LOCALE } from "@cdp/lib/date";
 import dictionaries from "@cdp/lib/i18n/dictionaries/pages";
+import { removeSpecialChars } from "@cdp/lib/i18n/utils";
 import Button from "@cdp/ui/Button";
 import Dialog from "@cdp/ui/Dialog";
 import Loader from "@cdp/ui/Loader";
@@ -72,9 +73,9 @@ function CreateOrganizationButton() {
         setOrganizationType(null);
       }}
     >
-      <Dialog.Trigger render={<Button variant={"secondary"} />}>
+      <Dialog.Trigger render={<Button className="border-snug font-snug" />}>
         <PlusCircleIcon size={18} aria-hidden />
-        {dictionary.organization_create}
+        {removeSpecialChars(dictionary.organization_create)}
       </Dialog.Trigger>
       <Dialog.Content className="landscape:max-w-2xl">
         <Dialog.Title>{dictionary.organization_create}</Dialog.Title>
@@ -113,7 +114,7 @@ function PageContainer({
   return (
     <Main className="grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-y-auto">
       <PageHeader
-        heading={dictionary.organizations_h1}
+        heading={<span className="sr-only">{dictionary.organizations_h1}</span>}
         className="justify-between"
       >
         {headerAction}

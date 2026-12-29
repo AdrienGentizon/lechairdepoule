@@ -7,3 +7,7 @@ export function toErrorMessage(
 ) {
   return dictionaries[locale][key as ErrorKeys] ?? key;
 }
+
+export function removeSpecialChars(str: string) {
+  return str.normalize("NFD").replace(/\p{Diacritic}/gu, "");
+}
