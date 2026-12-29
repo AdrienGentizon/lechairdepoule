@@ -14,7 +14,7 @@ export default async function Header() {
   const locale = await getLocale();
 
   return (
-    <header className="relative flex w-full flex-col items-center justify-center p-2">
+    <header className="relative flex w-full flex-col items-center justify-center p-2 landscape:py-4">
       <Link href={`/`}>
         <Image
           src={AgendaPNG}
