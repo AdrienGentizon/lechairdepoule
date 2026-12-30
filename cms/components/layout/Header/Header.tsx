@@ -33,7 +33,7 @@ export default async function Header({ user }: { user: Me | undefined }) {
       >
         <span className="sr-only">{dictionary.home}</span>
         <span className="block text-2xl leading-none" aria-hidden>
-          monEspace.fr
+          monspace.fr
         </span>
       </Link>
       {user && (
