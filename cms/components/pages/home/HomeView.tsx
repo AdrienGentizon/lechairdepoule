@@ -31,20 +31,16 @@ export default function HomeView({
   const organizationSlug = params.day ? null : params.organization;
   const selectedOrganization =
     organizations.find(({ slug }) => slug === organizationSlug) ?? null;
-  const selectedDay = params.day ?? (selectedOrganization ? null : today);
+  const isMonthView = selectedOrganization !== null || shownMonthParam !== null;
+  const selectedDay = params.day ?? (isMonthView ? null : today);
 
   const monthPeriod = getMonthPeriod(selectedMonth);
-  const { events: monthEvents } = useEventsByPeriod(monthPeriod);
   const {
-    events: listPeriodEvents,
+    events: monthEvents,
     isLoading,
     error,
-  } = useEventsByPeriod(
-    getMonthPeriod(
-      selectedDay ? fromMonthParam(selectedDay.slice(0, 7)) : selectedMonth,
-    ),
-  );
-  const listEvents = listPeriodEvents.filter(
+  } = useEventsByPeriod(monthPeriod);
+  const listEvents = monthEvents.filter(
     (event) =>
       (!selectedOrganization ||
         event.organization.id === selectedOrganization.id) &&
