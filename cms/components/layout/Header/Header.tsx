@@ -4,8 +4,6 @@ import {
   UserCircleIcon,
 } from "@phosphor-icons/react/ssr";
 
-import { Suspense } from "react";
-
 import Link from "next/link";
 
 import headerDictionaries from "@cdp/lib/i18n/dictionaries/header";
@@ -14,7 +12,6 @@ import UnsupportedBrowser from "@cdp/ui/UnsupportedBrowser";
 
 import NavLink from "@/components/layout/Header/NavLink";
 import UserButton from "@/components/layout/Header/UserButton";
-import AppSearch, { SearchTrigger } from "@/components/search/AppSearch";
 import { getLocale, t } from "@/lib/i18n";
 import { Me } from "@/lib/types";
 
@@ -83,9 +80,6 @@ export default async function Header({ user }: { user: Me | undefined }) {
         </nav>
       )}
       <div className="absolute right-4 top-4 flex items-center gap-2">
-        <Suspense fallback={<SearchTrigger />}>
-          <AppSearch />
-        </Suspense>
         <UserButton locale={locale} />
       </div>
       <UnsupportedBrowser locale={locale} />

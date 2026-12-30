@@ -103,6 +103,26 @@ export type SimpleEvent = Pick<
 
 export type OrganizationType = "VENUE" | "BAND" | "ARTIST" | "BOOKER" | "OTHER";
 
+export type HomeCalendarSearchEvent = Pick<
+  Event,
+  "id" | "type" | "title" | "startDate" | "endDate"
+> & {
+  organization: { id: string; name: string };
+};
+
+export type HomeCalendarSearchOrganization = Pick<
+  Organization,
+  "id" | "slug" | "name" | "type"
+> & {
+  monthEventsCount: number;
+};
+
+export type HomeCalendarSearchResult = {
+  organizations: HomeCalendarSearchOrganization[];
+  monthEvents: HomeCalendarSearchEvent[];
+  laterEvents: HomeCalendarSearchEvent[];
+};
+
 export type Organization = {
   id: string;
   slug: string;

@@ -9,9 +9,16 @@ const en = {
   app_search_placeholder: "Looking for something?",
   home_h1: "Home",
   home_organizations_heading: "Organizations",
-  home_organizations_search: "Find an organization",
-  home_organization_create: "Create an org",
-  home_organization_create_log_in: "Log in to create an org",
+  home_calendar_search_label: "Search for an event or an organization",
+  home_calendar_search_month_group: (month: string) => `In ${month}`,
+  home_calendar_search_later_group: "Later",
+  home_calendar_search_placeholder: "Event, band, venue…",
+  home_calendar_search_pending: "Searching…",
+  home_calendar_search_failed: "The search failed, please try again.",
+  home_calendar_search_results: (count: number) => {
+    if (count === 0) return "No results";
+    return `${count} ${count === 1 ? "result" : "results"}`;
+  },
   log_in_h1: "Log in",
   profile_h1: "My profile",
   profile_cgu_heading: "Terms of use",
@@ -21,7 +28,6 @@ const en = {
   onboarding_dialog_description: "Complete your account to continue.",
   tos_dialog_checkbox: "I have read and accept the terms of use",
   tos_dialog_accept: "Continue",
-  empty_array_message: "Nothing here yet",
   organizations_h1: "My Organizations",
   nav_back: (label: string) => `Back to ${label}`,
   page_header_nav_aria_label: "Page navigation",
@@ -76,9 +82,18 @@ const en = {
   events_month_next: (month: string) => `Next month, ${month}`,
   events_month_clear: "Back to current month",
   events_past_toggle: (count: number) => `Past events (${count})`,
+  home_calendar_heading: "Calendar",
   home_calendar_day_label: (day: string, events: number, releases: number) =>
     `${day}, ${events} ${events === 1 ? "event" : "events"}, ${releases} ${releases === 1 ? "release" : "releases"}`,
-  home_calendar_day_match: (label: string) => `${label}, matches your search`,
+  home_calendar_month_dates: (count: number, month: string) => {
+    if (count === 0) return `nothing in ${month}`;
+    return `${count} ${count === 1 ? "date" : "dates"} in ${month}`;
+  },
+  home_summary_events: (count: number) => `${count === 1 ? "event" : "events"}`,
+  home_summary_releases: (count: number) =>
+    `${count === 1 ? "release" : "releases"}`,
+  home_summary_empty: "Nothing to show for this day",
+  home_summary_month_empty: "Nothing to show for this month",
   event_add_to_calendar: "Add to calendar",
   event_read_more: "Read more",
   event_create: "Create an event",
@@ -113,9 +128,16 @@ const fr = {
   app_search_placeholder: "Quelque chose à chercher ?",
   home_h1: "Accueil",
   home_organizations_heading: "Les orgas",
-  home_organizations_search: "Trouver une orga",
-  home_organization_create: "Créer une orga",
-  home_organization_create_log_in: "Se connecter pour créer une orga",
+  home_calendar_search_label: "Chercher un événement ou une orga",
+  home_calendar_search_month_group: (month: string) => `En ${month}`,
+  home_calendar_search_later_group: "Plus tard",
+  home_calendar_search_placeholder: "Événement, groupe, salle…",
+  home_calendar_search_pending: "Recherche en cours…",
+  home_calendar_search_failed: "La recherche a échoué, veuillez réessayer.",
+  home_calendar_search_results: (count: number) => {
+    if (count === 0) return "Aucun résultat";
+    return `${count} ${count > 1 ? "résultats" : "résultat"}`;
+  },
   log_in_h1: "Connexion",
   profile_h1: "Mon profil",
   profile_cgu_heading: "Conditions générales d'utilisation",
@@ -125,7 +147,6 @@ const fr = {
   onboarding_dialog_description: "Complétez votre compte pour continuer.",
   tos_dialog_checkbox: "J'ai lu et j'accepte les CGU",
   tos_dialog_accept: "Continuer",
-  empty_array_message: "Rien pour le moment",
   organizations_h1: "Mes Orgas",
   nav_back: (label: string) => `Retour à ${label}`,
   page_header_nav_aria_label: "Navigation de la page",
@@ -180,10 +201,19 @@ const fr = {
   events_month_next: (month: string) => `Mois suivant, ${month}`,
   events_month_clear: "Revenir au mois en cours",
   events_past_toggle: (count: number) => `Événements passés (${count})`,
+  home_calendar_heading: "Calendrier",
   home_calendar_day_label: (day: string, events: number, releases: number) =>
     `${day}, ${events} ${events > 1 ? "événements" : "événement"}, ${releases} ${releases > 1 ? "sorties" : "sortie"}`,
-  home_calendar_day_match: (label: string) =>
-    `${label}, correspond à la recherche`,
+  home_calendar_month_dates: (count: number, month: string) => {
+    if (count === 0) return `rien en ${month}`;
+    return `${count} ${count > 1 ? "dates" : "date"} en ${month}`;
+  },
+  home_summary_events: (count: number) =>
+    `${count > 1 ? "événements" : "événement"}`,
+  home_summary_releases: (count: number) =>
+    `${count > 1 ? "sorties" : "sortie"}`,
+  home_summary_empty: "Rien à afficher pour ce jour",
+  home_summary_month_empty: "Rien à afficher pour ce mois",
   event_add_to_calendar: "Ajouter au calendrier",
   event_read_more: "En savoir plus",
   event_create: "Créer un événement",

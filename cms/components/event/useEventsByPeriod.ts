@@ -13,7 +13,7 @@ export const getMonthPeriod = (month: Date) => {
 };
 
 export const isOnDay = (
-  { startDate, endDate }: SimpleEvent,
+  { startDate, endDate }: Pick<SimpleEvent, "startDate" | "endDate">,
   dayParam: string,
 ) => startDate <= dayParam && dayParam <= (endDate ?? startDate);
 
